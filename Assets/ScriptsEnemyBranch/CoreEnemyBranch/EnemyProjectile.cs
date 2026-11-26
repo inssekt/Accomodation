@@ -24,6 +24,12 @@ public class EnemyProjectile : MonoBehaviour
     private float _damage;
     private float _expireTime;
     private bool _hasHit;
+    private float _speed;
+    private float _lifetime;
+
+    public bool IsDeflected { get; private set; }
+    public bool HasHit => _hasHit;
+    public Vector2 Velocity => _body.linearVelocity;
 
     private void Awake()
     {
@@ -36,14 +42,41 @@ public class EnemyProjectile : MonoBehaviour
         _collider.isTrigger = true;
     }
 
+    //public void Launch(Vector2 direction, float speed, float damage, float lifetime)
+    //{
+    //    _damage = damage;
+    //    _expireTime = Time.time + lifetime;
+    //    transform.right = direction;                // turn the sprite to face where it is going
+    //    _body.linearVelocity = direction * speed;
+    //}
+
     public void Launch(Vector2 direction, float speed, float damage, float lifetime)
     {
         _damage = damage;
+        _speed = speed;
+        _lifetime = lifetime;
         _expireTime = Time.time + lifetime;
-        transform.right = direction;                // turn the sprite to face where it is going
-        _body.linearVelocity = direction * speed;
+        SetVelocity(direction);
     }
 
+    public bool Deflect(Vector2 newDirection, float speedMultiplier = 1.5f, float damageMultiplier = 1f)
+    {
+        if (_hasHit || IsDeflected) return false;
+
+        IsDeflected = true;
+        _speed *= speedMultiplier;
+        _damage *= damageMultiplier;
+        _expireTime = Time.time + _lifetime;
+        SetVelocity(newDirection);
+        return true;
+    }
+
+    private void SetVelocity(Vector2 direction)
+    {
+        direction.Normalize();
+        transform.right = direction;
+        _body.linearVelocity = direction * _speed;
+    }
     private void Update()
     {
         if (!_hasHit && Time.time >= _expireTime) Destroy(gameObject);
@@ -64,5 +97,7 @@ public class EnemyProjectile : MonoBehaviour
         onHit.Invoke();
 
         Destroy(gameObject, hitAnimationTime);
+
+        if (IsDeflected && other.GetComponentInParent<ParryProjectiles>() != null) return;
     }
 }
