@@ -1,0 +1,102 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+
+public class GameManager : MonoBehaviour
+{
+    public static GameManager I { get; private set; }
+
+    [Tooltip("bottom of the building first")]
+    public FloorData[] floors = new FloorData[0];
+    [SerializeField] Dungeon dungeon;
+    [SerializeField] Hud hud;
+    [SerializeField] GameObject playerPrefab;
+    [Tooltip("0 = new one every run. set it to replay a layout")]
+    [SerializeField] int seed;
+    [SerializeField] string menuScene = "MainMenu";
+
+    public int FloorNum { get; private set; }
+    public FloorData Floor => floors[FloorNum];
+    public Health PlayerHp { get; private set; }
+    public bool Paused { get; private set; }
+    public bool Over { get; private set; }
+    public int Seed => seed;
+
+    void Awake()
+    {
+        I = this;
+        Time.timeScale = 1;
+    }
+
+    void Start()
+    {
+        if (floors.Length == 0 || System.Array.Exists(floors, f => !f))
+        {
+            Debug.LogError("GameManager has no floors or an empty slot", this);
+            return;
+        }
+
+        var p = GameObject.FindWithTag("Player");
+        if (!p) p = Instantiate(playerPrefab);
+        dungeon.player = p.transform;
+        PlayerHp = p.GetComponent<Health>();
+        if (PlayerHp) PlayerHp.onDied.AddListener(() => StartCoroutine(End(false)));
+
+        if (seed == 0) seed = Random.Range(1, 999999);
+        Go(0);
+    }
+
+    void Go(int i)
+    {
+        FloorNum = i;
+        dungeon.Build(Floor, seed + i * 7919);
+        if (hud) hud.Banner(Floor.title);
+    }
+
+    public void NextFloor()
+    {
+        if (Over) return;
+        if (FloorNum + 1 < floors.Length) Go(FloorNum + 1);
+        else StartCoroutine(End(true));
+    }
+
+    IEnumerator End(bool won)
+    {
+        if (Over) yield break;
+        Over = true;
+        yield return new WaitForSecondsRealtime(won ? 0.3f : 1.2f);
+        Time.timeScale = 0;
+        if (hud) hud.ShowEnd(won);
+    }
+
+    void Update()
+    {
+        var kb = Keyboard.current;
+        bool esc = (kb != null && kb.escapeKey.wasPressedThisFrame) || (Gamepad.current != null && Gamepad.current.startButton.wasPressedThisFrame);
+        if (esc && !Over) Pause(!Paused);
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        if (kb != null && kb.f5Key.wasPressedThisFrame) NextFloor();
+#endif
+    }
+
+    public void Pause(bool on)
+    {
+        Paused = on;
+        Time.timeScale = on ? 0 : 1;
+        if (hud) hud.ShowPause(on);
+    }
+
+    public void Retry()
+    {
+        Time.timeScale = 1;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void ToMenu()
+    {
+        Time.timeScale = 1;
+        SceneManager.LoadScene(menuScene);
+    }
+}
