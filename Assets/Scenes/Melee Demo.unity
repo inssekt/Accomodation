@@ -368,6 +368,11 @@ MonoBehaviour:
   mode: 0
   speedMultiplier: 1.5
   damageMultiplier: 1
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 512
+  lockOnRange: 15
+  homing: 0
 --- !u!1 &821591191
 GameObject:
   m_ObjectHideFlags: 0
