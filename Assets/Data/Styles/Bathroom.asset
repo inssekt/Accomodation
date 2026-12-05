@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88158a32b3dbb467392c9fed3e36eea2, type: 3}
+  m_Name: Bathroom
+  m_EditorClassIdentifier: Assembly-CSharp::RoomStyle
+  doors: {x: 1, y: 2}
+  floor:
+  - {fileID: 11400000, guid: 2b8eeeacc2724ef49b6c35673fb3e59c, type: 2}
+  floorMix: 0.15
+  floorEdge:
+    corner: {fileID: 11400000, guid: 9711ee60829adb64fa3c939e3a3ac3e2, type: 2}
+    side:
+    - {fileID: 11400000, guid: 30e4ccfc5a408694ab1b23b85bb6bca1, type: 2}
+    sideV: []
+    nearCorner: {fileID: 0}
+    jamb: {fileID: 0}
+    inside: {fileID: 0}
+    sideFix: 0
+    cornerFix: 0
+    jambFix: 0
+    insideFix: 0
+  wall:
+    corner: {fileID: 11400000, guid: 185799d3cf772e54fa297c16b0a9d01e, type: 2}
+    side:
+    - {fileID: 11400000, guid: affe0e7715a6ae94485057f8cd75fd45, type: 2}
+    sideV: []
+    nearCorner: {fileID: 11400000, guid: d149e2052bce63a4aa345ed05c0db332, type: 2}
+    jamb: {fileID: 0}
+    inside: {fileID: 0}
+    sideFix: 0
+    cornerFix: 0
+    jambFix: 0
+    insideFix: 0
+  innerWall:
+    corner: {fileID: 11400000, guid: 396d959e2e5572b4bb243a1d06a291b5, type: 2}
+    side:
+    - {fileID: 11400000, guid: 9f2226659c32cb64f80de49ef904a567, type: 2}
+    sideV: []
+    nearCorner: {fileID: 0}
+    jamb: {fileID: 0}
+    inside: {fileID: 0}
+    sideFix: 0
+    cornerFix: 0
+    jambFix: 0
+    insideFix: 0
+  doorOuter:
+  - {fileID: 11400000, guid: 53298d861f2afca4f9c6fc93ef55bf8e, type: 2}
+  - {fileID: 11400000, guid: 64ad6c7c7bd722d40b0a164a0e7dd955, type: 2}
+  - {fileID: 11400000, guid: 31a95e07625d2ae4aa1c8ca65bfc5e0c, type: 2}
+  doorInner:
+  - {fileID: 11400000, guid: d741a373035f15a4f8f059ae72e4a591, type: 2}
+  - {fileID: 11400000, guid: 1de241e596828fb46b1fba028bbb57ea, type: 2}
+  - {fileID: 11400000, guid: 20c027dd4715e6148b5940c1f1e00a57, type: 2}
+  doorCap: {fileID: 0}
+  doorShut: {fileID: 0}
+  doorTint: {r: 0.2, g: 0.25, b: 0.4, a: 1}
+  shapes: 1
+  shapeChance: 0.5
+  obstacles:
+  - {fileID: 11400000, guid: ff5e21898ba086e42ba13727030ab9e9, type: 2}
+  obstacleChance: 0.3
+  props:
+  - name: stalls
+    tiles:
+    - {fileID: 11400000, guid: b2838ba96df76044fb57bc2e6078b579, type: 2}
+    - {fileID: 11400000, guid: 975442be7eefcaa438316d275df3f952, type: 2}
+    - {fileID: 11400000, guid: 8feefb0ee29232249ae68494c1bf5341, type: 2}
+    - {fileID: 11400000, guid: 3d9403bc8da741e4ca896617a2c7c249, type: 2}
+    backs:
+    - {fileID: 11400000, guid: b842ac251b1a8e54a944dc6ff2b71ad2, type: 2}
+    - {fileID: 11400000, guid: d3d30068e61a7e048973cb9667a2acde, type: 2}
+    prefab: {fileID: 0}
+    spot: 4
+    solid: 1
+    count: {x: 0, y: 2}
+  - name: sinks
+    tiles:
+    - {fileID: 11400000, guid: 753d83a11476cd94ebd26c5bf90c45b8, type: 2}
+    backs:
+    - {fileID: 11400000, guid: affe0e7715a6ae94485057f8cd75fd45, type: 2}
+    prefab: {fileID: 0}
+    spot: 5
+    solid: 1
+    count: {x: 0, y: 1}
+  - name: bin
+    tiles:
+    - {fileID: 11400000, guid: ff5e21898ba086e42ba13727030ab9e9, type: 2}
+    backs: []
+    prefab: {fileID: 0}
+    spot: 2
+    solid: 1
+    count: {x: 0, y: 2}
+  - name: puddles
+    tiles: []
+    backs: []
+    prefab: {fileID: 9172847489449447249, guid: c69b7d293d92c42ac893f12597149799, type: 3}
+    spot: 0
+    solid: 0
+    count: {x: 0, y: 1}
+  posters:
+  - {fileID: 11400000, guid: 3681a35bb922cc34f8d67a4dc8ae7de0, type: 2}
+  - {fileID: 11400000, guid: a118471b38a6a4a4eb6e8c846469dd7f, type: 2}
+  - {fileID: 11400000, guid: 8f504b5b4a6416948a7db4cfc0805042, type: 2}
+  junk:
+  - {fileID: 11400000, guid: 86fbb7a9ca068e14dbbbcfc0b99e8506, type: 2}
+  mess: 0.4
+  symmetry: 0.3

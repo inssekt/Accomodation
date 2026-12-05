@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d0bf3bd4972048b1b5a077af77cfaf0, type: 3}
+  m_Name: 2 Ground
+  m_EditorClassIdentifier: Assembly-CSharp::FloorData
+  title: Ground - Gym & Showers
+  roomCount: {x: 8, y: 10}
+  bigRooms: 0.3
+  styles:
+  - {fileID: 11400000, guid: 8f9ff78cff5334d588acad61b4e136ee, type: 2}
+  - {fileID: 11400000, guid: 116e06d7d862b4d0dadb404168bf9ca4, type: 2}
+  - {fileID: 11400000, guid: 0cc902c93aede42c786f3ac4f685da57, type: 2}
+  startStyle: {fileID: 11400000, guid: 0cc902c93aede42c786f3ac4f685da57, type: 2}
+  presets: []
+  presetChance: 0.3
+  bossRoom: {fileID: 0}
+  enemies:
+  - prefab: {fileID: 3816954367188982167, guid: f3494cd4a4c43442b942c230ba90053e, type: 3}
+    cost: 1
+    weight: 10
+  - prefab: {fileID: 1688072460109229747, guid: 19a5eacf558704b34949848a4ca3b204, type: 3}
+    cost: 2
+    weight: 5
+  - prefab: {fileID: 8255844106393578270, guid: 2f9bb2bc9f5564f219bdbdbe61e390a4, type: 3}
+    cost: 3
+    weight: 3
+  budget: 3
+  budgetPerStep: 0.5
+  maxBudget: 8
+  bossWaves: 3

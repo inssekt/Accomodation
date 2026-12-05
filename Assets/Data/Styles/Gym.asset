@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88158a32b3dbb467392c9fed3e36eea2, type: 3}
+  m_Name: Gym
+  m_EditorClassIdentifier: Assembly-CSharp::RoomStyle
+  doors: {x: 1, y: 4}
+  floor:
+  - {fileID: 11400000, guid: 6ec4e18ded1a89e45baa692af0290678, type: 2}
+  floorMix: 0.15
+  floorEdge:
+    corner: {fileID: 11400000, guid: dce248205eceddb4faaf8f4d3987e334, type: 2}
+    side:
+    - {fileID: 11400000, guid: 6169fa0a44335474aa58ac0101bad672, type: 2}
+    sideV:
+    - {fileID: 11400000, guid: 436ff3dee9c0794439997383f16d65c5, type: 2}
+    nearCorner: {fileID: 0}
+    jamb: {fileID: 0}
+    inside: {fileID: 0}
+    sideFix: 0
+    cornerFix: 0
+    jambFix: 0
+    insideFix: 0
+  wall:
+    corner: {fileID: 11400000, guid: 45aaf0fda0ea8044481621919cfbca92, type: 2}
+    side:
+    - {fileID: 11400000, guid: 06967a13f73c4014fa9b6c9b5f0132c0, type: 2}
+    - {fileID: 11400000, guid: c5766091a0a1fc74aabcc39509b8996d, type: 2}
+    sideV: []
+    nearCorner: {fileID: 11400000, guid: 5567c168e6de17b4492983c61c5f482d, type: 2}
+    jamb: {fileID: 0}
+    inside: {fileID: 0}
+    sideFix: 0
+    cornerFix: 0
+    jambFix: 0
+    insideFix: 0
+  innerWall:
+    corner: {fileID: 11400000, guid: 5991a1d457c731b44bd6dcab1468583c, type: 2}
+    side:
+    - {fileID: 11400000, guid: fbde02cbde166c148a2e1f85a7b0cfb3, type: 2}
+    - {fileID: 11400000, guid: c585b2ed382c0524ebb4d5b53185f02b, type: 2}
+    sideV: []
+    nearCorner: {fileID: 11400000, guid: 68e675835e0ed464d9099c1553957569, type: 2}
+    jamb: {fileID: 0}
+    inside: {fileID: 0}
+    sideFix: 0
+    cornerFix: 0
+    jambFix: 0
+    insideFix: 0
+  doorOuter:
+  - {fileID: 11400000, guid: 1002d3e211645de409d11c4d6c914711, type: 2}
+  - {fileID: 11400000, guid: a04985c7b0544724f87c11705379ff7f, type: 2}
+  - {fileID: 11400000, guid: eaf797392ea42d4438eda5a8a9db6f8c, type: 2}
+  doorInner:
+  - {fileID: 11400000, guid: 04829a08be008e047a1836aa14c36250, type: 2}
+  - {fileID: 11400000, guid: 8f92ea181ce47834b8c57aa4c3edaf24, type: 2}
+  - {fileID: 11400000, guid: 13815e8682f393d4299c5d14c5d808ba, type: 2}
+  doorCap: {fileID: 0}
+  doorShut: {fileID: 0}
+  doorTint: {r: 0.25, g: 0.25, b: 0.28, a: 1}
+  shapes: 3
+  shapeChance: 0.5
+  obstacles:
+  - {fileID: 11400000, guid: 97bd640bc4ed5894fbadbefc19dccf53, type: 2}
+  - {fileID: 11400000, guid: 3ffefaaff105d85488d35139669e9a89, type: 2}
+  obstacleChance: 0.6
+  props:
+  - name: treadmills
+    tiles:
+    - {fileID: 11400000, guid: 8e75a374f31e83a43a0d06308d3d963a, type: 2}
+    backs: []
+    prefab: {fileID: 0}
+    spot: 4
+    solid: 1
+    count: {x: 0, y: 1}
+  - name: bikes
+    tiles:
+    - {fileID: 11400000, guid: 3ffefaaff105d85488d35139669e9a89, type: 2}
+    backs: []
+    prefab: {fileID: 0}
+    spot: 4
+    solid: 1
+    count: {x: 0, y: 1}
+  - name: weights
+    tiles:
+    - {fileID: 11400000, guid: 76be163e970336f4392850e08352fdc7, type: 2}
+    backs: []
+    prefab: {fileID: 0}
+    spot: 1
+    solid: 1
+    count: {x: 0, y: 2}
+  - name: wet floor
+    tiles: []
+    backs: []
+    prefab: {fileID: 9172847489449447249, guid: c69b7d293d92c42ac893f12597149799, type: 3}
+    spot: 0
+    solid: 0
+    count: {x: 0, y: 1}
+  posters:
+  - {fileID: 11400000, guid: 145fafab42fc39a4b802b725d561953f, type: 2}
+  - {fileID: 11400000, guid: aff1b82dcef123548b4466d780802f2e, type: 2}
+  - {fileID: 11400000, guid: 62153d40162e88144baab63f0b365c3a, type: 2}
+  junk:
+  - {fileID: 11400000, guid: 2803977271ad6264b985cc1277be3f9b, type: 2}
+  - {fileID: 11400000, guid: 061c252399586ea46b6970fefeb7361c, type: 2}
+  - {fileID: 11400000, guid: 6384f52815224914cb2d1f642160abdf, type: 2}
+  - {fileID: 11400000, guid: 9a514c7969c50474cbac3461089cd600, type: 2}
+  - {fileID: 11400000, guid: 7900fbdd89a0a5647938dc2b8b7671d7, type: 2}
+  - {fileID: 11400000, guid: 18825ac749257ca4297a3de923d27d4a, type: 2}
+  mess: 0.4
+  symmetry: 0.5
