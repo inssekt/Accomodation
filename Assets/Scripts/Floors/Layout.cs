@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public enum RoomKind { Start, Fight, Boss }
+public enum RoomKind { Start, Fight, Boss, Stash }
 
 public class Link
 {
@@ -101,6 +101,10 @@ public static class Layout
             .OrderByDescending(n => n.depth).FirstOrDefault();
         if (boss == null) return null;
         boss.kind = RoomKind.Boss;
+
+        var stash = rooms.Where(n => n.kind == RoomKind.Fight && n.cells.Count == 1 && n.Doors == 1).OrderBy(_ => rng.Next()).FirstOrDefault();
+        if (stash == null) return null;
+        stash.kind = RoomKind.Stash;
         return rooms;
     }
 

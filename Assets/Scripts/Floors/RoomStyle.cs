@@ -14,11 +14,9 @@ public class Ring
     [Tooltip("only if the left/right edges have their own art, otherwise the top pieces get rotated")]
     public TileBase[] sideV = new TileBase[0];
     public TileBase nearCorner;
-    [Tooltip("end cap next to a doorway")]
-    public TileBase jamb;
     [Tooltip("the corner where a wall turns back in on itself, inner corner of an L or the corners of a block in the middle. drawn as the top left one. empty = uses the normal corner")]
     public TileBase inside;
-    public Turn sideFix, cornerFix, jambFix, insideFix;
+    public Turn sideFix, cornerFix, insideFix;
 
     public bool Has => side != null && side.Length > 0;
 }
@@ -33,6 +31,13 @@ public class Prop
     public Spot spot;
     public bool solid = true;
     public Vector2Int count = new Vector2Int(0, 2);
+    [Tooltip("bigger than 1x1 = the tiles are one piece, listed left to right, top row first. like a sofa or a pool table")]
+    public Vector2Int size = Vector2Int.one;
+    public Turn turn;
+    [Tooltip("flip the last tile of each row, for end caps")]
+    public bool mirrorEnd;
+
+    public bool Block => size != Vector2Int.one;
 }
 
 [CreateAssetMenu(menuName = "Accomodation/Room Style", fileName = "Style")]
@@ -61,7 +66,7 @@ public class RoomStyle : ScriptableObject
     public Color doorTint = new Color(0.35f, 0.22f, 0.15f);
 
     [Header("shape")]
-    [Tooltip("cut = L/plus shapes, holes = walls in the middle, corridor = skinny rooms that just join the doors")]
+    [Tooltip("cut = L/plus shapes, holes = walls in the middle, corridor = skinny rooms that just join the doors. only used if the walls have inside corner art")]
     public Shapes shapes = Shapes.Cut | Shapes.Holes;
     [Range(0, 1)] public float shapeChance = 0.6f;
 
@@ -78,5 +83,6 @@ public class RoomStyle : ScriptableObject
     [Range(0, 1)] public float symmetry = 0.5f;
 
     public int Thick => innerWall.Has ? 2 : 1;
+    public bool CanTurn => wall.inside && (!innerWall.Has || innerWall.inside);
     public bool Fits(int doorCount) => doorCount >= doors.x && doorCount <= doors.y;
 }

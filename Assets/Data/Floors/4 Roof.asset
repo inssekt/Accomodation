@@ -19,7 +19,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e07999a56cac846ee9daf694423280b4, type: 2}
   startStyle: {fileID: 11400000, guid: e07999a56cac846ee9daf694423280b4, type: 2}
   presets: []
-  presetChance: 0.3
+  presetChance: 0.35
   bossRoom: {fileID: 0}
   enemies:
   - prefab: {fileID: 3816954367188982167, guid: f3494cd4a4c43442b942c230ba90053e, type: 3}
@@ -38,3 +38,10 @@ MonoBehaviour:
   budgetPerStep: 0.6
   maxBudget: 12
   bossWaves: 4
+  drops:
+  - {fileID: 3404677931934402358, guid: b1ee2be37eaa44ce98f8fe8d37bee8d2, type: 3}
+  - {fileID: 3404677931934402358, guid: b1ee2be37eaa44ce98f8fe8d37bee8d2, type: 3}
+  - {fileID: 74996953462504324, guid: 7535e6debb74c4020a12cc74f65a3867, type: 3}
+  - {fileID: 5836129573210628057, guid: ec3105efb58e344aa9c38e388467bac3, type: 3}
+  dropChance: 0.35
+  stashCount: 3

@@ -1,0 +1,161 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88158a32b3dbb467392c9fed3e36eea2, type: 3}
+  m_Name: Common Room
+  m_EditorClassIdentifier: Assembly-CSharp::RoomStyle
+  doors: {x: 1, y: 4}
+  floor:
+  - {fileID: 11400000, guid: a94924dc2a53a5a4ea0311297f50e682, type: 2}
+  floorMix: 0.15
+  floorEdge:
+    corner: {fileID: 11400000, guid: ce5165b0a9d7b214688757439a36bfe6, type: 2}
+    side:
+    - {fileID: 11400000, guid: 967f2c4ea4d943c408721e1590762d0a, type: 2}
+    sideV: []
+    nearCorner: {fileID: 0}
+    jamb: {fileID: 0}
+    inside: {fileID: 0}
+    sideFix: 0
+    cornerFix: 0
+    jambFix: 0
+    insideFix: 0
+  wall:
+    corner: {fileID: 11400000, guid: 16c716ce3486ba947b4779324b7988dd, type: 2}
+    side:
+    - {fileID: 11400000, guid: 6c0ef250815bdc74facc86d0bda84d40, type: 2}
+    - {fileID: 11400000, guid: 6630739849906a04e838271c74e3b5ed, type: 2}
+    sideV: []
+    nearCorner: {fileID: 11400000, guid: 45e243f1930542e4282c807fb50fb01b, type: 2}
+    jamb: {fileID: 0}
+    inside: {fileID: 11400000, guid: 9b7d248c40894c947992d39cfde4f4ca, type: 2}
+    sideFix: 0
+    cornerFix: 0
+    jambFix: 0
+    insideFix: 0
+  innerWall:
+    corner: {fileID: 11400000, guid: 37e3c46e84a98364aa4fe6155d68ffcc, type: 2}
+    side:
+    - {fileID: 11400000, guid: 8a16fd3fd38504942968860d6c64ca76, type: 2}
+    - {fileID: 11400000, guid: 83c8661284d53cc40bfd61ab23f71624, type: 2}
+    sideV: []
+    nearCorner: {fileID: 0}
+    jamb: {fileID: 0}
+    inside: {fileID: 11400000, guid: 58dc717316cface48910b6b78d10f96c, type: 2}
+    sideFix: 0
+    cornerFix: 0
+    jambFix: 0
+    insideFix: 0
+  doorOuter:
+  - {fileID: 11400000, guid: 3f1cee468693bd54ca114cfac950f990, type: 2}
+  - {fileID: 11400000, guid: d04ade23faef92a4ab8ff256249c67ff, type: 2}
+  - {fileID: 11400000, guid: 194db468a076c744697decf42d1af911, type: 2}
+  doorInner:
+  - {fileID: 11400000, guid: b9a9f35e40669654988194d4127ed71e, type: 2}
+  - {fileID: 11400000, guid: 46f649b55ae1e514b882b86fad2716f0, type: 2}
+  - {fileID: 11400000, guid: 8d7d9e4393f5b7d4f9e5c04b315f9827, type: 2}
+  doorCap: {fileID: 0}
+  doorShut: {fileID: 0}
+  doorTint: {r: 0.35, g: 0.25, b: 0.3, a: 1}
+  shapes: 1
+  shapeChance: 0.5
+  obstacles:
+  - {fileID: 11400000, guid: cc2d9c2c622d8c24c9702579575ef594, type: 2}
+  - {fileID: 11400000, guid: f57c7c26245f8fd4faa08831432956ed, type: 2}
+  - {fileID: 11400000, guid: b351db26105615f4e9c54d4ff9bfebe1, type: 2}
+  obstacleChance: 0.5
+  props:
+  - name: sofa
+    tiles:
+    - {fileID: 11400000, guid: 626b68a7eff9cc8409794786db5a691b, type: 2}
+    - {fileID: 11400000, guid: 3e3210bfa21411d418191bc51f6f70ef, type: 2}
+    - {fileID: 11400000, guid: 626b68a7eff9cc8409794786db5a691b, type: 2}
+    backs: []
+    prefab: {fileID: 0}
+    spot: 3
+    solid: 1
+    count: {x: 0, y: 2}
+    size: {x: 3, y: 1}
+    turn: 1
+    mirrorEnd: 1
+  - name: pool table
+    tiles:
+    - {fileID: 11400000, guid: 4766a7c48550fb44a89a944d5996d2c2, type: 2}
+    - {fileID: 11400000, guid: 8d5fff1bfa24ab7478aad097e3a8c398, type: 2}
+    backs: []
+    prefab: {fileID: 0}
+    spot: 3
+    solid: 1
+    count: {x: 0, y: 1}
+    size: {x: 1, y: 2}
+    turn: 0
+    mirrorEnd: 0
+  - name: pool table 2
+    tiles:
+    - {fileID: 11400000, guid: b64d4d14fc0a53542ba9888d6192736c, type: 2}
+    - {fileID: 11400000, guid: 1f6f34a4965569c48aee5a2ff3ba84a9, type: 2}
+    backs: []
+    prefab: {fileID: 0}
+    spot: 3
+    solid: 1
+    count: {x: 0, y: 1}
+    size: {x: 1, y: 2}
+    turn: 0
+    mirrorEnd: 0
+  - name: coffee table
+    tiles:
+    - {fileID: 11400000, guid: c7437d44051a4744fa5483dcd1f7e720, type: 2}
+    - {fileID: 11400000, guid: 8e619f32bdcba5f4fae1517bc7e9c284, type: 2}
+    - {fileID: 11400000, guid: b7c17b0a978e85b42aa375429e8fb83c, type: 2}
+    backs: []
+    prefab: {fileID: 0}
+    spot: 3
+    solid: 1
+    count: {x: 0, y: 2}
+    size: {x: 3, y: 1}
+    turn: 0
+    mirrorEnd: 0
+  - name: tv
+    tiles:
+    - {fileID: 11400000, guid: 55c92c819d3e8df42a8d600c7552a05c, type: 2}
+    - {fileID: 11400000, guid: dc18a8fbbd0c61647a96bf00d3eb87af, type: 2}
+    backs: []
+    prefab: {fileID: 0}
+    spot: 1
+    solid: 1
+    count: {x: 0, y: 2}
+    size: {x: 1, y: 1}
+    turn: 0
+    mirrorEnd: 0
+  - name: kitchen
+    tiles:
+    - {fileID: 11400000, guid: 4640ca6ccc16549499f7ed530d167a3c, type: 2}
+    - {fileID: 11400000, guid: 4640ca6ccc16549499f7ed530d167a3c, type: 2}
+    - {fileID: 11400000, guid: fde7c99c6b540304796283100c914ec5, type: 2}
+    backs: []
+    prefab: {fileID: 0}
+    spot: 4
+    solid: 1
+    count: {x: 0, y: 1}
+    size: {x: 1, y: 1}
+    turn: 0
+    mirrorEnd: 0
+  posters:
+  - {fileID: 11400000, guid: 8bbb8a1006a4a4249bb16f90df1a9d03, type: 2}
+  - {fileID: 11400000, guid: d3ffb2a9fa7c33f4d85ccaeb835571d7, type: 2}
+  - {fileID: 11400000, guid: 1f14a6ab6ba5fe14bbf317fd9970ca93, type: 2}
+  - {fileID: 11400000, guid: ec09ae03e68596f4c82e0b664ca9b100, type: 2}
+  junk:
+  - {fileID: 11400000, guid: 7f66ac44001b2cf4f933574449e64896, type: 2}
+  - {fileID: 11400000, guid: 516f77f797e49a24ca8ec7c9232a0cc0, type: 2}
+  - {fileID: 11400000, guid: 1c25ff02214c7c644b9bcb4ea52f32e1, type: 2}
+  mess: 0.5
+  symmetry: 0.6

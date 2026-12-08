@@ -50,6 +50,19 @@ public static class Painter
         return job.Spawnable();
     }
 
+    public static List<Vector2Int> Dress(Room room, RoomStyle st, List<(Vector2Int cell, int side)> exits, System.Random rng)
+    {
+        room.thickness = st.Thick;
+        var job = new Job(room, st, st.Thick, exits, rng);
+        job.Adopt();
+        job.Measure();
+        job.Floor(false);
+        job.Walls();
+        job.Doors();
+        room.SetFloor(job.floor);
+        return job.Spawnable();
+    }
+
     public static void WallUp(Room room, RoomStyle st, Vector2Int cell, int side)
     {
         var gap = Gap(side, room.thickness, cell);
@@ -115,6 +128,8 @@ public static class Painter
         readonly bool[,] foot, keep, used, solid, wallUsed;
         public bool[,] floor;
         int[,] dist, open;
+        TileBase fill;
+        bool gapFloor;
         readonly int sym;
 
         public Job(Room room, RoomStyle st, int thick, List<(Vector2Int cell, int side)> exits, System.Random rng)
@@ -177,9 +192,73 @@ public static class Painter
             foreach (var c in r.allPositionsWithin) if (InRoom(c)) keep[c.x, c.y] = true;
         }
 
+        public void Adopt()
+        {
+            var inner = floor;
+            floor = new bool[tw, th];
+            var counts = new Dictionary<TileBase, int>();
+            for (int x = 0; x < tw; x++)
+                for (int y = 0; y < th; y++)
+                {
+                    var p = new Vector3Int(x, y, 0);
+                    var tile = room.floor ? room.floor.GetTile(p) : null;
+                    if (!inner[x, y] || !tile) continue;
+                    floor[x, y] = true;
+                    counts[tile] = counts.TryGetValue(tile, out var k) ? k + 1 : 1;
+                    if (room.walls && room.walls.HasTile(p)) used[x, y] = solid[x, y] = true;
+                }
+            fill = counts.Count > 0 ? counts.OrderByDescending(kv => kv.Value).First().Key : st.floor.FirstOrDefault();
+            for (int x = 0; x < tw; x++)
+                for (int y = 0; y < th; y++)
+                    if (keep[x, y] && solid[x, y])
+                    {
+                        room.walls.SetTile(new Vector3Int(x, y, 0), null);
+                        used[x, y] = solid[x, y] = false;
+                    }
+            var painted = (bool[,])floor.Clone();
+
+            for (int i = 0; i < gaps.Count; i++)
+            {
+                var g = gaps[i];
+                var inward = -Layout.Dirs[gapSides[i]];
+                var row = Lane(g, gapSides[i], 1);
+                bool hit = false;
+                for (int k = 0; k < Mathf.Max(tw, th) && !hit; k++, row.position += inward)
+                    foreach (var c in row.allPositionsWithin)
+                    {
+                        if (!InRoom(c) || !inner[c.x, c.y]) continue;
+                        hit |= painted[c.x, c.y];
+                        floor[c.x, c.y] = true;
+                    }
+                if (!hit)
+                {
+                    var from = Vector2Int.FloorToInt(g.center);
+                    Vector2Int to = from;
+                    int best = int.MaxValue;
+                    for (int x = 0; x < tw; x++)
+                        for (int y = 0; y < th; y++)
+                            if (painted[x, y] && (new Vector2Int(x, y) - from).sqrMagnitude < best) { best = (new Vector2Int(x, y) - from).sqrMagnitude; to = new Vector2Int(x, y); }
+                    Join(from, new Vector2Int(to.x, from.y), DoorW + 2);
+                    Join(new Vector2Int(to.x, from.y), to, DoorW + 2);
+                    for (int x = 0; x < tw; x++)
+                        for (int y = 0; y < th; y++)
+                            floor[x, y] &= inner[x, y] || painted[x, y];
+                }
+            }
+
+            for (int x = 0; x < tw; x++)
+                for (int y = 0; y < th; y++)
+                {
+                    var c = new Vector2Int(x, y);
+                    if (!painted[x, y]) { if (room.decals) room.decals.SetTile((Vector3Int)c, null); continue; }
+                    bool joins = Layout.Dirs.Any(d => Floor(c + d) && !painted[c.x + d.x, c.y + d.y]);
+                    if (joins && room.floor.GetTile((Vector3Int)c) != fill) Put(room.floor, c, fill, I);
+                }
+        }
+
         public void Shape()
         {
-            if (st.shapes == Shapes.None || rng.NextDouble() > st.shapeChance) return;
+            if (st.shapes == Shapes.None || !st.CanTurn || rng.NextDouble() > st.shapeChance) return;
             var opts = new List<Action>();
             if ((st.shapes & Shapes.Cut) != 0) opts.Add(Cut);
             if ((st.shapes & Shapes.Holes) != 0) opts.Add(Holes);
@@ -353,8 +432,15 @@ public static class Painter
             return d;
         }
 
-        public void Floor()
+        public void Floor(bool all = true)
         {
+            if (!all)
+            {
+                for (int x = 0; x < tw; x++)
+                    for (int y = 0; y < th; y++)
+                        if (floor[x, y] && !room.floor.HasTile(new Vector3Int(x, y, 0))) Put(room.floor, new Vector2Int(x, y), fill, I);
+                return;
+            }
             if (st.floor.Length == 0) return;
             float ox = rng.Next(1000), oy = rng.Next(1000);
             for (int x = 0; x < tw; x++)
@@ -374,6 +460,7 @@ public static class Painter
 
         public void Walls(Func<Vector2Int, bool> only = null)
         {
+            gapFloor = st.doorOuter.Length < DoorW;
             for (int x = 0; x < tw; x++)
                 for (int y = 0; y < th; y++)
                 {
@@ -400,11 +487,12 @@ public static class Painter
         (int kind, int k) WallKind(Vector2Int c)
         {
             int d = Dist(c);
-            int m = Mask(c, n => Dist(n) < d);
+            bool In(Vector2Int n) => Dist(n) < d || gapFloor && IsGap(n);
+            int m = Mask(c, In);
             int b = Bits(m);
             if (b == 0)
             {
-                for (int k = 0; k < 4; k++) if (Dist(c + Diag[k]) < d) return (1, (k + 2) % 4);
+                for (int k = 0; k < 4; k++) if (In(c + Diag[k])) return (1, (k + 2) % 4);
                 return (-1, 0);
             }
             if (b == 2 && Corner(m, out int q)) return (2, (q + 2) % 4);
@@ -425,7 +513,7 @@ public static class Painter
             if (kind == 2)
             {
                 if (r.inside) Put(map, c, r.inside, CornerM[side] * Fix(r.insideFix));
-                else if (!floorEdge) Put(map, c, r.corner ? r.corner : r.side[0], CornerM[side] * Fix(r.cornerFix));
+                else if (!floorEdge) Put(map, c, r.side[c.x % r.side.Length], EdgeM[side < 2 ? 0 : 2] * Fix(r.sideFix));
                 return;
             }
 
@@ -441,9 +529,7 @@ public static class Painter
             TileBase tile = r.side[i % r.side.Length];
             bool mirror = false;
             var fix = Fix(r.sideFix);
-            bool gapNext = IsGap(c + along), gapPrev = IsGap(c - along);
-            if (r.jamb && (gapNext || gapPrev)) { tile = r.jamb; mirror = gapNext; fix = Fix(r.jambFix); }
-            else if (r.nearCorner && (CornerAt(c + along) || CornerAt(c - along))) { tile = r.nearCorner; mirror = CornerAt(c + along); }
+            if (r.nearCorner && (CornerAt(c + along) || CornerAt(c - along))) { tile = r.nearCorner; mirror = CornerAt(c + along); }
             Put(map, c, tile, EdgeM[side] * (mirror ? FlipX : I) * fix);
         }
 
@@ -557,7 +643,7 @@ public static class Painter
             {
                 int face = faceWall ? Against(c) : 0;
                 if (face < 0) return false;
-                stamps.Add(new Stamp(c, tile, face));
+                stamps.Add(new Stamp(c, tile, face, p));
             }
             return Commit(p, stamps) || (mirror && all.Count > cells.Count && Place(p, cells, faceWall, false));
         }
@@ -577,7 +663,7 @@ public static class Painter
             while (stamps.Count < len)
             {
                 var tile = Pick(p.tiles);
-                int wide = Dims(tile).x;
+                int wide = p.Block ? p.size.x : Dims(tile).x;
                 var cell = dir.x + dir.y < 0 ? c - along * (wide - 1) : c;
                 bool ok = true;
                 for (int k = 0; k < wide && ok; k++)
@@ -586,7 +672,7 @@ public static class Painter
                     ok = Floor(f) && !keep[f.x, f.y] && !used[f.x, f.y] && IsWall(f + Layout.Dirs[face]);
                 }
                 if (!ok) break;
-                stamps.Add(new Stamp(cell, tile, face));
+                stamps.Add(new Stamp(cell, tile, face, p));
                 c += dir * wide;
             }
             return stamps.Count >= 2 && Commit(p, stamps);
@@ -599,7 +685,7 @@ public static class Painter
             var mid = spots[rng.Next(spots.Count)];
             int len = rng.Next(3, 9);
             var stamps = new List<Stamp>();
-            for (int i = 0; i < len; i++) stamps.Add(new Stamp(new Vector2Int(mid.x - len / 2 + i, mid.y), Pick(p.tiles), 0));
+            for (int i = 0; i < len; i += p.Block ? p.size.x : 1) stamps.Add(new Stamp(new Vector2Int(mid.x - len / 2 + i, mid.y), Pick(p.tiles), 0, p));
             return Commit(p, stamps, true);
         }
 
@@ -689,7 +775,8 @@ public static class Painter
             public Vector2Int cell;
             public TileBase tile;
             public int face;
-            public Stamp(Vector2Int c, TileBase t, int f) { cell = c; tile = t; face = f; }
+            public Prop block;
+            public Stamp(Vector2Int c, TileBase t, int f, Prop p = null) { cell = c; tile = t; face = f; block = p != null && p.Block ? p : null; }
         }
 
         static Vector2Int Dims(TileBase tile)
@@ -699,9 +786,11 @@ public static class Painter
             return new Vector2Int(Mathf.Max(1, Mathf.RoundToInt(b.x)), Mathf.Max(1, Mathf.RoundToInt(b.y)));
         }
 
+        static Vector2Int Size(Stamp s) => s.block != null ? s.block.size : Dims(s.tile);
+
         IEnumerable<Vector2Int> Foot(Stamp s)
         {
-            var d = Dims(s.tile);
+            var d = Size(s);
             var along = s.face % 2 == 0 ? Vector2Int.right : Vector2Int.up;
             var deep = -Layout.Dirs[s.face];
             for (int a = 0; a < d.x; a++)
@@ -711,6 +800,7 @@ public static class Painter
 
         Vector3 Nudge(Stamp s)
         {
+            if (s.block != null) return Vector3.zero;
             var d = Dims(s.tile);
             Vector2 along = s.face % 2 == 0 ? Vector2.right : Vector2.up;
             Vector2 deep = -(Vector2)Layout.Dirs[s.face];
@@ -734,6 +824,17 @@ public static class Painter
 
             foreach (var s in stamps)
             {
+                if (s.block != null)
+                {
+                    var b = s.block;
+                    var along = s.face % 2 == 0 ? Vector2Int.right : Vector2Int.up;
+                    var deep = -Layout.Dirs[s.face];
+                    for (int r = 0; r < b.size.y; r++)
+                        for (int c = 0; c < b.size.x; c++)
+                            if (r * b.size.x + c < b.tiles.Length)
+                                Put(p.solid ? room.walls : room.decals, s.cell + along * c + deep * r, b.tiles[r * b.size.x + c], FaceM[s.face] * (b.mirrorEnd && c == b.size.x - 1 ? FlipX : I) * Fix(b.turn));
+                    continue;
+                }
                 var nudge = Nudge(s);
                 Put(p.solid ? room.walls : room.decals, s.cell, s.tile, Matrix4x4.Translate(nudge) * FaceM[s.face]);
                 if (p.prefab)
@@ -872,7 +973,8 @@ public static class Painter
                 bool hugging = Layout.Dirs.Any(d => InRoom(c + d) && solid[c.x + d.x, c.y + d.y]);
                 if (!hugging) res.Add(c);
             }
-            return res;
+            if (res.Count >= 12) return res;
+            return reach.Where(c => Floor(c) && !solid[c.x, c.y] && GapDist(c, gaps) >= 3).ToList();
         }
     }
 }

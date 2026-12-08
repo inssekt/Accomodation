@@ -35,7 +35,7 @@ MonoBehaviour:
     sideV: []
     nearCorner: {fileID: 11400000, guid: d149e2052bce63a4aa345ed05c0db332, type: 2}
     jamb: {fileID: 0}
-    inside: {fileID: 0}
+    inside: {fileID: 11400000, guid: 396d959e2e5572b4bb243a1d06a291b5, type: 2}
     sideFix: 0
     cornerFix: 0
     jambFix: 0
@@ -47,7 +47,7 @@ MonoBehaviour:
     sideV: []
     nearCorner: {fileID: 0}
     jamb: {fileID: 0}
-    inside: {fileID: 0}
+    inside: {fileID: 11400000, guid: 396d959e2e5572b4bb243a1d06a291b5, type: 2}
     sideFix: 0
     cornerFix: 0
     jambFix: 0

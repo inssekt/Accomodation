@@ -17,6 +17,8 @@ public class Room : MonoBehaviour
     [Tooltip("used to wall up doorways that lead nowhere. empty = whatever the floor uses")]
     public RoomStyle style;
     [Range(1, 2)] public int thickness = 2;
+    [Tooltip("just paint the floor and furniture, the walls and doorways get drawn round it for whatever doors this room ends up with")]
+    public bool autoWalls;
     [Tooltip("map cells this covers, 2x1 is a long room. presets have to be full rectangles")]
     public Vector2Int span = Vector2Int.one;
     [Tooltip("random enemies from the floor list spawn here. leave empty to just use free floor")]
@@ -123,7 +125,7 @@ public class Room : MonoBehaviour
         Node = node;
         node.room = this;
         fd = floorData;
-        budget = node.kind == RoomKind.Start ? 0 : enemyBudget;
+        budget = node.kind == RoomKind.Fight || node.kind == RoomKind.Boss ? enemyBudget : 0;
         waves = node.kind == RoomKind.Boss && fixedEnemies.Count == 0 ? Mathf.Max(1, fd.bossWaves) : 1;
         rng = random;
 
@@ -155,8 +157,21 @@ public class Room : MonoBehaviour
         var c = Vector2Int.FloorToInt((p - (Vector2)transform.position) / Cell);
         if (walkable == null || c.x < 0 || c.y < 0 || c.x >= TW || c.y >= TH || !walkable[c.x, c.y]) return false;
         foreach (var g in gaps)
-            if (new RectInt(g.xMin - 1, g.yMin - 1, g.width + 2, g.height + 2).Contains(c)) return false;
+            if (new RectInt(g.xMin - 2, g.yMin - 2, g.width + 4, g.height + 4).Contains(c)) return false;
         return true;
+    }
+
+    public bool OnFloor(Vector2 p)
+    {
+        var c = Vector2Int.FloorToInt((p - (Vector2)transform.position) / Cell);
+        if (gaps.Exists(g => g.Contains(c))) return true;
+        return walkable != null && c.x >= 0 && c.y >= 0 && c.x < TW && c.y < TH && walkable[c.x, c.y];
+    }
+
+    public Vector2 NearestFree(Vector2 p)
+    {
+        if (freeCells == null || freeCells.Count == 0) return Center;
+        return freeCells.Select(CellToWorld).OrderBy(w => (w - p).sqrMagnitude).First();
     }
 
     public void Show(bool on)
@@ -267,6 +282,15 @@ public class Room : MonoBehaviour
     void Lock(bool on)
     {
         foreach (var d in doors) d.Shut(on);
+        if (!on) return;
+        var player = GameObject.FindWithTag("Player");
+        if (!player || !player.TryGetComponent(out Rigidbody2D body)) return;
+        foreach (var d in doors)
+            if (d.GetComponent<Collider2D>().Distance(player.GetComponent<Collider2D>()).distance < 0.05f)
+            {
+                body.position = NearestFree(body.position);
+                break;
+            }
     }
 
     public Vector2 CellToWorld(Vector2Int c) => (Vector2)transform.position + ((Vector2)c + Vector2.one * 0.5f) * Cell;

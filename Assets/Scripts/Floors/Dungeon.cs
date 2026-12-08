@@ -13,9 +13,13 @@ public class Dungeon : MonoBehaviour
     public readonly List<MapNode> rooms = new List<MapNode>();
     public readonly Dictionary<Vector2Int, MapNode> grid = new Dictionary<Vector2Int, MapNode>();
     public Room Current { get; private set; }
+    public int ClearedRooms { get; private set; }
     public event Action Changed;
 
     Transform root;
+    FloorData fd;
+    Rigidbody2D playerBody;
+    float stuckFor;
 
     public void Build(FloorData fd, int seed)
     {
@@ -27,6 +31,7 @@ public class Dungeon : MonoBehaviour
         rooms.Clear();
         grid.Clear();
         Current = null;
+        this.fd = fd;
         root = new GameObject(fd.title).transform;
         root.SetParent(transform, false);
 
@@ -45,7 +50,7 @@ public class Dungeon : MonoBehaviour
             if (n.kind == RoomKind.Boss) prefab = fd.bossRoom;
             else if (n.kind == RoomKind.Fight && rng.NextDouble() < fd.presetChance)
             {
-                var fits = presets.Where(p => p.span == span && n.cells.Count == span.x * span.y).ToList();
+                var fits = presets.Where(p => p.span == span && n.cells.Count == span.x * span.y && (!p.style || p.style.Fits(n.Doors))).ToList();
                 if (fits.Count > 0)
                 {
                     prefab = fits[rng.Next(fits.Count)];
@@ -56,21 +61,27 @@ public class Dungeon : MonoBehaviour
             Room r;
             RoomStyle st = null;
             List<Vector2Int> cells = null;
+            var exits = n.links.Select(l => (l.cell - n.pos, l.side)).ToList();
             if (prefab)
             {
                 r = Instantiate(prefab, pos, Quaternion.identity, root);
+                if (r.autoWalls)
+                {
+                    st = r.style ? r.style : fd.PickStyle(n.Doors, rng, false);
+                    cells = Painter.Dress(r, st, exits, rng);
+                }
             }
             else
             {
                 r = Room.Blank("room", root, span, n.cells.Select(c => c - n.pos));
                 r.transform.position = pos;
-                st = n.kind == RoomKind.Start && fd.startStyle ? fd.startStyle : fd.PickStyle(n.Doors, rng);
+                bool rect = n.cells.Count == span.x * span.y;
+                st = n.kind == RoomKind.Start && fd.startStyle ? fd.startStyle : fd.PickStyle(n.Doors, rng, rect);
                 if (!st)
                 {
                     Debug.LogError(fd.name + " has no room styles", fd);
                     return;
                 }
-                var exits = n.links.Select(l => (l.cell - n.pos, l.side)).ToList();
                 cells = Painter.Paint(r, st, exits, rng, keepCenter: n.kind != RoomKind.Fight);
             }
 
@@ -78,6 +89,8 @@ public class Dungeon : MonoBehaviour
             int budget = Mathf.RoundToInt(fd.BudgetFor(n.depth) * (1 + 0.5f * (n.cells.Count - 1)));
             r.Setup(n, fd, budget, new System.Random(rng.Next()), cells);
             r.OnCleared += Cleared;
+            if (n.kind == RoomKind.Stash)
+                for (int i = 0; i < fd.stashCount; i++) Drop(r);
         }
 
         var start = layout.First(n => n.kind == RoomKind.Start).room;
@@ -101,6 +114,20 @@ public class Dungeon : MonoBehaviour
             Current.Enter();
             Changed?.Invoke();
         }
+        Unstick();
+    }
+
+    void Unstick()
+    {
+        if (!playerBody) playerBody = player.GetComponent<Rigidbody2D>();
+        if (!Current || !playerBody || !playerBody.simulated) { stuckFor = 0; return; }
+        bool ok = grid.ContainsKey(new Vector2Int(Mathf.FloorToInt(player.position.x / Room.Size.x), Mathf.FloorToInt(player.position.y / Room.Size.y)))
+            && Current.OnFloor(player.position) && !Physics2D.OverlapCircle(player.position, 0.15f, LayerMask.GetMask("Walls"));
+        stuckFor = ok ? 0 : stuckFor + Time.deltaTime;
+        if (stuckFor < 0.3f) return;
+        stuckFor = 0;
+        playerBody.position = Current.NearestFree(player.position);
+        playerBody.linearVelocity = Vector2.zero;
     }
 
     void Enter(Room r, bool snap)
@@ -122,11 +149,28 @@ public class Dungeon : MonoBehaviour
 
     void Cleared(Room r)
     {
-        if (r.Node.kind == RoomKind.Boss && liftPrefab)
+        var kind = r.Node.kind;
+        if (kind == RoomKind.Fight || kind == RoomKind.Boss) ClearedRooms++;
+        if (kind == RoomKind.Fight && UnityEngine.Random.value < fd.dropChance) Drop(r);
+        if (kind == RoomKind.Boss)
         {
             var at = r.liftPoint ? (Vector2)r.liftPoint.position : r.Center;
-            Instantiate(liftPrefab, at, Quaternion.identity, r.transform);
+            if (liftPrefab) Instantiate(liftPrefab, at, Quaternion.identity, r.transform);
+            Drop(r);
+            Drop(r);
         }
         Changed?.Invoke();
+    }
+
+    void Drop(Room r)
+    {
+        var pick = fd.drops.Where(d => d).ToArray();
+        if (pick.Length == 0) return;
+        var taken = r.GetComponentsInChildren<Pickup>().Select(p => (Vector2)p.transform.position)
+            .Concat(r.GetComponentsInChildren<Lift>().Select(l => (Vector2)l.transform.position)).ToList();
+        var at = r.FreeCells.Select(r.CellToWorld).OrderBy(w => (w - r.Center).sqrMagnitude)
+            .FirstOrDefault(w => taken.TrueForAll(o => (o - w).sqrMagnitude > 1.6f));
+        if (at == default) at = r.Center;
+        Instantiate(pick[UnityEngine.Random.Range(0, pick.Length)], at, Quaternion.identity, r.transform);
     }
 }

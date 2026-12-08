@@ -37,20 +37,20 @@ MonoBehaviour:
     sideV: []
     nearCorner: {fileID: 11400000, guid: 5567c168e6de17b4492983c61c5f482d, type: 2}
     jamb: {fileID: 0}
-    inside: {fileID: 0}
+    inside: {fileID: 11400000, guid: 68e675835e0ed464d9099c1553957569, type: 2}
     sideFix: 0
     cornerFix: 0
     jambFix: 0
     insideFix: 0
   innerWall:
-    corner: {fileID: 11400000, guid: 5991a1d457c731b44bd6dcab1468583c, type: 2}
+    corner: {fileID: 11400000, guid: 68e675835e0ed464d9099c1553957569, type: 2}
     side:
     - {fileID: 11400000, guid: fbde02cbde166c148a2e1f85a7b0cfb3, type: 2}
     - {fileID: 11400000, guid: c585b2ed382c0524ebb4d5b53185f02b, type: 2}
     sideV: []
-    nearCorner: {fileID: 11400000, guid: 68e675835e0ed464d9099c1553957569, type: 2}
+    nearCorner: {fileID: 0}
     jamb: {fileID: 0}
-    inside: {fileID: 0}
+    inside: {fileID: 11400000, guid: 68e675835e0ed464d9099c1553957569, type: 2}
     sideFix: 0
     cornerFix: 0
     jambFix: 0

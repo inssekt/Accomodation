@@ -22,6 +22,9 @@ public class GameManager : MonoBehaviour
     public bool Paused { get; private set; }
     public bool Over { get; private set; }
     public int Seed => seed;
+    public string Summary => $"made it to {Floor.title}\n{dungeon.ClearedRooms} rooms cleared in {Mathf.FloorToInt(Time.time - started) / 60}:{Mathf.FloorToInt(Time.time - started) % 60:00}";
+
+    float started;
 
     void Awake()
     {
@@ -44,6 +47,7 @@ public class GameManager : MonoBehaviour
         if (PlayerHp) PlayerHp.onDied.AddListener(() => StartCoroutine(End(false)));
 
         if (seed == 0) seed = Random.Range(1, 999999);
+        started = Time.time;
         Go(0);
     }
 

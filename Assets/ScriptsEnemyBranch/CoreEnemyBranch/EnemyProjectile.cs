@@ -177,6 +177,5 @@ public class EnemyProjectile : MonoBehaviour
         _removeTime = (playDuringFreeze ? Time.unscaledTime : Time.time) + hitAnimationTime;
  
         if (victim != null) victim.TakeDamage(_damage, _direction);
-        Debug.Log($"{name} deflected:{IsDeflected} hit '{other.name}' (layer {LayerMask.LayerToName(other.gameObject.layer)}), Health found: {victim != null}, damage: {_damage}");
     }
 }

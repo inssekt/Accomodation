@@ -15,6 +15,7 @@ public class Minimap : MonoBehaviour
     [SerializeField] Color unknown = new Color(0.2f, 0.2f, 0.25f, 0.85f);
     [SerializeField] Color boss = new Color(0.9f, 0.15f, 0.15f);
     [SerializeField] Color lift = new Color(0.3f, 0.85f, 1f);
+    [SerializeField] Color stash = new Color(1f, 0.8f, 0.2f);
 
     RectTransform frame;
     Vector2 smallAnchor, smallPivot, smallPos, smallSize;
@@ -72,6 +73,7 @@ public class Minimap : MonoBehaviour
                 Box(Pos(c) + new Vector2(r ? gap : 0, u ? gap : 0) * 0.5f, size, col);
             }
             if (n.kind == RoomKind.Boss) Box(Pos(n.pos), cell * 0.45f, n.room && n.room.Cleared ? lift : boss);
+            if (n.kind == RoomKind.Stash) Box(Pos(n.pos), cell * 0.45f, stash);
         }
         if (cur != null) content.anchoredPosition = -Pos(PlayerCell(cur)) * content.localScale.x;
     }

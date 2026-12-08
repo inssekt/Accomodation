@@ -34,9 +34,15 @@ public class FloorData : ScriptableObject
     public int maxBudget = 10;
     public int bossWaves = 3;
 
-    public RoomStyle PickStyle(int doorCount, System.Random rng)
+    [Header("pickups")]
+    public Pickup[] drops = new Pickup[0];
+    [Range(0, 1)] public float dropChance = 0.35f;
+    public int stashCount = 3;
+
+    public RoomStyle PickStyle(int doorCount, System.Random rng, bool rect = true)
     {
-        var ok = Array.FindAll(styles, s => s && s.Fits(doorCount));
+        var ok = Array.FindAll(styles, s => s && s.Fits(doorCount) && (rect || s.CanTurn));
+        if (ok.Length == 0) ok = Array.FindAll(styles, s => s && (rect || s.CanTurn));
         if (ok.Length == 0) ok = Array.FindAll(styles, s => s);
         return ok.Length == 0 ? null : ok[rng.Next(ok.Length)];
     }
