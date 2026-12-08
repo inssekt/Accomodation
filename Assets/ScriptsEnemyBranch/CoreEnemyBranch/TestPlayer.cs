@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
  
 /// <summary>
 /// A bare-bones top-down player for testing enemies and hazards.
-/// Controls: WASD or arrow keys to move, Space to swing.
+/// Controls: WASD or arrow keys to move, left click to swing at the mouse.
 /// Replace it with the team's real controller later. That controller needs a Health, a Stunnable,
 /// and one rule: ignore input while Stunnable.IsStunned is true.
 /// To make enemies fly away from a hit, the real attack must call TakeDamage(damage, direction)
@@ -35,26 +35,26 @@ public class TestPlayer : MonoBehaviour
     private Vector2 _facing = Vector2.down;
     private float _nextAttackTime;
     private GUIStyle _hudStyle;
-    private Animator animator;
+    private PlayerLook _look;
+    private PlayerStats _stats;
 
     private void Awake()
     {
         _body = GetComponent<Rigidbody2D>();
         _health = GetComponent<Health>();
         _stunnable = GetComponent<Stunnable>();
-        animator = GetComponent<Animator>();
+        _look = GetComponent<PlayerLook>();
+
+        _stats = GetComponent<PlayerStats>();
     }
  
     private void Update()
     {
         bool canAct = _health.IsAlive && !_stunnable.IsStunned;
 
-        if (animator) animator.SetBool("isWalking", true);
-
         _moveInput = canAct ? Vector2.ClampMagnitude(ReadMove(), 1f) : Vector2.zero;
-        //animator.SetBool("InputX", _moveInput.x);
-        //animator.SetBool("InputY", _moveInput.y);
         if (_moveInput.sqrMagnitude > 0.01f) _facing = _moveInput.normalized;
+        if (_look) _look.Move(_moveInput);
  
         if (canAct && AttackPressed() && Time.time >= _nextAttackTime) Attack();
     }
@@ -62,7 +62,7 @@ public class TestPlayer : MonoBehaviour
     private void FixedUpdate()
     {
         if (_health.IsAlive && !_stunnable.IsStunned)
-            _body.linearVelocity = _moveInput * moveSpeed;
+            _body.linearVelocity = _moveInput * moveSpeed * (_stats ? _stats.speedMult : 1f);
         else
             _body.linearVelocity = Vector2.MoveTowards(_body.linearVelocity, Vector2.zero, stunnedDeceleration * Time.fixedDeltaTime);
     }
@@ -70,8 +70,10 @@ public class TestPlayer : MonoBehaviour
     private void Attack()
     {
         _nextAttackTime = Time.time + attackCooldown;
+        Vector2 aim = Aim();
+        if (_look) _look.Swing(aim);
  
-        Vector2 center = (Vector2)transform.position + _facing * attackReach;
+        Vector2 center = (Vector2)transform.position + aim * attackReach;
         foreach (Collider2D hit in Physics2D.OverlapCircleAll(center, attackRadius, enemyLayers))
         {
             Health victim = hit.GetComponentInParent<Health>();
@@ -79,7 +81,7 @@ public class TestPlayer : MonoBehaviour
  
             // The blow travels from the player through the enemy. A dying enemy is flung this way.
             Vector2 away = (Vector2)victim.transform.position - (Vector2)transform.position;
-            Vector2 direction = away.sqrMagnitude > 0.0001f ? away.normalized : _facing;
+            Vector2 direction = away.sqrMagnitude > 0.0001f ? away.normalized : aim;
  
             victim.TakeDamage(attackDamage, direction);
         }
@@ -101,12 +103,26 @@ public class TestPlayer : MonoBehaviour
 #endif
     }
  
+    private Vector2 Aim()
+    {
+        Camera cam = Camera.main;
+        if (cam == null) return _facing;
+#if ENABLE_INPUT_SYSTEM
+        if (Mouse.current == null) return _facing;
+        Vector2 screen = Mouse.current.position.ReadValue();
+#else
+        Vector2 screen = Input.mousePosition;
+#endif
+        Vector2 away = (Vector2)cam.ScreenToWorldPoint(screen) - (Vector2)transform.position;
+        return away.sqrMagnitude > 0.0001f ? away.normalized : _facing;
+    }
+
     private static bool AttackPressed()
     {
 #if ENABLE_INPUT_SYSTEM
-        return Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame;
+        return Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
 #else
-        return Input.GetKeyDown(KeyCode.Space);
+        return Input.GetMouseButtonDown(0);
 #endif
     }
  

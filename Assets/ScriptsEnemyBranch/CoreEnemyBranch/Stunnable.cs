@@ -25,6 +25,8 @@ public class Stunnable : MonoBehaviour
     private Color _baseColor = Color.white;
 
     public bool IsStunned => Time.time < _stunEndTime;
+    public bool Slipped { get; private set; }
+    public float Duration { get; private set; }
     public float TimeRemaining => Mathf.Max(0f, _stunEndTime - Time.time);
 
     private void Awake()
@@ -34,9 +36,15 @@ public class Stunnable : MonoBehaviour
     }
 
     /// <summary>Returns true if the stun was applied.</summary>
-    public bool Stun(float duration)
+    public bool Stun(float duration) => Stun(duration, false);
+
+    /// <summary>Same as Stun, but slipped = true plays the fall over and get up animation.</summary>
+    public bool Stun(float duration, bool slipped, bool ignoreImmunity = false)
     {
-        if (duration <= 0f || Time.time < _immuneUntil) return false;
+        if (duration <= 0f || (!ignoreImmunity && Time.time < _immuneUntil)) return false;
+
+        Slipped = slipped;
+        Duration = duration;
 
         _stunEndTime = Time.time + duration;
         _immuneUntil = _stunEndTime + immunityAfterStun;
