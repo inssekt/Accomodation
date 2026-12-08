@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
  
@@ -45,6 +46,10 @@ public class WashingMachine : MonoBehaviour
     [SerializeField, Min(0f)] private float stunAfterRelease = 1f;
     [Tooltip("Where the player is spat out, relative to the machine. (0, -1.5) is just below it.")]
     [SerializeField] private Vector2 releaseOffset = new Vector2(0f, -1.5f);
+    [Tooltip("How long the player flies through the air when spat out.")]
+    [SerializeField, Min(0.05f)] private float flingTime = 0.45f;
+    [Tooltip("How high the spat out player arcs, in world units.")]
+    [SerializeField, Min(0f)] private float flingHeight = 0.8f;
  
     [Header("Visuals")]
     [SerializeField] private SpriteRenderer spriteRenderer;
@@ -89,6 +94,8 @@ public class WashingMachine : MonoBehaviour
     private Health _victimHealth;
     private Renderer[] _victimRenderers;
     private bool[] _victimRendererStates;
+    private Rigidbody2D _flung;
+    private Vector2 _flingTo;
  
     private bool CanShake => visualRoot != null && visualRoot != transform;
  
@@ -126,7 +133,8 @@ public class WashingMachine : MonoBehaviour
     private void OnDisable()
     {
         // If the machine is switched off or destroyed with someone inside, give them back.
-        if (_state == State.Occupied) ReleaseVictim();
+        if (_state == State.Occupied) ReleaseVictim(false);
+        if (_flung != null) Land();
     }
  
     private void Update()
@@ -162,7 +170,8 @@ public class WashingMachine : MonoBehaviour
         if (body == null) return;
  
         Vector2 center = transform.position;
-        if (pullBlockers.value != 0 && Physics2D.Linecast(center, body.position, pullBlockers)) return;
+        int blockers = pullBlockers.value != 0 ? pullBlockers.value : LayerMask.GetMask("Walls");
+        if (Physics2D.Linecast(center, body.position, blockers)) return;
  
         // The machine is solid, so measure the gap between the two colliders, not the distance to the centre.
         ColliderDistance2D gap = hit.Distance(_collider);
@@ -217,7 +226,7 @@ public class WashingMachine : MonoBehaviour
         _nextDamageTime = Time.time + damageTickInterval;
  
         // One stun covers the whole stay plus the recovery after being spat out.
-        if (stunnable != null) stunnable.Stun(holdTime + stunAfterRelease);
+        if (stunnable != null) stunnable.Stun(holdTime + 0.1f, false, true);
  
         HideVictim();
         SetState(State.Occupied);
@@ -256,7 +265,7 @@ public class WashingMachine : MonoBehaviour
     {
         GameObject victim = _victimBody != null ? _victimBody.gameObject : null;
  
-        ReleaseVictim();
+        ReleaseVictim(true);
         SetState(State.Closed);
  
         if (victim != null) onRelease.Invoke(victim);
@@ -281,14 +290,41 @@ public class WashingMachine : MonoBehaviour
         _victimBody.simulated = false;
     }
  
-    private void ReleaseVictim()
+    // Spit out at the release offset, or the nearest spot round the machine that isn't in a wall.
+    private Vector2 ClearSpot(Vector2 wanted)
+    {
+        int walls = pullBlockers.value != 0 ? pullBlockers.value : LayerMask.GetMask("Walls");
+        Vector2 center = transform.position;
+        float reach = Mathf.Max(releaseOffset.magnitude, 1f);
+        float start = Mathf.Atan2(wanted.y - center.y, wanted.x - center.x);
+        for (int ring = 0; ring < 3; ring++)
+            for (int i = 0; i < 8; i++)
+            {
+                float a = start + (i % 2 == 0 ? 1 : -1) * ((i + 1) / 2) * Mathf.PI / 4f;
+                Vector2 p = center + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * (reach + ring * 0.6f);
+                if (!Physics2D.OverlapCircle(p, 0.5f, walls) && !Physics2D.Linecast(center, p, walls)) return p;
+            }
+        return wanted;
+    }
+
+    private void ReleaseVictim(bool fling)
     {
         if (_victimBody != null)
         {
-            Vector3 spitOut = transform.TransformPoint(releaseOffset);
-            _victimBody.transform.position = new Vector3(spitOut.x, spitOut.y, _victimBody.transform.position.z);
-            _victimBody.simulated = true;
-            _victimBody.linearVelocity = Vector2.zero;
+            Vector2 spitOut = ClearSpot(transform.TransformPoint(releaseOffset));
+            bool alive = _victimHealth == null || _victimHealth.IsAlive;
+            if (fling && alive && isActiveAndEnabled)
+            {
+                Stunnable stunnable = _victimBody.GetComponentInParent<Stunnable>();
+                if (stunnable != null) stunnable.Stun(flingTime + stunAfterRelease, true, true);
+                StartCoroutine(Fling(_victimBody, transform.position, spitOut));
+            }
+            else
+            {
+                _victimBody.transform.position = new Vector3(spitOut.x, spitOut.y, _victimBody.transform.position.z);
+                _victimBody.simulated = true;
+                _victimBody.linearVelocity = Vector2.zero;
+            }
         }
  
         if (_victimRenderers != null)
@@ -305,6 +341,34 @@ public class WashingMachine : MonoBehaviour
         _victimRendererStates = null;
     }
  
+    // The player arcs out of the drum spinning, and lands in the slip pose.
+    private IEnumerator Fling(Rigidbody2D body, Vector2 from, Vector2 to)
+    {
+        _flung = body;
+        _flingTo = to;
+        float spin = to.x >= from.x ? -360f : 360f;
+        for (float k = 0f; k < 1f; k += Time.deltaTime / flingTime)
+        {
+            if (body == null) { _flung = null; yield break; }
+            Vector2 p = Vector2.Lerp(from, to, k) + Vector2.up * (4f * k * (1f - k) * flingHeight);
+            body.transform.SetPositionAndRotation(new Vector3(p.x, p.y, body.transform.position.z), Quaternion.Euler(0f, 0f, spin * k));
+            yield return null;
+        }
+        Land();
+    }
+
+    private void Land()
+    {
+        if (_flung != null)
+        {
+            Transform t = _flung.transform;
+            t.SetPositionAndRotation(new Vector3(_flingTo.x, _flingTo.y, t.position.z), Quaternion.identity);
+            _flung.simulated = true;
+            _flung.linearVelocity = Vector2.zero;
+        }
+        _flung = null;
+    }
+
     private void ApplyVisuals()
     {
         if (spriteRenderer != null)

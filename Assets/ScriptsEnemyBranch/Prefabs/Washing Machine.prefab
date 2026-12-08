@@ -78,7 +78,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.64, y: 0.64}
   m_EdgeRadius: 0
 --- !u!114 &6681766944020516838
 MonoBehaviour:
@@ -97,15 +97,32 @@ MonoBehaviour:
   minOpenTime: 1.5
   maxOpenTime: 3
   warningTime: 0.6
-  stunRadius: 2.2
-  stunDuration: 2
   victimLayers:
     serializedVersion: 2
     m_Bits: 256
+  pullRadius: 3
+  pullSpeed: 3.5
+  pullBlockers:
+    serializedVersion: 2
+    m_Bits: 0
+  captureDistance: 0.15
+  minHoldTime: 2
+  maxHoldTime: 3
+  damagePerSecond: 10
+  damageTickInterval: 0.5
+  stunAfterRelease: 1.4
+  releaseOffset: {x: 0, y: -1.4}
   spriteRenderer: {fileID: 0}
-  closedColor: {r: 0.07676221, g: 0.43543717, b: 0.7075472, a: 1}
-  warningColor: {r: 1, g: 0.85, b: 0.3, a: 1}
-  openColor: {r: 0.9, g: 0.3, b: 0.3, a: 1}
+  closedColor: {r: 1, g: 1, b: 1, a: 1}
+  warningColor: {r: 1, g: 0.92, b: 0.55, a: 1}
+  openColor: {r: 1, g: 0.7, b: 0.7, a: 1}
+  occupiedColor: {r: 0.85, g: 0.75, b: 1, a: 1}
+  occupiedSprite: {fileID: 0}
+  visualRoot: {fileID: 0}
+  shakeStrength: 0.06
+  shakeSpeed: 40
+  animator: {fileID: 0}
+  occupiedParameter: Occupied
   onWarning:
     m_PersistentCalls:
       m_Calls: []
@@ -115,7 +132,10 @@ MonoBehaviour:
   onClose:
     m_PersistentCalls:
       m_Calls: []
-  onStun:
+  onCapture:
+    m_PersistentCalls:
+      m_Calls: []
+  onRelease:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &8411749002335764192
@@ -199,8 +219,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: eb5ff5365b71a408f82170d561d7fa91, type: 3}
-  m_Color: {r: 0.4056604, g: 0.15881987, b: 0.15881987, a: 1}
+  m_Sprite: {fileID: 511160524071301252, guid: 6f4d251d81a08d84eb5cde98807eb11b, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
