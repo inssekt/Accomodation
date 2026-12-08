@@ -1,0 +1,585 @@
+fileFormatVersion: 2
+guid: ce89bc8d558d26e489d34f46528f39b5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 939477870451477779
+    second: armsDOWN_0
+  - first:
+      213: 6358557420010067990
+    second: armsDOWN_1
+  - first:
+      213: -1195329805453888698
+    second: armsDOWN_2
+  - first:
+      213: -1130521303313346453
+    second: armsDOWN_3
+  - first:
+      213: -1003310317842354994
+    second: armsDOWN_4
+  - first:
+      213: -3515628721948323032
+    second: armsDOWN_5
+  - first:
+      213: -2342137051884431880
+    second: armsDOWN_6
+  - first:
+      213: 7341459460979547587
+    second: armsDOWN_7
+  - first:
+      213: 7437648713493387089
+    second: armsDOWN_8
+  - first:
+      213: 6042187796631269171
+    second: armsDOWN_9
+  - first:
+      213: -6255752656276242512
+    second: armsDOWN_10
+  - first:
+      213: -7110204244173256638
+    second: armsDOWN_11
+  - first:
+      213: -7728295053929136799
+    second: armsDOWN_12
+  - first:
+      213: -1710895768150302859
+    second: armsDOWN_13
+  - first:
+      213: 5571593862266561385
+    second: armsDOWN_14
+  - first:
+      213: -940965562720927399
+    second: armsDOWN_15
+  - first:
+      213: -4828656662449171577
+    second: armsDOWN_16
+  - first:
+      213: -1200260561869369841
+    second: armsDOWN_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: armsDOWN_0
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 132
+        width: 10
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31dc9964522b90d00800000000000000
+      internalID: 939477870451477779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: armsDOWN_1
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 154
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 618df9fc8422e3850800000000000000
+      internalID: 6358557420010067990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: armsDOWN_2
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 132
+        width: 10
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 643fb7400e5596fe0800000000000000
+      internalID: -1195329805453888698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: armsDOWN_3
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 155
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b601ff84dd49f40f0800000000000000
+      internalID: -1130521303313346453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: armsDOWN_4
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 132
+        width: 11
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecca589e4968312f0800000000000000
+      internalID: -1003310317842354994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: armsDOWN_5
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 154
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8231c12dd4af53fc0800000000000000
+      internalID: -3515628721948323032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: armsDOWN_6
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 132
+        width: 12
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f5d52fa2ce0f7fd0800000000000000
+      internalID: -2342137051884431880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: armsDOWN_7
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 153
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cddd98ab7a12e560800000000000000
+      internalID: 7341459460979547587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: armsDOWN_8
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 68
+        width: 11
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1571aeb3916d73760800000000000000
+      internalID: 7437648713493387089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: armsDOWN_9
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 88
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33f2864c9c92ad350800000000000000
+      internalID: 6042187796631269171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: armsDOWN_10
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 68
+        width: 26
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bfb2ff7a1a1f29a0800000000000000
+      internalID: -6255752656276242512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: armsDOWN_11
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 68
+        width: 26
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 248049159ea735d90800000000000000
+      internalID: -7110204244173256638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: armsDOWN_12
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 68
+        width: 11
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16d352f38949fb490800000000000000
+      internalID: -7728295053929136799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: armsDOWN_13
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 88
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57f9ea31d5da148e0800000000000000
+      internalID: -1710895768150302859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: armsDOWN_14
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 4
+        width: 13
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96325212917425d40800000000000000
+      internalID: 5571593862266561385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: armsDOWN_15
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 25
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 951c4206ec401f2f0800000000000000
+      internalID: -940965562720927399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: armsDOWN_16
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 4
+        width: 11
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 783d46c495a2dfcb0800000000000000
+      internalID: -4828656662449171577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: armsDOWN_17
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 26
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0e8dd3d061d75fe0800000000000000
+      internalID: -1200260561869369841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      armsDOWN_0: 939477870451477779
+      armsDOWN_1: 6358557420010067990
+      armsDOWN_10: -6255752656276242512
+      armsDOWN_11: -7110204244173256638
+      armsDOWN_12: -7728295053929136799
+      armsDOWN_13: -1710895768150302859
+      armsDOWN_14: 5571593862266561385
+      armsDOWN_15: -940965562720927399
+      armsDOWN_16: -4828656662449171577
+      armsDOWN_17: -1200260561869369841
+      armsDOWN_2: -1195329805453888698
+      armsDOWN_3: -1130521303313346453
+      armsDOWN_4: -1003310317842354994
+      armsDOWN_5: -3515628721948323032
+      armsDOWN_6: -2342137051884431880
+      armsDOWN_7: 7341459460979547587
+      armsDOWN_8: 7437648713493387089
+      armsDOWN_9: 6042187796631269171
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -7,6 +7,8 @@ using UnityEngine.Events;
 /// It flies straight through living enemies (Hurt Enemies is off), so enemies never shoot each other.
 /// On a hit it stops, plays its "Hit" animation if it has an Animator, then removes itself.
 /// The hit animation keeps playing while the game is frozen by Hit Stop (Play During Freeze).
+/// /// Can be deflected by ParryProjectiles: after that it flies the new way (optionally homing
+/// on a target) and no longer hurts the deflector.
 /// </summary>
 [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
 public class EnemyProjectile : MonoBehaviour
@@ -21,11 +23,19 @@ public class EnemyProjectile : MonoBehaviour
     [Tooltip("Ticked = the hit animation keeps playing while the game is frozen by Hit Stop. Unticked = it freezes with everything else.")]
     [SerializeField] private bool playDuringFreeze = true;
  
+
+    [Header("Deflect")]
+    [SerializeField] private bool tintWhenDeflected = true;
+    [SerializeField] private Color deflectedColor = Color.cyan;
+    [Tooltip("How fast a deflected bullet turns towards its lock-on target, in degrees per second. Higher = tighter homing.")]
+    [SerializeField, Min(0f)] private float homingTurnSpeed = 720f;
+
     [Header("Events (hook up audio, VFX)")]
     public UnityEvent onHit = new UnityEvent();
  
     private static readonly int HitHash = Animator.StringToHash("Hit");
- 
+    public UnityEvent onDeflected = new UnityEvent();
+
     private Rigidbody2D _body;
     private Collider2D _collider;
     private Animator _animator;
@@ -34,7 +44,14 @@ public class EnemyProjectile : MonoBehaviour
     private float _expireTime;
     private float _removeTime;
     private bool _hasHit;
- 
+    private float _speed;
+    private float _lifetime;
+    private Transform _homingTarget;
+
+    public bool IsDeflected { get; private set; }
+    public bool HasHit => _hasHit;
+    public Vector2 Velocity => _body.linearVelocity;
+
     private void Awake()
     {
         _body = GetComponent<Rigidbody2D>();
@@ -45,14 +62,57 @@ public class EnemyProjectile : MonoBehaviour
         _body.gravityScale = 0f;
         _collider.isTrigger = true;
     }
- 
+
+    //old code bottom ignore
+    //public void Launch(Vector2 direction, float speed, float damage, float lifetime)
+    //{
+    //    _damage = damage;
+    //    _expireTime = Time.time + lifetime;
+    //    transform.right = direction;                // turn the sprite to face where it is going
+    //    _body.linearVelocity = direction * speed;
+    //}
+
     public void Launch(Vector2 direction, float speed, float damage, float lifetime)
     {
         _direction = direction;
         _damage = damage;
+        _speed = speed;
+        _lifetime = lifetime;
         _expireTime = Time.time + lifetime;
+        SetVelocity(direction);
+    }
+
+    /// <summary>
+    /// Sends the bullet off in a new direction. If homingTarget is given, it keeps steering
+    /// towards it. Returns false if it can't be deflected (already hit something, or already deflected).
+    /// </summary>
+    public bool Deflect(Vector2 newDirection, float speedMultiplier = 1.5f, float damageMultiplier = 1f, Transform homingTarget = null)
+    {
+        if (_hasHit || IsDeflected) return false;
+
+        IsDeflected = true;
+        _speed *= speedMultiplier;
+        _damage *= damageMultiplier;
+        _expireTime = Time.time + _lifetime;        // fresh lifetime so it can cross the room
+        _homingTarget = homingTarget;
+        SetVelocity(newDirection);
+
+        if (tintWhenDeflected)
+        {
+            var sr = GetComponentInChildren<SpriteRenderer>();
+            if (sr != null) sr.color = deflectedColor;
+        }
+
+        onDeflected.Invoke();
+        return true;
+    }
+
+    private void SetVelocity(Vector2 direction)
+    {
+        direction.Normalize();
+        _direction = direction;
         transform.right = direction;                // turn the sprite to face where it is going
-        _body.linearVelocity = direction * speed;
+        _body.linearVelocity = direction * _speed;
     }
  
     private void Update()
@@ -66,20 +126,40 @@ public class EnemyProjectile : MonoBehaviour
             return;
         }
  
-        if (Time.time >= _expireTime) Destroy(gameObject);
+        if (Time.time >= _expireTime)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        // Steer towards the lock-on target. If it was destroyed, the bullet just keeps going straight.
+        if (IsDeflected && _homingTarget != null) SteerTowardsTarget();
+    }
+
+    private void SteerTowardsTarget()
+    {
+        Vector2 current = _body.linearVelocity.normalized;
+        Vector2 wanted = ((Vector2)_homingTarget.position - (Vector2)transform.position).normalized;
+        float maxRadians = homingTurnSpeed * Mathf.Deg2Rad * Time.deltaTime;
+        Vector3 steered = Vector3.RotateTowards(current, wanted, maxRadians, 0f);
+        SetVelocity(steered);
     }
  
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (_hasHit) return;
- 
+
+        // A deflected bullet passes straight through whoever deflected it.
+        if (IsDeflected && other.GetComponentInParent<ParryProjectiles>() != null) return;
+
         Health victim = other.GetComponentInParent<Health>();
- 
+
         // Fly straight through living enemies. A dead body in flight is not counted, so it still blocks the bullet.
-        if (!hurtEnemies && victim != null && victim.IsAlive && victim.GetComponent<EnemyBase>() != null) return;
- 
+        // A deflected bullet is meant to hit them.
+        if (!IsDeflected && !hurtEnemies && victim != null && victim.IsAlive && victim.GetComponent<EnemyBase>() != null) return;
+
         _hasHit = true;
- 
+
         // Stop and start the hit animation first, so nothing that happens when the damage lands can skip it.
         _body.linearVelocity = Vector2.zero;
         _collider.enabled = false;
@@ -97,5 +177,6 @@ public class EnemyProjectile : MonoBehaviour
         _removeTime = (playDuringFreeze ? Time.unscaledTime : Time.time) + hitAnimationTime;
  
         if (victim != null) victim.TakeDamage(_damage, _direction);
+        Debug.Log($"{name} deflected:{IsDeflected} hit '{other.name}' (layer {LayerMask.LayerToName(other.gameObject.layer)}), Health found: {victim != null}, damage: {_damage}");
     }
 }
