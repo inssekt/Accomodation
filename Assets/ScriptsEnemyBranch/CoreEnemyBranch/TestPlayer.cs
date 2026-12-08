@@ -32,19 +32,27 @@ public class TestPlayer : MonoBehaviour
     private Vector2 _facing = Vector2.down;
     private float _nextAttackTime;
     private GUIStyle _hudStyle;
+    private Animator animator;
 
     private void Awake()
     {
         _body = GetComponent<Rigidbody2D>();
         _health = GetComponent<Health>();
         _stunnable = GetComponent<Stunnable>();
+        animator = GetComponent<Animator>();
     }
 
     private void Update()
     {
         bool canAct = _health.IsAlive && !_stunnable.IsStunned;
+        
+        animator.SetBool("isWalking", true);
+
+
 
         _moveInput = canAct ? Vector2.ClampMagnitude(ReadMove(), 1f) : Vector2.zero;
+        //animator.SetBool("InputX", _moveInput.x);
+        //animator.SetBool("InputY", _moveInput.y);
         if (_moveInput.sqrMagnitude > 0.01f) _facing = _moveInput.normalized;
 
         if (canAct && AttackPressed() && Time.time >= _nextAttackTime) Attack();
