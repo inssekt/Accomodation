@@ -1,31 +1,42 @@
 using UnityEngine;
-using System.Collections;
 
 public class PlayerStats : MonoBehaviour
 {
-    // Player stats and any other variables you want to add like fire proof , speed boost, etc.
-    public float health = 50f, maxHealth = 100f;
-    public float moveSpeed = 5f;
+    public float speedMult = 1f;
     public bool fireProof;
 
-    // Plaster
-    public void Heal(float x) => health = Mathf.Min(health + x, maxHealth);
+    public bool Hurt => hp && hp.Current < hp.Max;
+    public float BoostLeft => Mathf.Max(0f, boostEnd - Time.time);
+    public float FireLeft => Mathf.Max(0f, fireEnd - Time.time);
 
-    // Energy Drink
-    public void SpeedBoost(float mult, float secs) { StopCoroutine("Boost"); StartCoroutine(Boost(mult, secs)); }
-    IEnumerator Boost(float mult, float secs)
+    Health hp;
+    float boostEnd, fireEnd;
+
+    void Awake() => hp = GetComponent<Health>();
+
+    // Plaster
+    public void Heal(float x)
     {
-        moveSpeed = 5f * mult;
-        yield return new WaitForSeconds(secs);
-        moveSpeed = 5f;
+        if (hp) hp.Heal(x);
     }
 
-    // Cig 
-    public void FireProof(float secs) { StopCoroutine("Fire"); StartCoroutine(Fire(secs)); }
-    IEnumerator Fire(float secs)
+    // Energy Drink
+    public void SpeedBoost(float mult, float secs)
+    {
+        speedMult = mult;
+        boostEnd = Time.time + secs;
+    }
+
+    // Cig
+    public void FireProof(float secs)
     {
         fireProof = true;
-        yield return new WaitForSeconds(secs);
-        fireProof = false;
+        fireEnd = Time.time + secs;
+    }
+
+    void Update()
+    {
+        if (speedMult != 1f && Time.time >= boostEnd) speedMult = 1f;
+        if (fireProof && Time.time >= fireEnd) fireProof = false;
     }
 }
