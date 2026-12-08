@@ -45,15 +45,19 @@ public class TestPlayer : MonoBehaviour
     private void Update()
     {
         bool canAct = _health.IsAlive && !_stunnable.IsStunned;
-        
-        animator.SetBool("isWalking", true);
-
-
 
         _moveInput = canAct ? Vector2.ClampMagnitude(ReadMove(), 1f) : Vector2.zero;
-        //animator.SetBool("InputX", _moveInput.x);
-        //animator.SetBool("InputY", _moveInput.y);
-        if (_moveInput.sqrMagnitude > 0.01f) _facing = _moveInput.normalized;
+        animator.SetFloat("InputX", _moveInput.x);
+        animator.SetFloat("InputY", _moveInput.y);
+        if (_moveInput.sqrMagnitude > 0.01f)
+        {
+            _facing = _moveInput.normalized;
+            animator.SetBool("isWalking", true);
+        }
+        else {
+            animator.SetBool("isWalking", false);
+             }
+
 
         if (canAct && AttackPressed() && Time.time >= _nextAttackTime) Attack();
     }
