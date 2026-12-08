@@ -102,7 +102,7 @@ Animator:
   m_GameObject: {fileID: 1407522721643508663}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: aaf7e360964374ff582eadf7688708b1, type: 2}
+  m_Controller: {fileID: 9100000, guid: c6e779acd90e545d3be9b48b6012cfef, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -168,20 +168,18 @@ MonoBehaviour:
   targetTag: Player
   spriteRenderer: {fileID: 0}
   destroyDelay: 0.3
-  aggroRange: 8
-  forgetRange: 12
-  approachSpeed: 1.5
-  circleSpeed: 2
-  circleRadius: 2.2
-  minCircleTime: 2
-  maxCircleTime: 4
-  windupTime: 0.5
+  aggroRange: 14
+  runSpeed: 2.8
+  strafeSpeed: 2.2
+  lungeRange: 2.2
+  lungeCooldown: 1.1
+  windupTime: 0.3
   windupColor: {r: 1, g: 0.4, b: 0.3, a: 1}
-  lungeSpeed: 10
-  lungeTime: 0.3
-  hitRange: 1.2
+  lungeSpeed: 9
+  lungeTime: 0.25
+  hitRange: 0.5
   damage: 15
-  recoverTime: 0.8
+  recoverTime: 0.45
   onWindup:
     m_PersistentCalls:
       m_Calls: []

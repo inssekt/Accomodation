@@ -5,6 +5,8 @@ public class RoomCam : MonoBehaviour
     [SerializeField] Camera cam;
     [SerializeField] float slide = 0.12f;
     [SerializeField] float pad = 0.1f;
+    [Tooltip("pixels of screen height, and how many of them make one world unit")]
+    [SerializeField] float screenHeight = 360, pixelsPerUnit = 64;
 
     Rect bounds;
     Transform follow;
@@ -33,7 +35,7 @@ public class RoomCam : MonoBehaviour
     void Fit()
     {
         var size = Room.Size;
-        cam.orthographicSize = Mathf.Max(size.y * 0.5f, size.x * 0.5f / cam.aspect) + pad;
+        cam.orthographicSize = Mathf.Min(screenHeight * 0.5f / pixelsPerUnit, Mathf.Max(size.y * 0.5f, size.x * 0.5f / cam.aspect) + pad);
     }
 
     Vector2 Target()

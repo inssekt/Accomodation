@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6617966550292757565}
   - component: {fileID: 388472913649697968}
+  - component: {fileID: 3653646088009113743}
   m_Layer: 9
   m_Name: Visual
   m_TagString: Untagged
@@ -91,6 +92,28 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!95 &3653646088009113743
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1441307073202729632}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: bd744043c0e284657b198f5a2e832ec8, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2775928527858593270
 GameObject:
   m_ObjectHideFlags: 0
@@ -124,7 +147,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 2.94, y: 0.8, z: 0}
-  m_LocalScale: {x: 0.76135, y: 0.76135, z: 0.76135}
+  m_LocalScale: {x: 0.47706679, y: 0.47706679, z: 0.47706679}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6617966550292757565}
@@ -176,30 +199,26 @@ MonoBehaviour:
   targetTag: Player
   spriteRenderer: {fileID: 0}
   destroyDelay: 0.3
-  detectionRange: 9
-  requireLineOfSight: 1
+  detectionRange: 16
   sightBlockers:
     serializedVersion: 2
-    m_Bits: 0
-  fireInterval: 1.5
-  windupTime: 0.4
+    m_Bits: 4096
+  fireInterval: 1.4
+  windupTime: 0.35
   windupColor: {r: 1, g: 1, b: 1, a: 1}
   projectilePrefab: {fileID: 7582804196081906151, guid: 0b8d5b0c991504aaea3410065f92502d, type: 3}
   damage: 10
-  projectileSpeed: 6
+  projectileSpeed: 6.5
   projectileLifetime: 4
   projectilesPerShot: 1
   spreadAngle: 0
   aimAtPlayer: 1
   fixedAngle: 0
   spinPerShot: 0
-  canMove: 0
-  areaSize: {x: 6, y: 4}
-  moveSpeed: 1.5
-  minPauseTime: 1
-  maxPauseTime: 3
+  lead: 0.5
+  moveSpeed: 1.8
+  keepAway: 3.5
   pauseAfterShot: 0.3
-  moveWhileTargetVisible: 1
   onWindup:
     m_PersistentCalls:
       m_Calls: []

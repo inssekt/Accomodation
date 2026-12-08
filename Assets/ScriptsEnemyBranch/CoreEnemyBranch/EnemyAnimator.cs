@@ -30,6 +30,9 @@ public class EnemyAnimator : MonoBehaviour
     private static readonly int MovingHash = Animator.StringToHash("Moving");
     private static readonly int AttackHash = Animator.StringToHash("Attack");
     private static readonly int HurtHash = Animator.StringToHash("Hurt");
+    private static readonly int AwayHash = Animator.StringToHash("Away");
+    private static readonly int UpHash = Animator.StringToHash("Up");
+    private bool _hasAway, _hasUp;
 
     private Rigidbody2D _body;
     private Transform _faceTarget;
@@ -40,6 +43,12 @@ public class EnemyAnimator : MonoBehaviour
         _body = GetComponent<Rigidbody2D>();
         if (animator == null) animator = GetComponentInChildren<Animator>();
         if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        if (animator == null || animator.runtimeAnimatorController == null) return;
+        foreach (var p in animator.parameters)
+        {
+            if (p.nameHash == AwayHash) _hasAway = true;
+            if (p.nameHash == UpHash) _hasUp = true;
+        }
     }
 
     private void Update()
@@ -47,10 +56,18 @@ public class EnemyAnimator : MonoBehaviour
         Vector2 velocity = _body != null ? _body.linearVelocity : Vector2.zero;
         bool moving = velocity.magnitude > movingThreshold;
 
-        if (animator != null) animator.SetBool(MovingHash, moving);
+        float toTargetX = DirectionToTargetX();
+        bool away = moving && _faceTarget != null && Vector2.Dot(velocity, _faceTarget.position - transform.position) < 0f;
+
+        if (animator != null && animator.runtimeAnimatorController != null)
+        {
+            animator.SetBool(MovingHash, moving);
+            if (_hasAway) animator.SetBool(AwayHash, away);
+            if (_hasUp) animator.SetBool(UpHash, moving && velocity.y > Mathf.Abs(velocity.x));
+        }
         if (spriteRenderer == null) return;
 
-        float lookX = moving ? velocity.x : DirectionToTargetX();
+        float lookX = moving && !(away && _hasAway) ? velocity.x : toTargetX;
         if (Mathf.Abs(lookX) > flipDeadzone) FaceRight(lookX > 0f);
     }
 
