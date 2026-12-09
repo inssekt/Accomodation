@@ -1,202 +1,124 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-/// <summary>
-/// A slow enemy that walks up to the player, circles them, winds up, then lunges for one hit.
-/// Every value below can be tweaked in the Inspector.
-/// </summary>
 [RequireComponent(typeof(Rigidbody2D))]
 public class MeleeEnemy : EnemyBase
 {
-    [Header("Detection")]
-    [Tooltip("Starts chasing when the player is closer than this.")]
-    [SerializeField, Min(0f)] private float aggroRange = 8f;
-    [Tooltip("Gives up and stands still when the player is further than this.")]
-    [SerializeField, Min(0f)] private float forgetRange = 12f;
+    [SerializeField] float aggroRange = 14f;
+    [SerializeField] float runSpeed = 2.8f;
+    [SerializeField] float strafeSpeed = 2.2f;
+    [SerializeField] float lungeRange = 2.6f;
+    [SerializeField] float lungeCooldown = 1.1f;
+    [SerializeField] float windupTime = 0.3f;
+    [SerializeField] Color windupColor = new(1f, 0.4f, 0.3f);
+    [SerializeField] float lungeSpeed = 11f;
+    [SerializeField] float lungeTime = 0.28f;
+    [SerializeField] float hitRange = 0.55f;
+    [SerializeField] float damage = 15f;
+    [SerializeField] float recoverTime = 0.45f;
 
-    [Header("Movement")]
-    [SerializeField, Min(0f)] private float approachSpeed = 1.5f;
-    [SerializeField, Min(0f)] private float circleSpeed = 2f;
-    [Tooltip("Distance from the player it tries to hold while circling.")]
-    [SerializeField, Min(0.5f)] private float circleRadius = 2.2f;
-    [Tooltip("It circles for a random time between these two values, then attacks.")]
-    [SerializeField, Min(0f)] private float minCircleTime = 2f;
-    [SerializeField, Min(0f)] private float maxCircleTime = 4f;
+    public UnityEvent onWindup = new();
+    public UnityEvent onAttack = new();
 
-    [Header("Attack")]
-    [Tooltip("Pause before the lunge. The lunge direction is locked when this ends.")]
-    [SerializeField, Min(0f)] private float windupTime = 0.5f;
-    [SerializeField] private Color windupColor = new Color(1f, 0.4f, 0.3f);
-    [SerializeField, Min(0f)] private float lungeSpeed = 10f;
-    [SerializeField, Min(0.05f)] private float lungeTime = 0.3f;
-    [Tooltip("The lunge hurts the player if it gets this close (centre to centre).")]
-    [SerializeField, Min(0.1f)] private float hitRange = 1.2f;
-    [SerializeField, Min(0f)] private float damage = 15f;
-    [Tooltip("Rest after a lunge before the enemy moves again.")]
-    [SerializeField, Min(0f)] private float recoverTime = 0.8f;
+    enum State { Idle, Chase, WindUp, Lunge, Recover }
 
-    [Header("Events (hook up audio, VFX, animation)")]
-    public UnityEvent onWindup = new UnityEvent();
-    public UnityEvent onAttack = new UnityEvent();
-
-    private enum State { Idle, Approach, Circle, WindUp, Lunge, Recover }
-
-    // If the player gets further than circleRadius times this while circling, chase again.
-    private const float LeaveCircleMultiplier = 1.5f;
-
-    private Rigidbody2D _body;
-    private State _state = State.Idle;
-    private float _stateEndTime;
-    private float _circleDirection = 1f;   // +1 anticlockwise, -1 clockwise
-    private Vector2 _attackDirection;
-    private bool _hitDelivered;
-    private Vector2 _desiredVelocity;
+    Rigidbody2D body;
+    State state;
+    float until, nextLunge, strafe = 1, nextFlip;
+    Vector2 dash, velocity;
+    bool hit;
 
     protected override void Awake()
     {
         base.Awake();
-        _body = GetComponent<Rigidbody2D>();
-    }
-
-    private void OnValidate()
-    {
-        forgetRange = Mathf.Max(forgetRange, aggroRange);
-        maxCircleTime = Mathf.Max(maxCircleTime, minCircleTime);
+        body = GetComponent<Rigidbody2D>();
+        nextLunge = Time.time + Random.Range(0.4f, 1.2f);
     }
 
     protected override void Tick()
     {
-        if (!HasTarget)
-        {
-            if (_state != State.Idle) SetState(State.Idle);
-            return;
-        }
+        if (!HasTarget) { Go(State.Idle); return; }
 
-        float distance = Vector2.Distance(transform.position, target.position);
+        Vector2 to = target.position - transform.position;
+        float distance = to.magnitude;
+        Vector2 dir = to / Mathf.Max(distance, 0.001f);
 
-        switch (_state)
+        switch (state)
         {
             case State.Idle:
-                if (distance <= aggroRange) SetState(State.Approach);
+                velocity = Vector2.zero;
+                if (distance < aggroRange) Go(State.Chase);
                 break;
 
-            case State.Approach:
-                if (distance > forgetRange) SetState(State.Idle);
-                else if (distance <= circleRadius) SetState(State.Circle);
-                else _desiredVelocity = DirectionToTarget() * approachSpeed;
-                break;
-
-            case State.Circle:
-                if (distance > forgetRange) SetState(State.Idle);
-                else if (distance > circleRadius * LeaveCircleMultiplier) SetState(State.Approach);
-                else if (Time.time >= _stateEndTime) SetState(State.WindUp);
-                else _desiredVelocity = CircleVelocity(distance);
+            case State.Chase:
+                if (distance < lungeRange && Time.time >= nextLunge) { Go(State.WindUp); break; }
+                if (Time.time >= nextFlip) { strafe = -strafe; nextFlip = Time.time + Random.Range(0.8f, 1.6f); }
+                velocity = distance > lungeRange * 0.8f
+                    ? (dir + new Vector2(-dir.y, dir.x) * strafe * 0.35f).normalized * runSpeed
+                    : new Vector2(-dir.y, dir.x) * strafe * strafeSpeed;
                 break;
 
             case State.WindUp:
-                if (Time.time >= _stateEndTime)
-                {
-                    _attackDirection = DirectionToTarget();   // locked here, so the player can dodge
-                    SetState(State.Lunge);
-                }
+                velocity = -dir * 0.6f;
+                if (Time.time >= until) { dash = dir; Go(State.Lunge); }
                 break;
 
             case State.Lunge:
-                if (!_hitDelivered && distance <= hitRange)
+                if (!hit && distance < hitRange)
                 {
-                    _hitDelivered = true;
-                    targetHealth.TakeDamage(damage);
+                    hit = true;
+                    targetHealth.TakeDamage(damage, dash);
                 }
-                if (Time.time >= _stateEndTime) SetState(State.Recover);
+                if (Time.time >= until) Go(State.Recover);
                 break;
 
             case State.Recover:
-                if (Time.time >= _stateEndTime) SetState(State.Approach);
+                velocity = Vector2.MoveTowards(velocity, Vector2.zero, 30f * Time.deltaTime);
+                if (Time.time >= until) Go(State.Chase);
                 break;
         }
     }
 
-    private void FixedUpdate()
+    void FixedUpdate()
     {
-        if (!health.IsAlive) return;
-        _body.linearVelocity = _desiredVelocity;
+        if (health.IsAlive) body.linearVelocity = velocity;
     }
 
-    private void SetState(State next)
+    void OnCollisionEnter2D(Collision2D other)
     {
-        _state = next;
-        ClearTint();
+        if (state == State.Lunge && other.collider.GetComponentInParent<Health>() != targetHealth) until = Time.time;
+    }
 
+    void Go(State next)
+    {
+        if (state == next) return;
+        state = next;
+        ClearTint();
         switch (next)
         {
-            case State.Idle:
-                _desiredVelocity = Vector2.zero;
-                break;
-
-            case State.Circle:
-                _circleDirection = Random.value < 0.5f ? -1f : 1f;
-                _stateEndTime = Time.time + Random.Range(minCircleTime, maxCircleTime);
-                break;
-
             case State.WindUp:
-                _desiredVelocity = Vector2.zero;
-                _stateEndTime = Time.time + windupTime;
+                until = Time.time + windupTime;
                 SetTint(windupColor);
                 onWindup.Invoke();
                 break;
-
             case State.Lunge:
-                _desiredVelocity = _attackDirection * lungeSpeed;
-                _stateEndTime = Time.time + lungeTime;
-                _hitDelivered = false;
+                velocity = dash * lungeSpeed;
+                until = Time.time + lungeTime;
+                hit = false;
                 onAttack.Invoke();
                 break;
-
             case State.Recover:
-                _desiredVelocity = Vector2.zero;
-                _stateEndTime = Time.time + recoverTime;
+                until = Time.time + recoverTime;
+                nextLunge = Time.time + recoverTime + lungeCooldown * Random.Range(0.8f, 1.3f);
                 break;
         }
     }
 
-    private Vector2 DirectionToTarget()
-    {
-        return ((Vector2)target.position - (Vector2)transform.position).normalized;
-    }
-
-    // Sideways around the player, nudged in or out to hold circleRadius.
-    private Vector2 CircleVelocity(float distance)
-    {
-        Vector2 outward = ((Vector2)transform.position - (Vector2)target.position) / Mathf.Max(distance, 0.001f);
-        Vector2 tangent = new Vector2(-outward.y, outward.x) * _circleDirection;
-        float correction = Mathf.Clamp(circleRadius - distance, -1f, 1f);   // positive = too close, push out
-
-        return (tangent + outward * correction).normalized * circleSpeed;
-    }
-
-    private void OnDrawGizmosSelected()
+    void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, aggroRange);
-        Gizmos.color = Color.gray;
-        Gizmos.DrawWireSphere(transform.position, forgetRange);
-        Gizmos.color = Color.cyan;
-        Gizmos.DrawWireSphere(transform.position, circleRadius);
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, hitRange);
+        Gizmos.DrawWireSphere(transform.position, lungeRange);
     }
-    //Parry Mechanic follow back on enemy
-    //void OnTriggerEnter2D(Collider2D other)
-    //{
-        //var parry = other.GetComponentInParent<ParryMechanic>();
-        //Debug.Log("Hit " + other.name + " | parry found: " + (parry != null) + " | parrying: " + (parry != null && parry.IsParrying));
-
-        //if (parry != null && parry.IsParrying)
-        //{
-            //Debug.Log("Parried!");
-            //return;
-        //}
-
-        // deal damage as normal
-    //}
 }

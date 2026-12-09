@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d0bf3bd4972048b1b5a077af77cfaf0, type: 3}
+  m_Name: 2 Ground
+  m_EditorClassIdentifier: Assembly-CSharp::FloorData
+  title: Ground - Gym & Showers
+  roomCount: {x: 8, y: 10}
+  bigRooms: 0.3
+  styles:
+  - {fileID: 11400000, guid: 8f9ff78cff5334d588acad61b4e136ee, type: 2}
+  - {fileID: 11400000, guid: 116e06d7d862b4d0dadb404168bf9ca4, type: 2}
+  - {fileID: 11400000, guid: 0cc902c93aede42c786f3ac4f685da57, type: 2}
+  startStyle: {fileID: 11400000, guid: 0cc902c93aede42c786f3ac4f685da57, type: 2}
+  presets:
+  - {fileID: 5389924401077862022, guid: cc5e6d4a677a04cd68efd36533f00145, type: 3}
+  - {fileID: 4899090384058061054, guid: aa965b00ce6e947d5be559ee0c1532e9, type: 3}
+  - {fileID: 1347977000521241923, guid: 6a4d9939696a046638edae82de7ff364, type: 3}
+  - {fileID: 471361085300954869, guid: ca6fc63774b2c4a35bae8277270f1e98, type: 3}
+  presetChance: 0.35
+  bossRoom: {fileID: 0}
+  enemies:
+  - prefab: {fileID: 3816954367188982167, guid: f3494cd4a4c43442b942c230ba90053e, type: 3}
+    cost: 1
+    weight: 10
+  - prefab: {fileID: 1688072460109229747, guid: 19a5eacf558704b34949848a4ca3b204, type: 3}
+    cost: 2
+    weight: 5
+  - prefab: {fileID: 8255844106393578270, guid: 2f9bb2bc9f5564f219bdbdbe61e390a4, type: 3}
+    cost: 3
+    weight: 3
+  budget: 3
+  budgetPerStep: 0.5
+  maxBudget: 8
+  bossWaves: 3
+  drops:
+  - {fileID: 3404677931934402358, guid: b1ee2be37eaa44ce98f8fe8d37bee8d2, type: 3}
+  - {fileID: 3404677931934402358, guid: b1ee2be37eaa44ce98f8fe8d37bee8d2, type: 3}
+  - {fileID: 74996953462504324, guid: 7535e6debb74c4020a12cc74f65a3867, type: 3}
+  - {fileID: 5836129573210628057, guid: ec3105efb58e344aa9c38e388467bac3, type: 3}
+  dropChance: 0.35
+  stashCount: 3

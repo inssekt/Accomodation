@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88158a32b3dbb467392c9fed3e36eea2, type: 3}
+  m_Name: Laundry
+  m_EditorClassIdentifier: Assembly-CSharp::RoomStyle
+  doors: {x: 1, y: 4}
+  floor:
+  - {fileID: 11400000, guid: a4d04821aa7879e428d02d2bd0f0badf, type: 2}
+  - {fileID: 11400000, guid: ebb5b52311aff274eb545b249afc6e38, type: 2}
+  - {fileID: 11400000, guid: a304ab37a1bfa164591a0a9f335c2227, type: 2}
+  - {fileID: 11400000, guid: 4056f01bfbe6ee247b8921278522768d, type: 2}
+  floorMix: 0.35
+  floorEdge:
+    corner: {fileID: 0}
+    side: []
+    sideV: []
+    nearCorner: {fileID: 0}
+    jamb: {fileID: 0}
+    inside: {fileID: 0}
+    sideFix: 0
+    cornerFix: 0
+    jambFix: 0
+    insideFix: 0
+  wall:
+    corner: {fileID: 11400000, guid: 963d0e4790c1e0e40817acb93137d45c, type: 2}
+    side:
+    - {fileID: 11400000, guid: 6957af9bc0d8f304086fc16ee88e67d3, type: 2}
+    sideV: []
+    nearCorner: {fileID: 0}
+    jamb: {fileID: 11400000, guid: 423f8e2c975cb0640b32319c29277892, type: 2}
+    inside: {fileID: 11400000, guid: 423f8e2c975cb0640b32319c29277892, type: 2}
+    sideFix: 1
+    cornerFix: 2
+    jambFix: 1
+    insideFix: 3
+  innerWall:
+    corner: {fileID: 0}
+    side: []
+    sideV: []
+    nearCorner: {fileID: 0}
+    jamb: {fileID: 0}
+    inside: {fileID: 0}
+    sideFix: 0
+    cornerFix: 0
+    jambFix: 0
+    insideFix: 0
+  doorOuter: []
+  doorInner: []
+  doorCap: {fileID: 11400000, guid: 85cbedc574dfcb0468a51de0c2c6b178, type: 2}
+  doorShut: {fileID: 0}
+  doorTint: {r: 0.35, g: 0.22, b: 0.15, a: 1}
+  shapes: 3
+  shapeChance: 0.6
+  obstacles:
+  - {fileID: 11400000, guid: 1612359330d01f544a468fde52df836f, type: 2}
+  - {fileID: 11400000, guid: 7986281f2cd53824a92dca572fa89e7f, type: 2}
+  obstacleChance: 0.7
+  props:
+  - name: machines
+    tiles:
+    - {fileID: 11400000, guid: 1612359330d01f544a468fde52df836f, type: 2}
+    backs: []
+    prefab: {fileID: 0}
+    spot: 4
+    solid: 1
+    count: {x: 0, y: 1}
+  - name: hungry machine
+    tiles: []
+    backs: []
+    prefab: {fileID: 7006259880622362724, guid: 39dafca68d9d24db697406404da2875b, type: 3}
+    spot: 1
+    solid: 1
+    count: {x: 0, y: 1}
+  - name: bins
+    tiles:
+    - {fileID: 11400000, guid: 7986281f2cd53824a92dca572fa89e7f, type: 2}
+    - {fileID: 11400000, guid: 94c2a1f4017bd1d459be43447fea3995, type: 2}
+    - {fileID: 11400000, guid: 78fd48876d385d24182ccb9ea3025f37, type: 2}
+    backs: []
+    prefab: {fileID: 0}
+    spot: 2
+    solid: 1
+    count: {x: 0, y: 2}
+  - name: puddles
+    tiles: []
+    backs: []
+    prefab: {fileID: 9172847489449447249, guid: c69b7d293d92c42ac893f12597149799, type: 3}
+    spot: 0
+    solid: 0
+    count: {x: 0, y: 1}
+  posters:
+  - {fileID: 11400000, guid: ceb404be3c48f44c0a8a3d251ef0f99b, type: 2}
+  - {fileID: 11400000, guid: 9516dfc20c795544b910db1b6038b0f1, type: 2}
+  junk:
+  - {fileID: 11400000, guid: 86fbb7a9ca068e14dbbbcfc0b99e8506, type: 2}
+  - {fileID: 11400000, guid: 3651f3efe443d49cc978e7a3cf3011b0, type: 2}
+  - {fileID: 11400000, guid: 94c2a1f4017bd1d459be43447fea3995, type: 2}
+  mess: 0.6
+  symmetry: 0.5

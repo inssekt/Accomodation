@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d0bf3bd4972048b1b5a077af77cfaf0, type: 3}
+  m_Name: 4 Roof
+  m_EditorClassIdentifier: Assembly-CSharp::FloorData
+  title: The Roof
+  roomCount: {x: 6, y: 8}
+  bigRooms: 0.35
+  styles:
+  - {fileID: 11400000, guid: e07999a56cac846ee9daf694423280b4, type: 2}
+  startStyle: {fileID: 11400000, guid: e07999a56cac846ee9daf694423280b4, type: 2}
+  presets: []
+  presetChance: 0.35
+  bossRoom: {fileID: 0}
+  enemies:
+  - prefab: {fileID: 3816954367188982167, guid: f3494cd4a4c43442b942c230ba90053e, type: 3}
+    cost: 1
+    weight: 10
+  - prefab: {fileID: 1688072460109229747, guid: 19a5eacf558704b34949848a4ca3b204, type: 3}
+    cost: 2
+    weight: 5
+  - prefab: {fileID: 8255844106393578270, guid: 2f9bb2bc9f5564f219bdbdbe61e390a4, type: 3}
+    cost: 3
+    weight: 3
+  - prefab: {fileID: 3867929078473264116, guid: 9e2d88f0b49794fb19b237654b139618, type: 3}
+    cost: 3
+    weight: 3
+  budget: 5
+  budgetPerStep: 0.6
+  maxBudget: 12
+  bossWaves: 4
+  drops:
+  - {fileID: 3404677931934402358, guid: b1ee2be37eaa44ce98f8fe8d37bee8d2, type: 3}
+  - {fileID: 3404677931934402358, guid: b1ee2be37eaa44ce98f8fe8d37bee8d2, type: 3}
+  - {fileID: 74996953462504324, guid: 7535e6debb74c4020a12cc74f65a3867, type: 3}
+  - {fileID: 5836129573210628057, guid: ec3105efb58e344aa9c38e388467bac3, type: 3}
+  dropChance: 0.35
+  stashCount: 3
