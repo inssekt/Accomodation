@@ -234,7 +234,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 3.6, y: 3.6, z: 1}
+  m_LocalScale: {x: 2.6, y: 2.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8714051902039197816}
@@ -432,7 +432,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.48
+  m_Radius: 0.28
 --- !u!50 &5987563542700322794
 Rigidbody2D:
   serializedVersion: 5
@@ -476,7 +476,7 @@ MonoBehaviour:
   forwardOffset: 0
   boxLength: 1.2
   boxWidth: 1.4
-  circleRadius: 1.8
+  circleRadius: 1.3
   targetLayers:
     serializedVersion: 2
     m_Bits: 256
@@ -527,7 +527,7 @@ MonoBehaviour:
   wallLayers:
     serializedVersion: 2
     m_Bits: 4096
-  bodyRadius: 0.4
+  bodyRadius: 0.3
   attackZone: {fileID: 0}
   windupTime: 0.92
   recoverTime: 0.17
@@ -567,13 +567,13 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   patrolCenter: {fileID: 0}
-  patrolRadius: 5
+  patrolRadius: 3.5
   patrolSpeed: 1.2
-  attackTriggerRange: 1.6
+  attackTriggerRange: 1.1
   chaseWhenSpotted: 1
-  spotRange: 6
+  spotRange: 7
   chaseSpeed: 1.8
-  leashRadius: 7
+  leashRadius: 9
 --- !u!114 &105636265167273850
 MonoBehaviour:
   m_ObjectHideFlags: 0

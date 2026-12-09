@@ -76,7 +76,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: -0.117174804}
-  m_Radius: 0.49999994
+  m_Radius: 0.24
 --- !u!50 &5231564873754949854
 Rigidbody2D:
   serializedVersion: 5
@@ -139,9 +139,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackZone
   shape: 0
-  forwardOffset: 1
-  boxLength: 1.2
-  boxWidth: 1.4
+  forwardOffset: 0.6
+  boxLength: 0.9
+  boxWidth: 0.9
   circleRadius: 1.8
   targetLayers:
     serializedVersion: 2
@@ -181,7 +181,7 @@ MonoBehaviour:
   wallLayers:
     serializedVersion: 2
     m_Bits: 4096
-  bodyRadius: 0.4
+  bodyRadius: 0.25
   attackZone: {fileID: 0}
   windupTime: 0.5
   recoverTime: 0.375
@@ -221,13 +221,13 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   roamSpeed: 2
-  roamRadius: 4
+  roamRadius: 3
   minRoamTime: 2.5
   maxRoamTime: 5
   lockOnRange: 12
   chargeSpeed: 5
   arriveDistance: 0.4
-  attackTriggerRange: 1.5
+  attackTriggerRange: 1
   maxChargeTime: 3
   onLockOn:
     m_PersistentCalls:
@@ -381,7 +381,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5315805756904466754}
