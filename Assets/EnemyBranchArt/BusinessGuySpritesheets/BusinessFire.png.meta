@@ -1,0 +1,715 @@
+fileFormatVersion: 2
+guid: b50e7f802a40c43ff866a84fac8d41b6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1766217065180557730
+    second: BusinessFire_0
+  - first:
+      213: 3090976745596426838
+    second: BusinessFire_1
+  - first:
+      213: 6494698497566733278
+    second: BusinessFire_2
+  - first:
+      213: 4038309507751745507
+    second: BusinessFire_3
+  - first:
+      213: 5477843484374744651
+    second: BusinessFire_4
+  - first:
+      213: -7075865084472406524
+    second: BusinessFire_5
+  - first:
+      213: 2678320728249962682
+    second: BusinessFire_6
+  - first:
+      213: 1419789075788916037
+    second: BusinessFire_7
+  - first:
+      213: -4251538718984722281
+    second: BusinessFire_8
+  - first:
+      213: -43493094212241925
+    second: BusinessFire_9
+  - first:
+      213: 7516874439524004558
+    second: BusinessFire_10
+  - first:
+      213: 8565487264001381910
+    second: BusinessFire_11
+  - first:
+      213: 6992694331160701317
+    second: BusinessFire_12
+  - first:
+      213: -4837645938966620123
+    second: BusinessFire_13
+  - first:
+      213: -365152065290442199
+    second: BusinessFire_14
+  - first:
+      213: -8885403410163716930
+    second: BusinessFire_15
+  - first:
+      213: -4123768434264283022
+    second: BusinessFire_16
+  - first:
+      213: 8445324761678432638
+    second: BusinessFire_17
+  - first:
+      213: -6497342991736055541
+    second: BusinessFire_18
+  - first:
+      213: 4330834931617092142
+    second: BusinessFire_19
+  - first:
+      213: 2006590603000020242
+    second: BusinessFire_20
+  - first:
+      213: 2414218108924134575
+    second: BusinessFire_21
+  - first:
+      213: 4145895623643170098
+    second: BusinessFire_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BusinessFire_0
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 234
+        width: 52
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5e0ea1efe22d77e0800000000000000
+      internalID: -1766217065180557730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessFire_1
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 192
+        width: 55
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65a944239fa55ea20800000000000000
+      internalID: 3090976745596426838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessFire_2
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 191
+        width: 59
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed37ab68fddc12a50800000000000000
+      internalID: 6494698497566733278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessFire_3
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 234
+        width: 52
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e710a6f915fa0830800000000000000
+      internalID: 4038309507751745507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessFire_4
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 191
+        width: 61
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4e385d40a5350c40800000000000000
+      internalID: 5477843484374744651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessFire_5
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 234
+        width: 52
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40ece69f13a7dcd90800000000000000
+      internalID: -7075865084472406524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessFire_6
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 191
+        width: 61
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab097e1138e4b2520800000000000000
+      internalID: 2678320728249962682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessFire_7
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 234
+        width: 52
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 545e06e54aa14b310800000000000000
+      internalID: 1419789075788916037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessFire_8
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 191
+        width: 58
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 798a81a8f008ff4c0800000000000000
+      internalID: -4251538718984722281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessFire_9
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 234
+        width: 52
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf5fb41e24b756ff0800000000000000
+      internalID: -43493094212241925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessFire_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 127
+        width: 320
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec2ba050a7d415860800000000000000
+      internalID: 7516874439524004558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessFire_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 104
+        width: 65
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6165fe2e849bed670800000000000000
+      internalID: 8565487264001381910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessFire_12
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 106
+        width: 52
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 589a8bff17a0b0160800000000000000
+      internalID: 6992694331160701317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessFire_13
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 65
+        width: 52
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52898c246aa3ddcb0800000000000000
+      internalID: -4837645938966620123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessFire_14
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 65
+        width: 52
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92aec5b9128beeaf0800000000000000
+      internalID: -365152065290442199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessFire_15
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 65
+        width: 52
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebca523eca4b0b480800000000000000
+      internalID: -8885403410163716930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessFire_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 63
+        width: 56
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27865bb257e65c6c0800000000000000
+      internalID: -4123768434264283022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessFire_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1
+        width: 57
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7947a02022d33570800000000000000
+      internalID: 8445324761678432638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessFire_18
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 1
+        width: 58
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b09d2b139fcc4d5a0800000000000000
+      internalID: -6497342991736055541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessFire_19
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 63
+        width: 60
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e22d3efac673a1c30800000000000000
+      internalID: 4330834931617092142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessFire_20
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 1
+        width: 52
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21df375a587d8db10800000000000000
+      internalID: 2006590603000020242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessFire_21
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 1
+        width: 52
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa40db83496018120800000000000000
+      internalID: 2414218108924134575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessFire_22
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 1
+        width: 53
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23509139a1e298930800000000000000
+      internalID: 4145895623643170098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BusinessFire_0: -1766217065180557730
+      BusinessFire_1: 3090976745596426838
+      BusinessFire_10: 7516874439524004558
+      BusinessFire_11: 8565487264001381910
+      BusinessFire_12: 6992694331160701317
+      BusinessFire_13: -4837645938966620123
+      BusinessFire_14: -365152065290442199
+      BusinessFire_15: -8885403410163716930
+      BusinessFire_16: -4123768434264283022
+      BusinessFire_17: 8445324761678432638
+      BusinessFire_18: -6497342991736055541
+      BusinessFire_19: 4330834931617092142
+      BusinessFire_2: 6494698497566733278
+      BusinessFire_20: 2006590603000020242
+      BusinessFire_21: 2414218108924134575
+      BusinessFire_22: 4145895623643170098
+      BusinessFire_3: 4038309507751745507
+      BusinessFire_4: 5477843484374744651
+      BusinessFire_5: -7075865084472406524
+      BusinessFire_6: 2678320728249962682
+      BusinessFire_7: 1419789075788916037
+      BusinessFire_8: -4251538718984722281
+      BusinessFire_9: -43493094212241925
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

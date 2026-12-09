@@ -19,6 +19,10 @@ public class Health : MonoBehaviour
     public float Current { get; private set; }
     public float Max => maxHealth;
     public bool IsAlive => Current > 0f;
+
+    [Header("Invulnerability")]
+    public UnityEvent onBlocked = new UnityEvent();
+    public bool Invulnerable { get; set; }
  
     /// <summary>
     /// The direction of the most recent hit, with a length of 1.
@@ -45,7 +49,9 @@ public class Health : MonoBehaviour
     public void TakeDamage(float amount, Vector2 hitDirection)
     {
         if (!IsAlive || amount <= 0f) return;
- 
+
+        if (Invulnerable) { onBlocked.Invoke(); return; }   
+        
         LastHitDirection = hitDirection.sqrMagnitude > 0.0001f ? hitDirection.normalized : Vector2.zero;
  
         Current = Mathf.Max(0f, Current - amount);
