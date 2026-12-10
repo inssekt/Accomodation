@@ -15,6 +15,7 @@ public class GameManager : MonoBehaviour
     [Tooltip("0 = new one every run. set it to replay a layout")]
     [SerializeField] int seed;
     [SerializeField] string menuScene = "MainMenu";
+    [SerializeField] AudioClip winMusic, deathSound;
 
     public int FloorNum { get; private set; }
     public FloorData Floor => floors[FloorNum];
@@ -30,6 +31,7 @@ public class GameManager : MonoBehaviour
     {
         I = this;
         Time.timeScale = 1;
+        AudioListener.pause = false;
     }
 
     void Start()
@@ -55,6 +57,8 @@ public class GameManager : MonoBehaviour
     {
         FloorNum = i;
         dungeon.Build(Floor, seed + i * 7919);
+        if (Floor.music) Music.Play(Floor.music, 1.5f);
+        else Music.Stop(1.5f);
         if (hud) hud.Banner(Floor.title);
     }
 
@@ -69,6 +73,8 @@ public class GameManager : MonoBehaviour
     {
         if (Over) yield break;
         Over = true;
+        if (won ? winMusic : deathSound) Music.Play(won ? winMusic : deathSound, 0.5f, won);
+        else Music.Stop(0.5f);
         yield return new WaitForSecondsRealtime(won ? 0.3f : 1.2f);
         Time.timeScale = 0;
         if (hud) hud.ShowEnd(won);
@@ -89,6 +95,7 @@ public class GameManager : MonoBehaviour
     {
         Paused = on;
         Time.timeScale = on ? 0 : 1;
+        AudioListener.pause = on;
         if (hud) hud.ShowPause(on);
     }
 
