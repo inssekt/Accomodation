@@ -245,7 +245,7 @@ MonoBehaviour:
   attackCooldown: 0.35
   enemyLayers:
     serializedVersion: 2
-    m_Bits: 512
+    m_Bits: 1536
 --- !u!50 &2954024285547406423
 Rigidbody2D:
   serializedVersion: 5
@@ -286,6 +286,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 100
+  startFull: 1
+  current: 100
+  hurtGrace: 0.8
   onDamaged:
     m_PersistentCalls:
       m_Calls: []
@@ -396,7 +399,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ParryProjectiles
   deflectKey: 102
   activeWindow: 0.15
-  cooldown: 0.4
+  cooldown: 1.2
+  showRing: 1
+  ringRadius: 0.32
+  ringOffset: {x: 0, y: -0.25}
+  ringCharging: {r: 1, g: 1, b: 1, a: 0.45}
+  ringReady: {r: 0.5, g: 1, b: 1, a: 1}
   radius: 1.5
   arcAngle: 120
   projectileLayer:

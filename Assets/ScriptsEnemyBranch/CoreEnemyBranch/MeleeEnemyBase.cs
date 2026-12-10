@@ -222,6 +222,8 @@ public abstract class MeleeEnemyBase : EnemyBase
 
     // ---------- Attacking ----------
 
+    protected virtual System.Func<SoundBank, Sound> StrikeSound => s => s.strike;
+
     /// <summary>Stops walking and starts the wind-up. facing is the way the attack will point.</summary>
     protected void BeginAttack(Vector2 facing)
     {
@@ -233,6 +235,7 @@ public abstract class MeleeEnemyBase : EnemyBase
         _phaseEndTime = Time.time + windupTime;
         SetPhase(AttackPhase.WindUp);
         attackZone.ShowTelegraph(_facing);
+        Sfx.Play(s => s.windup);
         onWindup.Invoke();
     }
 
@@ -255,6 +258,7 @@ public abstract class MeleeEnemyBase : EnemyBase
                 {
                     SetPhase(AttackPhase.Attack);
                     attackZone.Strike(_facing);
+                    Sfx.Play(StrikeSound);
                     onAttack.Invoke();
                 }
                 return true;

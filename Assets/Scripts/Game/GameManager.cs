@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     public static GameManager I { get; private set; }
+    public Room CurrentRoom => dungeon ? dungeon.Current : null;
 
     [Tooltip("bottom of the building first")]
     public FloorData[] floors = new FloorData[0];
@@ -15,6 +16,14 @@ public class GameManager : MonoBehaviour
     [Tooltip("0 = new one every run. set it to replay a layout")]
     [SerializeField] int seed;
     [SerializeField] string menuScene = "MainMenu";
+    [SerializeField] AudioClip winMusic, deathSound;
+
+    [Tooltip("bit of max health given back on each new floor")]
+    [SerializeField, Range(0, 1)] float floorHeal = 0.3f;
+
+    [Header("testing, editor only")]
+    [Tooltip("start the run on this floor, 1 = bottom. in play: F5 / PageUp next, PageDown back, Alt+number jumps")]
+    [SerializeField, Min(1)] int startFloor = 1;
 
     public int FloorNum { get; private set; }
     public FloorData Floor => floors[FloorNum];
@@ -30,6 +39,7 @@ public class GameManager : MonoBehaviour
     {
         I = this;
         Time.timeScale = 1;
+        AudioListener.pause = false;
     }
 
     void Start()
@@ -48,13 +58,20 @@ public class GameManager : MonoBehaviour
 
         if (seed == 0) seed = Random.Range(1, 999999);
         started = Time.time;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        Go(Mathf.Clamp(startFloor - 1, 0, floors.Length - 1));
+#else
         Go(0);
+#endif
     }
 
     void Go(int i)
     {
+        if (i > 0 && PlayerHp) PlayerHp.Heal(PlayerHp.Max * floorHeal);
         FloorNum = i;
         dungeon.Build(Floor, seed + i * 7919);
+        if (Floor.music) Music.Play(Floor.music, 1.5f);
+        else Music.Stop(1.5f);
         if (hud) hud.Banner(Floor.title);
     }
 
@@ -69,6 +86,8 @@ public class GameManager : MonoBehaviour
     {
         if (Over) yield break;
         Over = true;
+        if (won ? winMusic : deathSound) Music.Play(won ? winMusic : deathSound, 0.5f, won);
+        else Music.Stop(0.5f);
         yield return new WaitForSecondsRealtime(won ? 0.3f : 1.2f);
         Time.timeScale = 0;
         if (hud) hud.ShowEnd(won);
@@ -81,14 +100,27 @@ public class GameManager : MonoBehaviour
         if (esc && !Over) Pause(!Paused);
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-        if (kb != null && kb.f5Key.wasPressedThisFrame) NextFloor();
+        if (kb == null || Over) return;
+        if (kb.f5Key.wasPressedThisFrame || kb.pageUpKey.wasPressedThisFrame) GoTo(FloorNum + 1);
+        if (kb.pageDownKey.wasPressedThisFrame) GoTo(FloorNum - 1);
+        if (kb.altKey.isPressed)
+            for (int i = 0; i < floors.Length && i < 9; i++)
+                if (kb[Key.Digit1 + i].wasPressedThisFrame) GoTo(i);
 #endif
+    }
+
+    // testing only, jumps without winning
+    public void GoTo(int i)
+    {
+        if (Over || i < 0 || i >= floors.Length) return;
+        Go(i);
     }
 
     public void Pause(bool on)
     {
         Paused = on;
         Time.timeScale = on ? 0 : 1;
+        AudioListener.pause = on;
         if (hud) hud.ShowPause(on);
     }
 

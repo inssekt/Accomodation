@@ -72,6 +72,7 @@ public class TestPlayer : MonoBehaviour
         _nextAttackTime = Time.time + attackCooldown;
         Vector2 aim = Aim();
         if (_look) _look.Swing(aim);
+        Sfx.Play(s => s.swing);
  
         Vector2 center = (Vector2)transform.position + aim * attackReach;
         foreach (Collider2D hit in Physics2D.OverlapCircleAll(center, attackRadius, enemyLayers))

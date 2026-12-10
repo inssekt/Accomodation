@@ -51,12 +51,19 @@ public class WashingMachine : MonoBehaviour
     [Tooltip("How high the spat out player arcs, in world units.")]
     [SerializeField, Min(0f)] private float flingHeight = 0.8f;
  
+    [Header("Parry")]
+    [Tooltip("parrying while it's pulling you slams the door shut and hurts it")]
+    [SerializeField, Min(0f)] private float parryDamage = 25f;
+    [Tooltip("stays shut this long after a parry")]
+    [SerializeField, Min(0f)] private float parriedClosedTime = 4f;
+
     [Header("Visuals")]
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private Color closedColor = new Color(0.7f, 0.7f, 0.75f);
     [SerializeField] private Color warningColor = new Color(1f, 0.85f, 0.3f);
     [SerializeField] private Color openColor = new Color(0.9f, 0.3f, 0.3f);
     [SerializeField] private Color occupiedColor = new Color(0.55f, 0.25f, 0.6f);
+    [SerializeField] private Color brokenColor = new Color(0.4f, 0.38f, 0.38f);
  
     [Header("While someone is inside")]
     [Tooltip("Optional. This sprite is shown while the player is inside. Leave it empty if your Animator already changes the sprite.")]
@@ -78,7 +85,7 @@ public class WashingMachine : MonoBehaviour
     public UnityEvent<GameObject> onCapture = new UnityEvent<GameObject>();
     public UnityEvent<GameObject> onRelease = new UnityEvent<GameObject>();
  
-    private enum State { Closed, Warning, Open, Occupied }
+    private enum State { Closed, Warning, Open, Occupied, Broken }
  
     private State _state = State.Closed;
     private float _nextChangeTime;
@@ -95,7 +102,11 @@ public class WashingMachine : MonoBehaviour
     private Renderer[] _victimRenderers;
     private bool[] _victimRendererStates;
     private Rigidbody2D _flung;
+    private Health _health;
+    private float _flashUntil;
     private Vector2 _flingTo;
+    private AudioSource _rumble, _whirr;
+    private Room _room;
  
     private bool CanShake => visualRoot != null && visualRoot != transform;
  
@@ -114,6 +125,34 @@ public class WashingMachine : MonoBehaviour
         if (animator == null) animator = GetComponentInChildren<Animator>();
         _occupiedHash = Animator.StringToHash(occupiedParameter);
         _animatorHasParameter = AnimatorHasBool(_occupiedHash);
+
+        _room = GetComponentInParent<Room>();
+        _rumble = Sfx.Loop(gameObject, s => s.rumble);
+        _whirr = Sfx.Loop(gameObject, s => s.whirr);
+
+        // optional, with a Health on it the player can smash it
+        _health = GetComponent<Health>();
+        if (_health != null)
+        {
+            _health.onDamaged.AddListener(_ => Hurt());
+            _health.onDied.AddListener(Break);
+        }
+    }
+
+    private void Hurt()
+    {
+        Sfx.Play(s => s.block);
+        _flashUntil = Time.time + 0.08f;
+        if (spriteRenderer != null) spriteRenderer.color = Color.white * 2f;
+    }
+
+    private void Break()
+    {
+        if (_state == State.Occupied) ReleaseVictim(false);
+        SetState(State.Broken);
+        Sfx.Play(s => s.smash);
+        if (CameraShake.Instance) CameraShake.Instance.Play(0.15f, 0.1f, 30f);
+        if (visualRoot != null) visualRoot.localRotation = Quaternion.Euler(0, 0, Random.value < 0.5f ? -8f : 8f);
     }
  
     private void Start()
@@ -139,6 +178,8 @@ public class WashingMachine : MonoBehaviour
  
     private void Update()
     {
+        if (_flashUntil > 0 && Time.time >= _flashUntil) { _flashUntil = 0; ApplyVisuals(); }
+        Loops();
         switch (_state)
         {
             case State.Closed:
@@ -173,6 +214,13 @@ public class WashingMachine : MonoBehaviour
         int blockers = pullBlockers.value != 0 ? pullBlockers.value : LayerMask.GetMask("Walls");
         if (Physics2D.Linecast(center, body.position, blockers)) return;
  
+        var parry = body.GetComponentInParent<ParryProjectiles>();
+        if (parry != null && parry.Active)
+        {
+            SlamShut();
+            return;
+        }
+
         // The machine is solid, so measure the gap between the two colliders, not the distance to the centre.
         ColliderDistance2D gap = hit.Distance(_collider);
         if (gap.isValid && gap.distance <= captureDistance)
@@ -187,10 +235,31 @@ public class WashingMachine : MonoBehaviour
         body.linearVelocity = toMachine.normalized * speed;
     }
  
+    private void SlamShut()
+    {
+        SetState(State.Closed);
+        _nextChangeTime = Time.time + parriedClosedTime;
+        Sfx.Play(s => s.parry);
+        Sfx.Play(s => s.stomp);
+        if (CameraShake.Instance) CameraShake.Instance.Play(0.12f, 0.08f, 30f);
+        if (_health != null) _health.TakeDamage(parryDamage);
+        else Hurt();
+    }
+
+    private void Loops()
+    {
+        // only the room you're stood in, not every machine on the floor
+        bool here = _room == null || GameManager.I == null || GameManager.I.CurrentRoom == _room;
+        bool rumbling = here && _state == State.Occupied, whirring = here && _state == State.Open;
+        if (_rumble != null && _rumble.isPlaying != rumbling) { if (rumbling) _rumble.Play(); else _rumble.Stop(); }
+        if (_whirr != null && _whirr.isPlaying != whirring) { if (whirring) _whirr.Play(); else _whirr.Stop(); }
+    }
+
     private void SetState(State next)
     {
         _state = next;
         ApplyVisuals();
+        Loops();
  
         switch (next)
         {
@@ -230,6 +299,7 @@ public class WashingMachine : MonoBehaviour
  
         HideVictim();
         SetState(State.Occupied);
+        Sfx.Play(s => s.gulp);
         onCapture.Invoke(body.gameObject);
     }
  
@@ -317,6 +387,7 @@ public class WashingMachine : MonoBehaviour
             {
                 Stunnable stunnable = _victimBody.GetComponentInParent<Stunnable>();
                 if (stunnable != null) stunnable.Stun(flingTime + stunAfterRelease, true, true);
+                Sfx.Play(s => s.boing);
                 StartCoroutine(Fling(_victimBody, transform.position, spitOut));
             }
             else
@@ -378,6 +449,7 @@ public class WashingMachine : MonoBehaviour
                 State.Warning => warningColor,
                 State.Open => openColor,
                 State.Occupied => occupiedColor,
+                State.Broken => brokenColor,
                 _ => closedColor
             };
  

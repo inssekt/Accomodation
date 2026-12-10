@@ -13,12 +13,17 @@ public class Hud : MonoBehaviour
     [SerializeField] Image deathPic;
     [SerializeField] Sprite[] deathFrames;
     [SerializeField] Sprite deathFace;
+    [SerializeField] GameObject bossBar;
+    [SerializeField] Image bossFill;
+
+    public static Health Boss;
 
     void Awake()
     {
         resume.onClick.AddListener(() => GameManager.I.Pause(false));
         retry.onClick.AddListener(() => GameManager.I.Retry());
         menu.onClick.AddListener(() => GameManager.I.ToMenu());
+        foreach (var b in new[] { resume, retry, menu }) b.onClick.AddListener(() => Sfx.Play(s => s.click));
         panel.SetActive(false);
         if (deathPic) deathPic.gameObject.SetActive(false);
         banner.alpha = 0;
@@ -32,6 +37,11 @@ public class Hud : MonoBehaviour
         hp.text = $"{Mathf.CeilToInt(h.Current)} / {h.Max:0}";
         if (hpFill) hpFill.fillAmount = h.Current / h.Max;
         floorName.text = gm.Floor.title;
+        if (bossBar)
+        {
+            bossBar.SetActive(Boss && Boss.IsAlive);
+            if (Boss) bossFill.fillAmount = Boss.Current / Boss.Max;
+        }
 
         if (!buffs) return;
         var s = h.GetComponent<PlayerStats>();
@@ -59,7 +69,7 @@ public class Hud : MonoBehaviour
     public void ShowEnd(bool won)
     {
         if (!won && deathPic) { StartCoroutine(Death()); return; }
-        Show(true, won ? "you made it to the roof" : "evicted", false);
+        Show(true, won ? "you shut the party down" : "evicted", false);
         if (stats) stats.text = GameManager.I.Summary;
     }
 

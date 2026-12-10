@@ -30,12 +30,11 @@ MonoBehaviour:
   wall:
     corner: {fileID: 11400000, guid: 5bf427c419e0b5c43a8559ce4d44a7b8, type: 2}
     side:
-    - {fileID: 11400000, guid: 827ac61eaa4be4f4c84ea1a2e24a9d05, type: 2}
     - {fileID: 11400000, guid: 54b6f8a7d5eda2745b301130e90c8930, type: 2}
     sideV: []
-    nearCorner: {fileID: 11400000, guid: b32510e191c215e4e867a4f7dc8ba753, type: 2}
+    nearCorner: {fileID: 0}
     jamb: {fileID: 0}
-    inside: {fileID: 11400000, guid: 5bf427c419e0b5c43a8559ce4d44a7b8, type: 2}
+    inside: {fileID: 11400000, guid: b32510e191c215e4e867a4f7dc8ba753, type: 2}
     sideFix: 1
     cornerFix: 2
     jambFix: 0
@@ -91,7 +90,6 @@ MonoBehaviour:
     count: {x: 0, y: 1}
   posters: []
   junk:
-  - {fileID: 11400000, guid: 86fbb7a9ca068e14dbbbcfc0b99e8506, type: 2}
   - {fileID: 11400000, guid: 3651f3efe443d49cc978e7a3cf3011b0, type: 2}
   mess: 0.4
   symmetry: 0.6

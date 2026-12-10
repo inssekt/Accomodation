@@ -110,7 +110,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3681a35bb922cc34f8d67a4dc8ae7de0, type: 2}
   - {fileID: 11400000, guid: a118471b38a6a4a4eb6e8c846469dd7f, type: 2}
   - {fileID: 11400000, guid: 8f504b5b4a6416948a7db4cfc0805042, type: 2}
-  junk:
-  - {fileID: 11400000, guid: 86fbb7a9ca068e14dbbbcfc0b99e8506, type: 2}
+  junk: []
   mess: 0.4
   symmetry: 0.3

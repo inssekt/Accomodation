@@ -23,8 +23,10 @@ public class Room : MonoBehaviour
     public Vector2Int span = Vector2Int.one;
     [Tooltip("random enemies from the floor list spawn here. leave empty to just use free floor")]
     public Transform[] spawnPoints = new Transform[0];
-    [Tooltip("where the lift shows up if this is a boss room")]
-    public Transform liftPoint;
+    [Tooltip("where the player lands if the floor starts in this room")]
+    public Transform playerStart;
+    [Tooltip("1.5 fits the whole room on screen, camera stops following the player")]
+    public float camZoom = 1;
 
     [NonSerialized] public List<Vector2Int> cells = new List<Vector2Int>();
 
@@ -143,13 +145,21 @@ public class Room : MonoBehaviour
             if (st)
                 foreach (var c in cells)
                     for (int s = 0; s < 4; s++)
-                        if (!cells.Contains(c + Layout.Dirs[s]) && !node.links.Any(l => l.cell - node.pos == c && l.side == s))
+                        if (!cells.Contains(c + Layout.Dirs[s]) && !node.links.Any(l => l.cell - node.pos == c && l.side == s) && Open(c, s))
                             Painter.WallUp(this, st, c, s);
             walkable = Painter.ScanFloor(this);
             freeCells = Painter.FreeCells(this, walkable, gaps);
         }
         else freeCells = spawnCells;
         Show(node.kind == RoomKind.Start);
+    }
+
+    bool Open(Vector2Int c, int side)
+    {
+        if (!walls) return true;
+        foreach (var p in Painter.Gap(side, thickness, c).allPositionsWithin)
+            if (!walls.HasTile((Vector3Int)p)) return true;
+        return false;
     }
 
     public bool Inside(Vector2 p)
@@ -193,6 +203,7 @@ public class Room : MonoBehaviour
     {
         Fighting = true;
         Lock(true);
+        Sfx.Play(s => s.doorShut);
         if (CameraShake.Instance) CameraShake.Instance.Play(0.12f, 0.08f, 30f);
         yield return new WaitForSeconds(0.4f);
 
@@ -273,6 +284,11 @@ public class Room : MonoBehaviour
 
     void Clear()
     {
+        if (Fighting)
+        {
+            Sfx.Play(s => s.roomClear);
+            Sfx.Play(s => s.doorOpen);
+        }
         Fighting = false;
         Cleared = true;
         Lock(false);

@@ -351,6 +351,8 @@ MonoBehaviour:
   play: {fileID: 1922824173}
   quit: {fileID: 314018433}
   gameScene: Game
+  music: {fileID: 8300000, guid: be1fe70e276714af9815ad35590d1181, type: 3}
+  background: {fileID: 32900000, guid: 006f0872cdd034ec4a0ce250409caf3d, type: 3}
 --- !u!4 &683796368
 Transform:
   m_ObjectHideFlags: 0
@@ -619,6 +621,7 @@ GameObject:
   - component: {fileID: 1383160665}
   - component: {fileID: 1383160664}
   - component: {fileID: 1383160663}
+  - component: {fileID: 1383160666}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -736,6 +739,14 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!81 &1383160666
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1383160662}
+  m_Enabled: 1
 --- !u!1 &1430356899
 GameObject:
   m_ObjectHideFlags: 0

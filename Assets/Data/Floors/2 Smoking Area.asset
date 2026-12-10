@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d0bf3bd4972048b1b5a077af77cfaf0, type: 3}
+  m_Name: 2 Smoking Area
+  m_EditorClassIdentifier: Assembly-CSharp::FloorData
+  title: Ground - Smoking Area
+  roomCount: {x: 7, y: 9}
+  bigRooms: 0.35
+  bossOnly: 0
+  music: {fileID: 8300000, guid: df5041bb1ec0d4903a98a4a3c69ce4c8, type: 3}
+  styles:
+  - {fileID: 11400000, guid: d3ef5fea91c984566b8e6ff5e9045f2b, type: 2}
+  - {fileID: 11400000, guid: d3ef5fea91c984566b8e6ff5e9045f2b, type: 2}
+  - {fileID: 11400000, guid: 0cc902c93aede42c786f3ac4f685da57, type: 2}
+  startStyle: {fileID: 11400000, guid: 0cc902c93aede42c786f3ac4f685da57, type: 2}
+  presets:
+  - {fileID: 4958925460777690511, guid: f87a64737d735485da08c34ed4c63c41, type: 3}
+  - {fileID: 2354207759407523451, guid: ca491c65cf79f4ed6821747738cf34dc, type: 3}
+  - {fileID: 539235167939369852, guid: 448efd7f1fe2d4dd892599f658814845, type: 3}
+  presetChance: 0.5
+  bossRoom: {fileID: 0}
+  enemies:
+  - prefab: {fileID: 3816954367188982167, guid: f3494cd4a4c43442b942c230ba90053e, type: 3}
+    cost: 1
+    weight: 6
+  - prefab: {fileID: 748124755075147033, guid: bf7a723f474f646908d64a124b2e2fba, type: 3}
+    cost: 3
+    weight: 6
+  - prefab: {fileID: 2871568779260241513, guid: e2c09caa02490410592b5122deab9c5e, type: 3}
+    cost: 2
+    weight: 6
+  - prefab: {fileID: 1688072460109229747, guid: 19a5eacf558704b34949848a4ca3b204, type: 3}
+    cost: 2
+    weight: 5
+  - prefab: {fileID: 215699124302493509, guid: 364e256aa65e24b8aac960bbddf90ece, type: 3}
+    cost: 2
+    weight: 3
+  budget: 3
+  budgetPerStep: 0.5
+  maxBudget: 8
+  bossWaves: 3
+  drops:
+  - {fileID: 3404677931934402358, guid: b1ee2be37eaa44ce98f8fe8d37bee8d2, type: 3}
+  - {fileID: 3404677931934402358, guid: b1ee2be37eaa44ce98f8fe8d37bee8d2, type: 3}
+  - {fileID: 74996953462504324, guid: 7535e6debb74c4020a12cc74f65a3867, type: 3}
+  - {fileID: 5836129573210628057, guid: ec3105efb58e344aa9c38e388467bac3, type: 3}
+  dropChance: 0.35
+  stashCount: 3

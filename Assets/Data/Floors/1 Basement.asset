@@ -15,20 +15,27 @@ MonoBehaviour:
   title: Basement - Laundry
   roomCount: {x: 6, y: 8}
   bigRooms: 0.2
+  bossOnly: 0
+  music: {fileID: 8300000, guid: d6b301dd2e265401fbf0dddd573361a9, type: 3}
   styles:
   - {fileID: 11400000, guid: 876eec86814a440a29745fd5957d89e8, type: 2}
   - {fileID: 11400000, guid: 0cc902c93aede42c786f3ac4f685da57, type: 2}
   startStyle: {fileID: 11400000, guid: 876eec86814a440a29745fd5957d89e8, type: 2}
-  presets: []
+  presets:
+  - {fileID: 5957365679754209194, guid: 1237748680eb447ff9a1a666cc4f061d, type: 3}
+  - {fileID: 5354548678420986789, guid: e9413e5ff3ebb44c69453ae5fa27be19, type: 3}
   presetChance: 0.35
   bossRoom: {fileID: 0}
   enemies:
   - prefab: {fileID: 3816954367188982167, guid: f3494cd4a4c43442b942c230ba90053e, type: 3}
     cost: 1
     weight: 10
+  - prefab: {fileID: 215699124302493509, guid: 364e256aa65e24b8aac960bbddf90ece, type: 3}
+    cost: 2
+    weight: 6
   - prefab: {fileID: 1688072460109229747, guid: 19a5eacf558704b34949848a4ca3b204, type: 3}
     cost: 2
-    weight: 5
+    weight: 4
   budget: 2
   budgetPerStep: 0.4
   maxBudget: 6

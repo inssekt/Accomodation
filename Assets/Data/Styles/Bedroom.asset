@@ -120,7 +120,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e2725a1211e4c9d4fa0543e029256edd, type: 2}
   - {fileID: 11400000, guid: 3bbaa4645e023ed44ba105e30ba9300a, type: 2}
   - {fileID: 11400000, guid: ef305f90303dbcb4887520022ded3a51, type: 2}
-  junk:
+  junk: []
+  rugs:
   - {fileID: 11400000, guid: 3f95f981d62f3b64a9b0fbbd1cd42ab4, type: 2}
   - {fileID: 11400000, guid: e2e30530e2ec0c04cb8da3d82f54a5f7, type: 2}
   mess: 0.7

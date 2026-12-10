@@ -43,6 +43,7 @@ public class Lift : MonoBehaviour
     {
         if (gone || !armed || !checkedSpawn || !IsPlayer(other)) return;
         gone = true;
+        Sfx.Play(s => s.lift);
         if (GameManager.I) GameManager.I.NextFloor();
     }
 }

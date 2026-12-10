@@ -31,6 +31,10 @@ public class SlipperyFloor : MonoBehaviour
         Rigidbody2D body = other.attachedRigidbody;
         if (body != null && body.linearVelocity.sqrMagnitude < minimumSpeed * minimumSpeed) return;
 
-        if (stunnable.Stun(stunDuration, true)) onSlip.Invoke(stunnable.gameObject);
+        if (!stunnable.Stun(stunDuration, true)) return;
+        Sfx.Play(s => s.slip);
+        Sfx.Play(s => s.whoosh);
+        Sfx.Play(s => s.fall, 1, 1, 0.35f);
+        onSlip.Invoke(stunnable.gameObject);
     }
 }

@@ -16,6 +16,9 @@ public class FloorData : ScriptableObject
     public Vector2Int roomCount = new Vector2Int(7, 10);
     [Range(0, 1)] [Tooltip("how often a room tries to be big or L shaped")]
     public float bigRooms = 0.25f;
+    [Tooltip("skip the layout, the floor is just the boss room")]
+    public bool bossOnly;
+    public AudioClip music;
 
     [Header("rooms")]
     public RoomStyle[] styles = new RoomStyle[0];

@@ -35,6 +35,7 @@ public class Pickup : MonoBehaviour
         }
         else if (type == Type.EnergyDrink) p.SpeedBoost(1.5f, amount);
         else if (type == Type.Cig) p.FireProof(amount);
+        Sfx.Play(s => s.pickup);
         Destroy(gameObject);
     }
 }

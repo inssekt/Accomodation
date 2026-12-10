@@ -101,7 +101,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ceb404be3c48f44c0a8a3d251ef0f99b, type: 2}
   - {fileID: 11400000, guid: 9516dfc20c795544b910db1b6038b0f1, type: 2}
   junk:
-  - {fileID: 11400000, guid: 86fbb7a9ca068e14dbbbcfc0b99e8506, type: 2}
   - {fileID: 11400000, guid: 3651f3efe443d49cc978e7a3cf3011b0, type: 2}
   - {fileID: 11400000, guid: 94c2a1f4017bd1d459be43447fea3995, type: 2}
   mess: 0.6
