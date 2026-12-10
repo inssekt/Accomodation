@@ -30,7 +30,7 @@ public class Sfx : MonoBehaviour
         }
     }
 
-    public static void Play(Func<SoundBank, Sound> pick, float volume = 1, float pitch = 1)
+    public static void Play(Func<SoundBank, Sound> pick, float volume = 1, float pitch = 1, float delay = 0)
     {
         var s = pick(Bank);
         if (s == null || s.clips.Length == 0) return;
@@ -44,7 +44,21 @@ public class Sfx : MonoBehaviour
         src.clip = clip;
         src.volume = s.volume * volume * Bank.volume;
         src.pitch = s.pitch * pitch * (1 + UnityEngine.Random.Range(-s.pitchWobble, s.pitchWobble));
-        src.Play();
+        src.PlayDelayed(delay);
+    }
+
+    // a looping source stuck on something, caller starts and stops it
+    public static AudioSource Loop(GameObject on, Func<SoundBank, Sound> pick)
+    {
+        var s = pick(Bank);
+        if (s == null || s.clips.Length == 0 || !s.clips[0]) return null;
+        var src = on.AddComponent<AudioSource>();
+        src.playOnAwake = false;
+        src.loop = true;
+        src.clip = s.clips[UnityEngine.Random.Range(0, s.clips.Length)];
+        src.volume = s.volume * Bank.volume;
+        src.pitch = s.pitch;
+        return src;
     }
 
     AudioSource Free()

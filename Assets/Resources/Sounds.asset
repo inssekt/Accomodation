@@ -151,6 +151,45 @@ MonoBehaviour:
     pitch: 1
     pitchWobble: 0.06
     gap: 0.2
+  rumble:
+    clips:
+    - {fileID: 8300000, guid: 9c3899a6e93e54cb8bad63e980e60fa1, type: 3}
+    volume: 0.55
+    pitch: 0.7
+    pitchWobble: 0
+    gap: 0
+  whirr:
+    clips:
+    - {fileID: 8300000, guid: b81a129c70ff444f086e184857367de4, type: 3}
+    volume: 0.25
+    pitch: 0.8
+    pitchWobble: 0
+    gap: 0
+  slip:
+    clips:
+    - {fileID: 8300000, guid: 189f75a6bb28a4f33824488b6b1f7e7d, type: 3}
+    - {fileID: 8300000, guid: 69e992bf406b04bfa90e1efe581e01fc, type: 3}
+    volume: 0.7
+    pitch: 1.5
+    pitchWobble: 0.08
+    gap: 0.2
+  whoosh:
+    clips:
+    - {fileID: 8300000, guid: 0feec3540e20d411e8a617f14c9ff620, type: 3}
+    - {fileID: 8300000, guid: 956353191b17646efa47e50f158274d9, type: 3}
+    volume: 0.9
+    pitch: 1.2
+    pitchWobble: 0.1
+    gap: 0.2
+  fall:
+    clips:
+    - {fileID: 8300000, guid: fdcbbfe2b1e0a4c4c801921948e13d22, type: 3}
+    - {fileID: 8300000, guid: a29e2984665ab47c7830c579aa3bdf8f, type: 3}
+    - {fileID: 8300000, guid: 21311ebdef5ef489cb9e57a20ce745ee, type: 3}
+    volume: 0.8
+    pitch: 0.9
+    pitchWobble: 0.06
+    gap: 0.2
   bossShot:
     clips:
     - {fileID: 8300000, guid: 40f06ca474d274afeaedd3ead1d94781, type: 3}

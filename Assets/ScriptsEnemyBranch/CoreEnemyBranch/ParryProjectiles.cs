@@ -45,6 +45,7 @@ public class ParryProjectiles : MonoBehaviour
 
     public float Charge => cooldown <= 0f ? 1f : Mathf.Clamp01(1f - cooldownTimer / cooldown);
     public bool Ready => cooldownTimer <= 0f;
+    public bool Active => activeTimer > 0f;
 
     LineRenderer ring;
     Collider2D feet;

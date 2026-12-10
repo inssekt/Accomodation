@@ -352,6 +352,7 @@ MonoBehaviour:
   quit: {fileID: 314018433}
   gameScene: Game
   music: {fileID: 8300000, guid: be1fe70e276714af9815ad35590d1181, type: 3}
+  background: {fileID: 32900000, guid: 006f0872cdd034ec4a0ce250409caf3d, type: 3}
 --- !u!4 &683796368
 Transform:
   m_ObjectHideFlags: 0

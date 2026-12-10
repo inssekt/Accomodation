@@ -51,6 +51,12 @@ public class WashingMachine : MonoBehaviour
     [Tooltip("How high the spat out player arcs, in world units.")]
     [SerializeField, Min(0f)] private float flingHeight = 0.8f;
  
+    [Header("Parry")]
+    [Tooltip("parrying while it's pulling you slams the door shut and hurts it")]
+    [SerializeField, Min(0f)] private float parryDamage = 25f;
+    [Tooltip("stays shut this long after a parry")]
+    [SerializeField, Min(0f)] private float parriedClosedTime = 4f;
+
     [Header("Visuals")]
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private Color closedColor = new Color(0.7f, 0.7f, 0.75f);
@@ -99,6 +105,7 @@ public class WashingMachine : MonoBehaviour
     private Health _health;
     private float _flashUntil;
     private Vector2 _flingTo;
+    private AudioSource _rumble, _whirr;
  
     private bool CanShake => visualRoot != null && visualRoot != transform;
  
@@ -117,6 +124,9 @@ public class WashingMachine : MonoBehaviour
         if (animator == null) animator = GetComponentInChildren<Animator>();
         _occupiedHash = Animator.StringToHash(occupiedParameter);
         _animatorHasParameter = AnimatorHasBool(_occupiedHash);
+
+        _rumble = Sfx.Loop(gameObject, s => s.rumble);
+        _whirr = Sfx.Loop(gameObject, s => s.whirr);
 
         // optional, with a Health on it the player can smash it
         _health = GetComponent<Health>();
@@ -201,6 +211,13 @@ public class WashingMachine : MonoBehaviour
         int blockers = pullBlockers.value != 0 ? pullBlockers.value : LayerMask.GetMask("Walls");
         if (Physics2D.Linecast(center, body.position, blockers)) return;
  
+        var parry = body.GetComponentInParent<ParryProjectiles>();
+        if (parry != null && parry.Active)
+        {
+            SlamShut();
+            return;
+        }
+
         // The machine is solid, so measure the gap between the two colliders, not the distance to the centre.
         ColliderDistance2D gap = hit.Distance(_collider);
         if (gap.isValid && gap.distance <= captureDistance)
@@ -215,10 +232,29 @@ public class WashingMachine : MonoBehaviour
         body.linearVelocity = toMachine.normalized * speed;
     }
  
+    private void SlamShut()
+    {
+        SetState(State.Closed);
+        _nextChangeTime = Time.time + parriedClosedTime;
+        Sfx.Play(s => s.parry);
+        Sfx.Play(s => s.stomp);
+        if (CameraShake.Instance) CameraShake.Instance.Play(0.12f, 0.08f, 30f);
+        if (_health != null) _health.TakeDamage(parryDamage);
+        else Hurt();
+    }
+
+    private void Loops()
+    {
+        bool rumbling = _state == State.Occupied, whirring = _state == State.Open;
+        if (_rumble != null && _rumble.isPlaying != rumbling) { if (rumbling) _rumble.Play(); else _rumble.Stop(); }
+        if (_whirr != null && _whirr.isPlaying != whirring) { if (whirring) _whirr.Play(); else _whirr.Stop(); }
+    }
+
     private void SetState(State next)
     {
         _state = next;
         ApplyVisuals();
+        Loops();
  
         switch (next)
         {

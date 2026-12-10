@@ -25,6 +25,13 @@ public class SoundBank : ScriptableObject
     public Sound gulp;
     public Sound boing;
     public Sound smash;
+    public Sound rumble;
+    public Sound whirr;
+
+    [Header("hazards")]
+    public Sound slip;
+    public Sound whoosh;
+    public Sound fall;
 
     [Header("boss")]
     public Sound bossShot;
