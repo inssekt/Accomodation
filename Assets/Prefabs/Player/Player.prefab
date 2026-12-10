@@ -201,6 +201,7 @@ GameObject:
   - component: {fileID: 6597059129383609315}
   - component: {fileID: 5761182604824020471}
   - component: {fileID: 1665835953339832747}
+  - component: {fileID: 9071499668837710945}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -289,6 +290,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   onDied:
+    m_PersistentCalls:
+      m_Calls: []
+  onBlocked:
     m_PersistentCalls:
       m_Calls: []
 --- !u!114 &8234991037625454133
@@ -558,3 +562,27 @@ MonoBehaviour:
   shoulderRight: {x: 27, y: 28}
   shoulderUp: {x: 35, y: 27}
   shoulderDown: {x: 35, y: 28}
+--- !u!114 &9071499668837710945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8978558117843906309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3821bb48e19e5468c90dad57eb3bd8a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlashOnDamage
+  health: {fileID: 0}
+  spriteRenderers:
+  - {fileID: 3601313463579574953}
+  - {fileID: 6733497881530819805}
+  mode: 2
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  fadeAlpha: 0.5
+  flashDuration: 0.05
+  flashCount: 1
+  gapBetweenFlashes: 0.06
+  flashMaterial: {fileID: 2100000, guid: 1c26fbccc06e740ef97234b0c4c873c2, type: 2}
+  logWhenHit: 1

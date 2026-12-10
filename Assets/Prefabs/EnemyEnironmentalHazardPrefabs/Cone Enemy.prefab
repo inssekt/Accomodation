@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 1742956095015817172}
   - component: {fileID: 3685729562101649010}
   - component: {fileID: 4959442513470246529}
+  - component: {fileID: 5789553685251916783}
   m_Layer: 9
   m_Name: Cone Enemy
   m_TagString: Untagged
@@ -35,7 +36,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -3.51, y: -1.52169, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2560917558495503609}
@@ -76,7 +77,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: -0.117174804}
-  m_Radius: 0.24
+  m_Radius: 0.49999994
 --- !u!50 &5231564873754949854
 Rigidbody2D:
   serializedVersion: 5
@@ -122,7 +123,19 @@ MonoBehaviour:
       m_Calls: []
   onDied:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5789553685251916783}
+        m_TargetAssemblyTypeName: OneShotSound, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onBlocked:
     m_PersistentCalls:
       m_Calls: []
@@ -138,11 +151,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b34b8da3d0bc04fe396893246c37ad31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackZone
-  shape: 0
-  forwardOffset: 0.6
-  boxLength: 0.9
-  boxWidth: 0.9
-  circleRadius: 1.8
+  shape: 1
+  forwardOffset: 0.47
+  boxLength: 1.78
+  boxWidth: 1.2
+  circleRadius: 0.39
   targetLayers:
     serializedVersion: 2
     m_Bits: 256
@@ -181,7 +194,7 @@ MonoBehaviour:
   wallLayers:
     serializedVersion: 2
     m_Bits: 4096
-  bodyRadius: 0.25
+  bodyRadius: 0.4
   attackZone: {fileID: 0}
   windupTime: 0.5
   recoverTime: 0.375
@@ -221,13 +234,13 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   roamSpeed: 2
-  roamRadius: 3
+  roamRadius: 2.76
   minRoamTime: 2.5
   maxRoamTime: 5
   lockOnRange: 12
   chargeSpeed: 5
   arriveDistance: 0.4
-  attackTriggerRange: 1
+  attackTriggerRange: 1.5
   maxChargeTime: 3
   onLockOn:
     m_PersistentCalls:
@@ -248,17 +261,17 @@ MonoBehaviour:
   settledColor: {r: 0.7, g: 0.7, b: 0.7, a: 1}
   settledSortingOrderChange: 0
   spriteRenderer: {fileID: 0}
-  flingSpeed: 16
-  slideDrag: 4
+  flingSpeed: 20
+  slideDrag: 2
   spinSpeed: 540
-  wallBounce: 0.4
+  wallBounce: 0.8
   stopSpeed: 0.5
-  maxFlingTime: 1.5
+  maxFlingTime: 3
   flingAwayFromTag: Player
   corpseLayerName: Corpses
   damageToEnemies: 1
   minDamageSpeed: 3
-  speedKeptAfterHit: 0.6
+  speedKeptAfterHit: 0.75
   maxCorpsesInScene: 50
   alsoSwitchOff: []
   onLaunched:
@@ -322,6 +335,24 @@ MonoBehaviour:
   artFacesLeft: 0
   flipDeadzone: 0.05
   faceTag: Player
+--- !u!114 &5789553685251916783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1696007749189588263}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3604c6b072c5403e8a6a0cd53151eb7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OneShotSound
+  clips:
+  - {fileID: 8300000, guid: 2bbf3de99d4b2495c8200b37c8b8b1ff, type: 3}
+  volume: 0.773
+  pitchVariation: 0.1
+  mixerGroup: {fileID: 0}
+  minGap: 0.05
 --- !u!1 &5254737605016299850
 GameObject:
   m_ObjectHideFlags: 0
@@ -381,7 +412,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5315805756904466754}
