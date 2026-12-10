@@ -35,12 +35,78 @@ public class ParryProjectiles : MonoBehaviour
     [Tooltip("The bullet keeps steering towards the locked enemy so it can't miss.")]
     public bool homing = true;
 
+    [Header("Cooldown ring")]
+    public bool showRing = true;
+    public float ringRadius = 0.32f;
+    [Tooltip("nudge from the middle of the player's collider")]
+    public Vector2 ringOffset = new Vector2(0f, -0.25f);
+    public Color ringCharging = new Color(1f, 1f, 1f, 0.45f);
+    public Color ringReady = new Color(0.5f, 1f, 1f, 1f);
+
+    public float Charge => cooldown <= 0f ? 1f : Mathf.Clamp01(1f - cooldownTimer / cooldown);
+    public bool Ready => cooldownTimer <= 0f;
+
+    LineRenderer ring;
+    Collider2D feet;
+    float readyFlash;
+    bool charging;
+    const int RingPoints = 40;
+
     float activeTimer;
     float cooldownTimer;
     readonly HashSet<EnemyProjectile> alreadyChecked = new HashSet<EnemyProjectile>();
     Camera cam;
 
-    void Awake() => cam = Camera.main;
+    void Awake()
+    {
+        cam = Camera.main;
+        if (showRing) MakeRing();
+    }
+
+    void MakeRing()
+    {
+        var go = new GameObject("parry ring");
+        go.transform.SetParent(transform, false);
+        ring = go.AddComponent<LineRenderer>();
+        ring.useWorldSpace = false;
+        ring.widthMultiplier = 0.06f;
+        ring.numCapVertices = 2;
+        ring.material = new Material(Shader.Find("Sprites/Default"));
+        feet = GetComponent<Collider2D>();
+        var body = GetComponentInChildren<SpriteRenderer>();
+        if (body) { ring.sortingLayerID = body.sortingLayerID; ring.sortingOrder = body.sortingOrder - 1; }
+        ring.enabled = false;
+    }
+
+    void DrawRing()
+    {
+        if (!ring) return;
+        float fill;
+        Color col;
+        if (activeTimer > 0f) { fill = 1f; col = ringReady; }
+        else if (!Ready) { fill = Charge; col = ringCharging; charging = true; }
+        else
+        {
+            if (charging) { charging = false; readyFlash = 0.3f; }
+            if (readyFlash <= 0f) { ring.enabled = false; return; }
+            readyFlash -= Time.deltaTime;
+            fill = 1f;
+            col = ringReady;
+            col.a *= Mathf.Clamp01(readyFlash / 0.3f);
+        }
+        ring.enabled = true;
+        var c = feet ? (Vector3)(Vector2)feet.bounds.center : transform.position;
+        ring.transform.position = new Vector3(c.x, c.y, transform.position.z) + (Vector3)ringOffset;
+        ring.startColor = ring.endColor = col;
+        int n = Mathf.Max(2, Mathf.CeilToInt(RingPoints * fill) + 1);
+        ring.positionCount = n;
+        ring.loop = fill >= 1f;
+        for (int i = 0; i < n; i++)
+        {
+            float a = Mathf.PI * 0.5f - fill * Mathf.PI * 2f * i / (n - (ring.loop ? 0 : 1));
+            ring.SetPosition(i, new Vector3(Mathf.Cos(a) * ringRadius, Mathf.Sin(a) * ringRadius * 0.6f, 0f));
+        }
+    }
 
     void Update()
     {
@@ -59,6 +125,8 @@ public class ParryProjectiles : MonoBehaviour
             activeTimer -= Time.deltaTime;
             TryDeflect();
         }
+
+        DrawRing();
     }
 
     void TryDeflect()

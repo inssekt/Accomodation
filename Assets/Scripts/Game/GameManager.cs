@@ -17,6 +17,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] string menuScene = "MainMenu";
     [SerializeField] AudioClip winMusic, deathSound;
 
+    [Tooltip("bit of max health given back on each new floor")]
+    [SerializeField, Range(0, 1)] float floorHeal = 0.3f;
+
     [Header("testing, editor only")]
     [Tooltip("start the run on this floor, 1 = bottom. in play: F5 / PageUp next, PageDown back, Alt+number jumps")]
     [SerializeField, Min(1)] int startFloor = 1;
@@ -63,6 +66,7 @@ public class GameManager : MonoBehaviour
 
     void Go(int i)
     {
+        if (i > 0 && PlayerHp) PlayerHp.Heal(PlayerHp.Max * floorHeal);
         FloorNum = i;
         dungeon.Build(Floor, seed + i * 7919);
         if (Floor.music) Music.Play(Floor.music, 1.5f);

@@ -26,6 +26,10 @@ public class Health : MonoBehaviour
     [Header("Invulnerability")]
     public UnityEvent onBlocked = new UnityEvent();
     public bool Invulnerable { get; set; }
+    [Tooltip("seconds of free hits after taking damage, flickers meanwhile. 0 = off")]
+    [SerializeField, Min(0f)] private float hurtGrace = 0f;
+    float graceUntil;
+    SpriteRenderer[] flicker;
  
     /// <summary>
     /// The direction of the most recent hit, with a length of 1.
@@ -60,7 +64,8 @@ public class Health : MonoBehaviour
     {
         if (!IsAlive || amount <= 0f) return;
 
-        if (Invulnerable) { Sfx.Play(s => s.block); onBlocked.Invoke(); return; }   
+        if (Invulnerable) { Sfx.Play(s => s.block); onBlocked.Invoke(); return; }
+        if (Time.time < graceUntil) return;
         
         LastHitDirection = hitDirection.sqrMagnitude > 0.0001f ? hitDirection.normalized : Vector2.zero;
  
@@ -69,7 +74,11 @@ public class Health : MonoBehaviour
         Sfx.Play(s => player ? s.hurt : s.hit);
         onDamaged.Invoke(amount);
  
-        if (Current > 0f) return;
+        if (Current > 0f)
+        {
+            if (hurtGrace > 0f) { graceUntil = Time.time + hurtGrace; flicker = GetComponentsInChildren<SpriteRenderer>(); }
+            return;
+        }
         if (!player && GetComponent<EnemyBase>())
         {
             if (!GetComponentInChildren<OneShotSound>()) Sfx.Play(s => s.scream);
@@ -78,6 +87,15 @@ public class Health : MonoBehaviour
         onDied.Invoke();
     }
  
+    void LateUpdate()
+    {
+        if (flicker == null) return;
+        bool on = !IsAlive || Time.time >= graceUntil || Mathf.Repeat(Time.time * 12f, 1f) < 0.6f;
+        foreach (var r in flicker)
+            if (r) { var c = r.color; c.a = on ? 1f : 0.25f; r.color = c; }
+        if (Time.time >= graceUntil || !IsAlive) flicker = null;
+    }
+
     public void Heal(float amount)
     {
         if (!IsAlive || amount <= 0f) return;

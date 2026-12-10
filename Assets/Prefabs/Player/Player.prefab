@@ -285,9 +285,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3abe869c80244a1b8003db82ccc38a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 100
+  maxHealth: 150
   startFull: 1
-  current: 100
+  current: 150
+  hurtGrace: 0.8
   onDamaged:
     m_PersistentCalls:
       m_Calls: []
@@ -398,7 +399,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ParryProjectiles
   deflectKey: 102
   activeWindow: 0.15
-  cooldown: 0.4
+  cooldown: 1.2
+  showRing: 1
+  ringRadius: 0.32
+  ringOffset: {x: 0, y: -0.25}
+  ringCharging: {r: 1, g: 1, b: 1, a: 0.45}
+  ringReady: {r: 0.5, g: 1, b: 1, a: 1}
   radius: 1.5
   arcAngle: 120
   projectileLayer:
