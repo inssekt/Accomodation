@@ -72,7 +72,8 @@ public class Minimap : MonoBehaviour
                 var size = cell + new Vector2(r ? gap : 0, u ? gap : 0);
                 Box(Pos(c) + new Vector2(r ? gap : 0, u ? gap : 0) * 0.5f, size, col);
             }
-            if (n.kind == RoomKind.Boss) Box(Pos(n.pos), cell * 0.45f, n.room && n.room.Cleared ? lift : boss);
+            if (n.kind == RoomKind.Boss) Box(Pos(n.pos), cell * 0.45f, boss);
+            if (n.kind == RoomKind.Lift) Box(Pos(n.pos), cell * 0.45f, lift);
             if (n.kind == RoomKind.Stash) Box(Pos(n.pos), cell * 0.45f, stash);
         }
         if (cur != null) content.anchoredPosition = -Pos(PlayerCell(cur)) * content.localScale.x;

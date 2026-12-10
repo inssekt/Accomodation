@@ -7,6 +7,7 @@ using UnityEngine;
 public class Dungeon : MonoBehaviour
 {
     [SerializeField] RoomCam cam;
+    [SerializeField] Room liftRoom;
     [SerializeField] Lift liftPrefab;
 
     public Transform player;
@@ -48,6 +49,7 @@ public class Dungeon : MonoBehaviour
 
             Room prefab = null;
             if (n.kind == RoomKind.Boss) prefab = fd.bossRoom;
+            else if (n.kind == RoomKind.Lift) prefab = liftRoom;
             else if (n.kind == RoomKind.Fight && rng.NextDouble() < fd.presetChance)
             {
                 var fits = presets.Where(p => p.span == span && n.cells.Count == span.x * span.y && (!p.style || p.style.Fits(n.Doors))).ToList();
@@ -85,6 +87,8 @@ public class Dungeon : MonoBehaviour
                 cells = Painter.Paint(r, st, exits, rng, keepCenter: n.kind != RoomKind.Fight);
             }
 
+            if (n.kind == RoomKind.Lift && !r.GetComponentInChildren<Lift>() && liftPrefab)
+                Instantiate(liftPrefab, r.Center, Quaternion.identity, r.transform);
             r.name = $"{n.kind} {n.pos} {span.x}x{span.y} {(prefab ? prefab.name : st.name)}";
             int budget = Mathf.RoundToInt(fd.BudgetFor(n.depth) * (1 + 0.5f * (n.cells.Count - 1)));
             r.Setup(n, fd, budget, new System.Random(rng.Next()), cells);
@@ -154,8 +158,6 @@ public class Dungeon : MonoBehaviour
         if (kind == RoomKind.Fight && UnityEngine.Random.value < fd.dropChance) Drop(r);
         if (kind == RoomKind.Boss)
         {
-            var at = r.liftPoint ? (Vector2)r.liftPoint.position : r.Center;
-            if (liftPrefab) Instantiate(liftPrefab, at, Quaternion.identity, r.transform);
             Drop(r);
             Drop(r);
         }
