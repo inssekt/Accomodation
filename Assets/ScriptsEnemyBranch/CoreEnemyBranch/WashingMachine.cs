@@ -106,6 +106,7 @@ public class WashingMachine : MonoBehaviour
     private float _flashUntil;
     private Vector2 _flingTo;
     private AudioSource _rumble, _whirr;
+    private Room _room;
  
     private bool CanShake => visualRoot != null && visualRoot != transform;
  
@@ -125,6 +126,7 @@ public class WashingMachine : MonoBehaviour
         _occupiedHash = Animator.StringToHash(occupiedParameter);
         _animatorHasParameter = AnimatorHasBool(_occupiedHash);
 
+        _room = GetComponentInParent<Room>();
         _rumble = Sfx.Loop(gameObject, s => s.rumble);
         _whirr = Sfx.Loop(gameObject, s => s.whirr);
 
@@ -177,6 +179,7 @@ public class WashingMachine : MonoBehaviour
     private void Update()
     {
         if (_flashUntil > 0 && Time.time >= _flashUntil) { _flashUntil = 0; ApplyVisuals(); }
+        Loops();
         switch (_state)
         {
             case State.Closed:
@@ -245,7 +248,9 @@ public class WashingMachine : MonoBehaviour
 
     private void Loops()
     {
-        bool rumbling = _state == State.Occupied, whirring = _state == State.Open;
+        // only the room you're stood in, not every machine on the floor
+        bool here = _room == null || GameManager.I == null || GameManager.I.CurrentRoom == _room;
+        bool rumbling = here && _state == State.Occupied, whirring = here && _state == State.Open;
         if (_rumble != null && _rumble.isPlaying != rumbling) { if (rumbling) _rumble.Play(); else _rumble.Stop(); }
         if (_whirr != null && _whirr.isPlaying != whirring) { if (whirring) _whirr.Play(); else _whirr.Stop(); }
     }

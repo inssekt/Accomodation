@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     public static GameManager I { get; private set; }
+    public Room CurrentRoom => dungeon ? dungeon.Current : null;
 
     [Tooltip("bottom of the building first")]
     public FloorData[] floors = new FloorData[0];
