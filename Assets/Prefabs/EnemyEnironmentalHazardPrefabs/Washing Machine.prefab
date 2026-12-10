@@ -100,7 +100,7 @@ MonoBehaviour:
   victimLayers:
     serializedVersion: 2
     m_Bits: 256
-  pullRadius: 3
+  pullRadius: 1.8
   pullSpeed: 3.5
   pullBlockers:
     serializedVersion: 2
@@ -112,6 +112,8 @@ MonoBehaviour:
   damageTickInterval: 0.5
   stunAfterRelease: 1.4
   releaseOffset: {x: 0, y: -1.4}
+  flingTime: 0.45
+  flingHeight: 0.8
   spriteRenderer: {fileID: 0}
   closedColor: {r: 1, g: 1, b: 1, a: 1}
   warningColor: {r: 1, g: 0.92, b: 0.55, a: 1}
