@@ -240,7 +240,7 @@ MonoBehaviour:
   lockOnRange: 12
   chargeSpeed: 5
   arriveDistance: 0.4
-  attackTriggerRange: 1.5
+  attackTriggerRange: 0.9
   maxChargeTime: 3
   onLockOn:
     m_PersistentCalls:
