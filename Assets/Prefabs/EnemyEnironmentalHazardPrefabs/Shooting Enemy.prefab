@@ -132,7 +132,7 @@ GameObject:
   - component: {fileID: 3747228340826777687}
   - component: {fileID: 8324449285378644435}
   - component: {fileID: 5468554421001768734}
-  - component: {fileID: 8277899272154873609}
+  - component: {fileID: 3687633174998084768}
   m_Layer: 9
   m_Name: Shooting Enemy
   m_TagString: Untagged
@@ -187,7 +187,7 @@ MonoBehaviour:
   onDied:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8277899272154873609}
+      - m_Target: {fileID: 3687633174998084768}
         m_TargetAssemblyTypeName: OneShotSound, Assembly-CSharp
         m_MethodName: Play
         m_Mode: 1
@@ -478,7 +478,7 @@ MonoBehaviour:
   strengthMultiplier: 1
   freezeTime: 0.05
   logToConsole: 0
---- !u!114 &8277899272154873609
+--- !u!114 &3687633174998084768
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -487,12 +487,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 2775928527858593270}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3604c6b072c5403e8a6a0cd53151eb7, type: 3}
+  m_Script: {fileID: 11500000, guid: b3d58c6894dd7408c8bd216b119cce2a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OneShotSound
   clips:
   - {fileID: 8300000, guid: ead466cda34e94e2b901af8b22b4fe3d, type: 3}
-  volume: 0.672
+  volume: 1
   pitchVariation: 0.1
   mixerGroup: {fileID: 0}
   minGap: 0.05
