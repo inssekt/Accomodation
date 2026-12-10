@@ -57,6 +57,7 @@ public class WashingMachine : MonoBehaviour
     [SerializeField] private Color warningColor = new Color(1f, 0.85f, 0.3f);
     [SerializeField] private Color openColor = new Color(0.9f, 0.3f, 0.3f);
     [SerializeField] private Color occupiedColor = new Color(0.55f, 0.25f, 0.6f);
+    [SerializeField] private Color brokenColor = new Color(0.4f, 0.38f, 0.38f);
  
     [Header("While someone is inside")]
     [Tooltip("Optional. This sprite is shown while the player is inside. Leave it empty if your Animator already changes the sprite.")]
@@ -78,7 +79,7 @@ public class WashingMachine : MonoBehaviour
     public UnityEvent<GameObject> onCapture = new UnityEvent<GameObject>();
     public UnityEvent<GameObject> onRelease = new UnityEvent<GameObject>();
  
-    private enum State { Closed, Warning, Open, Occupied }
+    private enum State { Closed, Warning, Open, Occupied, Broken }
  
     private State _state = State.Closed;
     private float _nextChangeTime;
@@ -95,6 +96,8 @@ public class WashingMachine : MonoBehaviour
     private Renderer[] _victimRenderers;
     private bool[] _victimRendererStates;
     private Rigidbody2D _flung;
+    private Health _health;
+    private float _flashUntil;
     private Vector2 _flingTo;
  
     private bool CanShake => visualRoot != null && visualRoot != transform;
@@ -114,6 +117,30 @@ public class WashingMachine : MonoBehaviour
         if (animator == null) animator = GetComponentInChildren<Animator>();
         _occupiedHash = Animator.StringToHash(occupiedParameter);
         _animatorHasParameter = AnimatorHasBool(_occupiedHash);
+
+        // optional, with a Health on it the player can smash it
+        _health = GetComponent<Health>();
+        if (_health != null)
+        {
+            _health.onDamaged.AddListener(_ => Hurt());
+            _health.onDied.AddListener(Break);
+        }
+    }
+
+    private void Hurt()
+    {
+        Sfx.Play(s => s.block);
+        _flashUntil = Time.time + 0.08f;
+        if (spriteRenderer != null) spriteRenderer.color = Color.white * 2f;
+    }
+
+    private void Break()
+    {
+        if (_state == State.Occupied) ReleaseVictim(false);
+        SetState(State.Broken);
+        Sfx.Play(s => s.smash);
+        if (CameraShake.Instance) CameraShake.Instance.Play(0.15f, 0.1f, 30f);
+        if (visualRoot != null) visualRoot.localRotation = Quaternion.Euler(0, 0, Random.value < 0.5f ? -8f : 8f);
     }
  
     private void Start()
@@ -139,6 +166,7 @@ public class WashingMachine : MonoBehaviour
  
     private void Update()
     {
+        if (_flashUntil > 0 && Time.time >= _flashUntil) { _flashUntil = 0; ApplyVisuals(); }
         switch (_state)
         {
             case State.Closed:
@@ -380,6 +408,7 @@ public class WashingMachine : MonoBehaviour
                 State.Warning => warningColor,
                 State.Open => openColor,
                 State.Occupied => occupiedColor,
+                State.Broken => brokenColor,
                 _ => closedColor
             };
  

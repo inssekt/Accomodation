@@ -24,6 +24,7 @@ public class SoundBank : ScriptableObject
     public Sound charge;
     public Sound gulp;
     public Sound boing;
+    public Sound smash;
 
     [Header("boss")]
     public Sound bossShot;

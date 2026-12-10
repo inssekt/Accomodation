@@ -70,9 +70,9 @@ public class Health : MonoBehaviour
         onDamaged.Invoke(amount);
  
         if (Current > 0f) return;
-        if (!player)
+        if (!player && GetComponent<EnemyBase>())
         {
-            Sfx.Play(s => s.scream);
+            if (!GetComponentInChildren<OneShotSound>()) Sfx.Play(s => s.scream);
             Sfx.Play(s => s.splat);
         }
         onDied.Invoke();

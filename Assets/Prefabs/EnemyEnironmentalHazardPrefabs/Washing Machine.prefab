@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5783580780434730254}
   - component: {fileID: 249022433996211887}
   - component: {fileID: 6681766944020516838}
+  - component: {fileID: 3663102884635900817}
   m_Layer: 10
   m_Name: Washing Machine
   m_TagString: Untagged
@@ -119,6 +120,7 @@ MonoBehaviour:
   warningColor: {r: 1, g: 0.92, b: 0.55, a: 1}
   openColor: {r: 1, g: 0.7, b: 0.7, a: 1}
   occupiedColor: {r: 0.85, g: 0.75, b: 1, a: 1}
+  brokenColor: {r: 0.4, g: 0.38, b: 0.38, a: 1}
   occupiedSprite: {fileID: 0}
   visualRoot: {fileID: 0}
   shakeStrength: 0.06
@@ -138,6 +140,30 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   onRelease:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &3663102884635900817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7006259880622362724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3abe869c80244a1b8003db82ccc38a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  maxHealth: 75
+  startFull: 1
+  current: 75
+  onDamaged:
+    m_PersistentCalls:
+      m_Calls: []
+  onDied:
+    m_PersistentCalls:
+      m_Calls: []
+  onBlocked:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &8411749002335764192
