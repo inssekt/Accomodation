@@ -118,6 +118,7 @@ public class ShootingEnemy : EnemyBase
             float r = (baseAngle + start + step * i) * Mathf.Deg2Rad;
             Instantiate(projectilePrefab, origin, Quaternion.identity).Launch(new Vector2(Mathf.Cos(r), Mathf.Sin(r)), projectileSpeed, damage, projectileLifetime);
         }
+        Sfx.Play(s => s.shoot);
         onFire.Invoke();
     }
 

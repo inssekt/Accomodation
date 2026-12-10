@@ -203,6 +203,7 @@ public class Room : MonoBehaviour
     {
         Fighting = true;
         Lock(true);
+        Sfx.Play(s => s.doorShut);
         if (CameraShake.Instance) CameraShake.Instance.Play(0.12f, 0.08f, 30f);
         yield return new WaitForSeconds(0.4f);
 
@@ -283,6 +284,11 @@ public class Room : MonoBehaviour
 
     void Clear()
     {
+        if (Fighting)
+        {
+            Sfx.Play(s => s.roomClear);
+            Sfx.Play(s => s.doorOpen);
+        }
         Fighting = false;
         Cleared = true;
         Lock(false);

@@ -50,14 +50,22 @@ public class Health : MonoBehaviour
     {
         if (!IsAlive || amount <= 0f) return;
 
-        if (Invulnerable) { onBlocked.Invoke(); return; }   
+        if (Invulnerable) { Sfx.Play(s => s.block); onBlocked.Invoke(); return; }   
         
         LastHitDirection = hitDirection.sqrMagnitude > 0.0001f ? hitDirection.normalized : Vector2.zero;
  
         Current = Mathf.Max(0f, Current - amount);
+        bool player = CompareTag("Player");
+        Sfx.Play(s => player ? s.hurt : s.hit);
         onDamaged.Invoke(amount);
  
-        if (Current <= 0f) onDied.Invoke();
+        if (Current > 0f) return;
+        if (!player)
+        {
+            Sfx.Play(s => s.scream);
+            Sfx.Play(s => s.splat);
+        }
+        onDied.Invoke();
     }
  
     public void Heal(float amount)

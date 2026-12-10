@@ -98,6 +98,7 @@ public class ConeEnemy : MeleeEnemyBase
         _state = State.Charge;
         _chargePoint = target.position;   // marked now, and never updated, so the player can dodge
         _chargeEndTime = Time.time + maxChargeTime;
+        Sfx.Play(s => s.charge);
         onLockOn.Invoke();
     }
 

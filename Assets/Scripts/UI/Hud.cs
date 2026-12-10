@@ -23,6 +23,7 @@ public class Hud : MonoBehaviour
         resume.onClick.AddListener(() => GameManager.I.Pause(false));
         retry.onClick.AddListener(() => GameManager.I.Retry());
         menu.onClick.AddListener(() => GameManager.I.ToMenu());
+        foreach (var b in new[] { resume, retry, menu }) b.onClick.AddListener(() => Sfx.Play(s => s.click));
         panel.SetActive(false);
         if (deathPic) deathPic.gameObject.SetActive(false);
         banner.alpha = 0;

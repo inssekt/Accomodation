@@ -21,7 +21,13 @@ public class Laser : MonoBehaviour
     float nextHit;
     float width;
 
-    public void Set(State s) => Now = s;
+    public void Set(State s)
+    {
+        if (s == Now) return;
+        if (s == State.Warn) Sfx.Play(b => b.laserWarn);
+        if (s == State.Hot) Sfx.Play(b => b.laserZap);
+        Now = s;
+    }
 
     void LateUpdate()
     {

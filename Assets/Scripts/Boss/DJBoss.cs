@@ -311,6 +311,7 @@ public class DJBoss : EnemyBase
 
     void Ring(int count, float offset, float speed, int colour)
     {
+        Sfx.Play(s => s.bossShot);
         for (int i = 0; i < count; i++)
         {
             float a = (offset + 360f * i / count) * Mathf.Deg2Rad;
@@ -320,6 +321,7 @@ public class DJBoss : EnemyBase
 
     void Aimed(int count, float spread, float speed, int colour)
     {
+        Sfx.Play(s => s.bossShot, count > 1 ? 1 : 0.6f);
         var to = HasTarget ? (Vector2)target.position - From : Vector2.down;
         float baseA = Mathf.Atan2(to.y, to.x) * Mathf.Rad2Deg;
         for (int i = 0; i < count; i++)

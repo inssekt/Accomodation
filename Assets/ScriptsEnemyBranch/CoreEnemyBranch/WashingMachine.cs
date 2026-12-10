@@ -230,6 +230,7 @@ public class WashingMachine : MonoBehaviour
  
         HideVictim();
         SetState(State.Occupied);
+        Sfx.Play(s => s.gulp);
         onCapture.Invoke(body.gameObject);
     }
  
@@ -317,6 +318,7 @@ public class WashingMachine : MonoBehaviour
             {
                 Stunnable stunnable = _victimBody.GetComponentInParent<Stunnable>();
                 if (stunnable != null) stunnable.Stun(flingTime + stunAfterRelease, true, true);
+                Sfx.Play(s => s.boing);
                 StartCoroutine(Fling(_victimBody, transform.position, spitOut));
             }
             else

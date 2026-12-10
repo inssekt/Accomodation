@@ -42,6 +42,8 @@ public class StompEnemy : MeleeEnemyBase
         leashRadius = Mathf.Max(leashRadius, patrolRadius);
     }
 
+    protected override System.Func<SoundBank, Sound> StrikeSound => s => s.stomp;
+
     protected override void Tick()
     {
         // While winding up, hitting or recovering, the attack code is in charge.

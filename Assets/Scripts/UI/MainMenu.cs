@@ -15,6 +15,7 @@ public class MainMenu : MonoBehaviour
         if (music) Music.Play(music, 1f);
         play.onClick.AddListener(() => SceneManager.LoadScene(gameScene));
         quit.onClick.AddListener(Quit);
+        foreach (var b in new[] { play, quit }) b.onClick.AddListener(() => Sfx.Play(s => s.click));
         play.Select();
     }
 

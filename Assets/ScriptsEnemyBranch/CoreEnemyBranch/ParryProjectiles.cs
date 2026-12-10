@@ -97,6 +97,7 @@ public class ParryProjectiles : MonoBehaviour
             if (proj.Deflect(newDir, speedMultiplier, damageMultiplier, homing ? target : null))
             {
                 alreadyChecked.Add(proj);
+                Sfx.Play(s => s.parry);
                 // TODO: hit-stop, screen shake, spark VFX
             }
         }
