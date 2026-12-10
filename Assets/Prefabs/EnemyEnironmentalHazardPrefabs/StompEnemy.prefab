@@ -339,6 +339,7 @@ GameObject:
   - component: {fileID: 785222373051742610}
   - component: {fileID: 8333811181714028661}
   - component: {fileID: 8599574290581207510}
+  - component: {fileID: 8433808268158119313}
   m_Layer: 9
   m_Name: StompEnemy
   m_TagString: Untagged
@@ -385,6 +386,18 @@ MonoBehaviour:
       - m_Target: {fileID: 6286085033786211740}
         m_TargetAssemblyTypeName: FrameFlipbook, Assembly-CSharp
         m_MethodName: Stop
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 8433808268158119313}
+        m_TargetAssemblyTypeName: OneShotSound, Assembly-CSharp
+        m_MethodName: Play
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -567,13 +580,13 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   patrolCenter: {fileID: 0}
-  patrolRadius: 5
+  patrolRadius: 4.23
   patrolSpeed: 1.2
-  attackTriggerRange: 1.6
+  attackTriggerRange: 1.53
   chaseWhenSpotted: 1
-  spotRange: 6
+  spotRange: 5.16
   chaseSpeed: 1.8
-  leashRadius: 7
+  leashRadius: 6.44
 --- !u!114 &105636265167273850
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -701,3 +714,21 @@ MonoBehaviour:
   target: {fileID: 7084602337591643453}
   hideWhenNotPlaying: 0
   ignoreTimeScale: 0
+--- !u!114 &8433808268158119313
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6295989229879297893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3604c6b072c5403e8a6a0cd53151eb7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OneShotSound
+  clips:
+  - {fileID: 8300000, guid: 44662a9a519484ad3ba8098ac1f4c3bd, type: 3}
+  volume: 0.852
+  pitchVariation: 0.1
+  mixerGroup: {fileID: 0}
+  minGap: 0.05
