@@ -10,13 +10,16 @@ public class Health : MonoBehaviour
 {
     [Header("Health")]
     [SerializeField, Min(1f)] private float maxHealth = 100f;
+    [Tooltip("untick to start on the health below instead of full. editable live in play mode")]
+    [SerializeField] private bool startFull = true;
+    [SerializeField, Min(0f)] private float current = 100f;
  
     [Header("Events")]
     [Tooltip("Fires on every hit. Passes the damage amount.")]
     public UnityEvent<float> onDamaged = new UnityEvent<float>();
     public UnityEvent onDied = new UnityEvent();
  
-    public float Current { get; private set; }
+    public float Current { get => current; private set => current = value; }
     public float Max => maxHealth;
     public bool IsAlive => Current > 0f;
 
@@ -33,7 +36,14 @@ public class Health : MonoBehaviour
  
     private void Awake()
     {
-        Current = maxHealth;
+        if (startFull) current = maxHealth;
+        current = Mathf.Min(current, maxHealth);
+    }
+
+    private void OnValidate()
+    {
+        current = Mathf.Min(current, maxHealth);
+        if (startFull && !Application.isPlaying) current = maxHealth;
     }
  
     /// <summary>Damage with no direction. Hazards, projectiles and Inspector events use this.</summary>
