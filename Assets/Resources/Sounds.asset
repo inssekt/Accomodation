@@ -15,47 +15,52 @@ MonoBehaviour:
   volume: 0.8
   swing:
     clips:
-    - {fileID: 8300000, guid: 05ba12bf2b1b746a7aa8c2d039263748, type: 3}
-    - {fileID: 8300000, guid: 1f1e6b3a102134287a067651fafb6382, type: 3}
-    - {fileID: 8300000, guid: de0f4c5ace52e46c6b06440092aaf037, type: 3}
-    volume: 0.55
-    pitch: 1
-    pitchWobble: 0.1
+    - {fileID: 8300000, guid: d85ec2b7ec9104c4f96f222a37c1ef1c, type: 3}
+    - {fileID: 8300000, guid: e034eda5da3f64243a53a405b48a3757, type: 3}
+    volume: 0.5
+    pitch: 1.15
+    pitchWobble: 0.12
     gap: 0.03
   hurt:
     clips:
-    - {fileID: 8300000, guid: 4d1937c63936a4add8df044c8aa29d38, type: 3}
+    - {fileID: 8300000, guid: 0c10ab3a6df844f1ab3ee4735deb4c2b, type: 3}
+    - {fileID: 8300000, guid: f8d2c543e98824a8bb939e5a3713be6d, type: 3}
+    - {fileID: 8300000, guid: 67fad9840479f4fb4bfc6737e80f7d23, type: 3}
     volume: 0.9
     pitch: 1
     pitchWobble: 0.06
     gap: 0.12
   parry:
     clips:
-    - {fileID: 8300000, guid: 167545aea84e6471bb3dbe84f6f5e9dc, type: 3}
+    - {fileID: 8300000, guid: 0debd9bedca964cddb98a0e4c9bf8e5a, type: 3}
+    - {fileID: 8300000, guid: f43b69d1e72a147758ed8f149f9a2f28, type: 3}
     volume: 0.9
-    pitch: 1
-    pitchWobble: 0.04
+    pitch: 1.25
+    pitchWobble: 0.05
     gap: 0.05
   block:
     clips:
-    - {fileID: 8300000, guid: 0c607c394599c46a090aff030225c459, type: 3}
-    volume: 0.55
+    - {fileID: 8300000, guid: 90dbfa4527af8462ea2333cc2affe7f0, type: 3}
+    - {fileID: 8300000, guid: e6658e49d136e484aba805d1f8145aea, type: 3}
+    - {fileID: 8300000, guid: f5d1cd1276fed45628e6759a924fc968, type: 3}
+    volume: 0.6
     pitch: 1
     pitchWobble: 0.1
     gap: 0.08
   pickup:
     clips:
-    - {fileID: 8300000, guid: 7ed6a84204e6c488ea0853e2db3cd24f, type: 3}
-    volume: 0.8
+    - {fileID: 8300000, guid: 71d6ad49478b24207abf87de603f025f, type: 3}
+    volume: 0.7
     pitch: 1
     pitchWobble: 0
     gap: 0.1
   hit:
     clips:
-    - {fileID: 8300000, guid: a66bc45004fe647f3857c4e4309e5159, type: 3}
-    - {fileID: 8300000, guid: 4ea0d6757de1b47be9147ccbc5433d0c, type: 3}
-    - {fileID: 8300000, guid: f68fa320cfada4b47bc99eec8f47ed0e, type: 3}
-    volume: 0.55
+    - {fileID: 8300000, guid: 45ee7918f6bea49ee9c8f94bb8bd0f36, type: 3}
+    - {fileID: 8300000, guid: 4f54c3720da084407ba9271a0a67a4da, type: 3}
+    - {fileID: 8300000, guid: 8bb91b67c3fd04fbab5fbaac85353450, type: 3}
+    - {fileID: 8300000, guid: 833d9124a11624e46895968345f51a7e, type: 3}
+    volume: 0.75
     pitch: 1
     pitchWobble: 0.1
     gap: 0.03
@@ -74,123 +79,132 @@ MonoBehaviour:
     gap: 0.15
   splat:
     clips:
-    - {fileID: 8300000, guid: 49a12b617bec449949662f2d0fffe16b, type: 3}
-    - {fileID: 8300000, guid: a3d4369dfa31e4275b111dfdc31d0e3c, type: 3}
-    - {fileID: 8300000, guid: 6db0fd9beee224d83b7908ae448f4c3d, type: 3}
-    volume: 0.65
+    - {fileID: 8300000, guid: 189f75a6bb28a4f33824488b6b1f7e7d, type: 3}
+    volume: 0.7
     pitch: 1
-    pitchWobble: 0.12
+    pitchWobble: 0.15
     gap: 0.05
   shoot:
     clips:
-    - {fileID: 8300000, guid: 78c9d42c1b5fc45158f69d442e678990, type: 3}
-    - {fileID: 8300000, guid: ebf18a1d323d74071aab1e94332f33c9, type: 3}
-    - {fileID: 8300000, guid: 66f6bfa7e2b1b422bafe307c43cfa5b6, type: 3}
-    volume: 0.45
+    - {fileID: 8300000, guid: 9dbbdb354d8284e97989b7c557524bbc, type: 3}
+    - {fileID: 8300000, guid: 17e55a8700c9c4f7b932bb6ea609f996, type: 3}
+    - {fileID: 8300000, guid: a92774022050f42999cb04c6021205be, type: 3}
+    volume: 0.4
     pitch: 1
     pitchWobble: 0.08
     gap: 0.06
   windup:
     clips:
-    - {fileID: 8300000, guid: 0c50b7868da4242ea8559dcc5d9a9661, type: 3}
-    - {fileID: 8300000, guid: 29ed8222392074a07840f4c74ad0097f, type: 3}
-    volume: 0.5
+    - {fileID: 8300000, guid: 03ede13d9bab445e1b6f4a5bd1b5ed62, type: 3}
+    - {fileID: 8300000, guid: 08de1b4a1d4774f5a8bbc46f1328a033, type: 3}
+    volume: 0.35
     pitch: 1
     pitchWobble: 0.1
     gap: 0.1
   strike:
     clips:
-    - {fileID: 8300000, guid: 05ba12bf2b1b746a7aa8c2d039263748, type: 3}
-    - {fileID: 8300000, guid: 1f1e6b3a102134287a067651fafb6382, type: 3}
-    - {fileID: 8300000, guid: de0f4c5ace52e46c6b06440092aaf037, type: 3}
-    volume: 0.5
-    pitch: 0.72
+    - {fileID: 8300000, guid: d85ec2b7ec9104c4f96f222a37c1ef1c, type: 3}
+    - {fileID: 8300000, guid: e034eda5da3f64243a53a405b48a3757, type: 3}
+    volume: 0.45
+    pitch: 0.75
     pitchWobble: 0.08
     gap: 0.05
   stomp:
     clips:
-    - {fileID: 8300000, guid: aa5f364c173b6460f8fa9257b2ca2afe, type: 3}
-    - {fileID: 8300000, guid: f8f55dc7aa1224fc2ab9c5fe1011ccd5, type: 3}
-    volume: 0.6
-    pitch: 1
+    - {fileID: 8300000, guid: aed1d1d15a554407c9ba5cd68558485a, type: 3}
+    - {fileID: 8300000, guid: e3c8bc3276d474dc2a9b12f1b47bd58d, type: 3}
+    volume: 0.85
+    pitch: 0.7
     pitchWobble: 0.08
     gap: 0.1
   charge:
     clips:
-    - {fileID: 8300000, guid: 11b3bd88b71c8404eae65b219fe83136, type: 3}
-    volume: 0.6
+    - {fileID: 8300000, guid: 6d5f720bc31664de6b5e0ad526095349, type: 3}
+    volume: 0.5
     pitch: 1
     pitchWobble: 0.08
     gap: 0.15
   gulp:
     clips:
-    - {fileID: 8300000, guid: 83876b0b6e5214ecb963b254a2baaa85, type: 3}
+    - {fileID: 8300000, guid: 189f75a6bb28a4f33824488b6b1f7e7d, type: 3}
     volume: 0.8
-    pitch: 1
+    pitch: 0.6
     pitchWobble: 0.05
     gap: 0.2
   boing:
     clips:
-    - {fileID: 8300000, guid: 44df500fbeccf472e8ba1674c18f6fda, type: 3}
-    volume: 0.7
+    - {fileID: 8300000, guid: e1050f27824594f45a60b4a21590fbe9, type: 3}
+    - {fileID: 8300000, guid: aea0c64c0b8f44d78b4a2b4d20fb4e3b, type: 3}
+    volume: 0.6
     pitch: 1
     pitchWobble: 0.05
     gap: 0.2
+  smash:
+    clips:
+    - {fileID: 8300000, guid: 2a9003a8342f840869e8a870ffbd9439, type: 3}
+    - {fileID: 8300000, guid: f0c2388ce3fbe46c5bf49a1952fe2037, type: 3}
+    volume: 0.7
+    pitch: 1
+    pitchWobble: 0.06
+    gap: 0.2
   bossShot:
     clips:
-    - {fileID: 8300000, guid: 84c38c663a52845b2bfa61489cf9ee36, type: 3}
-    - {fileID: 8300000, guid: 99f0304d7b95540c29bb60f22ab00b8b, type: 3}
-    - {fileID: 8300000, guid: 79a94b6d592f140d8a80e93b1fb9e5be, type: 3}
-    volume: 0.5
+    - {fileID: 8300000, guid: 40f06ca474d274afeaedd3ead1d94781, type: 3}
+    - {fileID: 8300000, guid: cdd1745f172d948e08ea041fe9dcd86c, type: 3}
+    - {fileID: 8300000, guid: b2cb34bdb5af74a7488cdf59e68d1170, type: 3}
+    volume: 0.45
     pitch: 1
-    pitchWobble: 0.02
+    pitchWobble: 0.03
     gap: 0.08
   laserWarn:
     clips:
-    - {fileID: 8300000, guid: dbbc375e6a259404b96fcd772cf45fa0, type: 3}
+    - {fileID: 8300000, guid: a6c6095fc373a43d4b02c273665f68c4, type: 3}
     volume: 0.5
     pitch: 1
     pitchWobble: 0
     gap: 0.2
   laserZap:
     clips:
-    - {fileID: 8300000, guid: 4d391fa3976534118aed3a5e9ee42cff, type: 3}
-    - {fileID: 8300000, guid: 6c666ebde9926470bb1019c4d3f7d711, type: 3}
-    volume: 0.55
+    - {fileID: 8300000, guid: a25bba48f7d60419db920020e8a5fbab, type: 3}
+    - {fileID: 8300000, guid: 4787487e5867a4a1bac8b3350fcd7221, type: 3}
+    volume: 0.5
     pitch: 1
-    pitchWobble: 0.02
+    pitchWobble: 0.03
     gap: 0.1
   doorShut:
     clips:
-    - {fileID: 8300000, guid: e77f4920605784d01adbb3691c0170b1, type: 3}
-    volume: 0.6
+    - {fileID: 8300000, guid: bcb03b8894dc24fec9b33bbcdce40cfa, type: 3}
+    - {fileID: 8300000, guid: 95c699024416a418a898a6e15e674fcc, type: 3}
+    - {fileID: 8300000, guid: 721e6b610edec4a1c9f55518582a899f, type: 3}
+    volume: 0.8
     pitch: 1
-    pitchWobble: 0.04
+    pitchWobble: 0.05
     gap: 0.3
   doorOpen:
     clips:
-    - {fileID: 8300000, guid: f54b634feae58407eac82e519b0704c9, type: 3}
-    volume: 0.5
+    - {fileID: 8300000, guid: 35327034a7c394bca83fbc647b3703de, type: 3}
+    - {fileID: 8300000, guid: d815e4c552a1542228b623eb56567890, type: 3}
+    volume: 0.6
     pitch: 1
-    pitchWobble: 0.04
+    pitchWobble: 0.05
     gap: 0.3
   roomClear:
     clips:
-    - {fileID: 8300000, guid: afdc664d2a49940899618ce5a895e45a, type: 3}
+    - {fileID: 8300000, guid: cf192a860a7844effa84d457ef283006, type: 3}
     volume: 0.6
     pitch: 1
     pitchWobble: 0
     gap: 0.3
   lift:
     clips:
-    - {fileID: 8300000, guid: 0d7f37475b64d447b855654cb2fe1e9c, type: 3}
+    - {fileID: 8300000, guid: c00dddfbc08f049cc9e22021c9b4bd2a, type: 3}
     volume: 0.8
-    pitch: 1
+    pitch: 0.8
     pitchWobble: 0
     gap: 0.5
   click:
     clips:
-    - {fileID: 8300000, guid: a9b4e7a224de24b8293807eb6df29ee9, type: 3}
+    - {fileID: 8300000, guid: a301774e168c144e78c9113d68383e42, type: 3}
     volume: 0.6
     pitch: 1
     pitchWobble: 0
