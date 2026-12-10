@@ -1,0 +1,4 @@
+swing.wav, swing2.wav, swing3.wav
+from "RPG Sound Pack" by artisticdude
+https://opengameart.org/content/rpg-sound-pack
+License: CC0 1.0 (public domain) http://creativecommons.org/publicdomain/zero/1.0/

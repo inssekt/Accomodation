@@ -15,11 +15,12 @@ MonoBehaviour:
   volume: 0.8
   swing:
     clips:
-    - {fileID: 8300000, guid: d85ec2b7ec9104c4f96f222a37c1ef1c, type: 3}
-    - {fileID: 8300000, guid: e034eda5da3f64243a53a405b48a3757, type: 3}
-    volume: 0.5
-    pitch: 1.15
-    pitchWobble: 0.12
+    - {fileID: 8300000, guid: 93a8ffaa48a0149f882e157a61d9e835, type: 3}
+    - {fileID: 8300000, guid: bd97aee5e0f4e471899c59ce4806cb8e, type: 3}
+    - {fileID: 8300000, guid: c7a08830a32674cccbbe73c44aac31c0, type: 3}
+    volume: 0.6
+    pitch: 1
+    pitchWobble: 0.1
     gap: 0.03
   hurt:
     clips:
@@ -79,10 +80,12 @@ MonoBehaviour:
     gap: 0.15
   splat:
     clips:
-    - {fileID: 8300000, guid: 189f75a6bb28a4f33824488b6b1f7e7d, type: 3}
-    volume: 0.7
-    pitch: 1
-    pitchWobble: 0.15
+    - {fileID: 8300000, guid: fdcbbfe2b1e0a4c4c801921948e13d22, type: 3}
+    - {fileID: 8300000, guid: a29e2984665ab47c7830c579aa3bdf8f, type: 3}
+    - {fileID: 8300000, guid: 21311ebdef5ef489cb9e57a20ce745ee, type: 3}
+    volume: 0.8
+    pitch: 0.85
+    pitchWobble: 0.08
     gap: 0.05
   shoot:
     clips:
@@ -103,10 +106,11 @@ MonoBehaviour:
     gap: 0.1
   strike:
     clips:
-    - {fileID: 8300000, guid: d85ec2b7ec9104c4f96f222a37c1ef1c, type: 3}
-    - {fileID: 8300000, guid: e034eda5da3f64243a53a405b48a3757, type: 3}
-    volume: 0.45
-    pitch: 0.75
+    - {fileID: 8300000, guid: 93a8ffaa48a0149f882e157a61d9e835, type: 3}
+    - {fileID: 8300000, guid: bd97aee5e0f4e471899c59ce4806cb8e, type: 3}
+    - {fileID: 8300000, guid: c7a08830a32674cccbbe73c44aac31c0, type: 3}
+    volume: 0.5
+    pitch: 0.8
     pitchWobble: 0.08
     gap: 0.05
   stomp:

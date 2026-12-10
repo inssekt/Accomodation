@@ -79,6 +79,8 @@ public class RoomStyle : ScriptableObject
     public Prop[] props = new Prop[0];
     public TileBase[] posters = new TileBase[0];
     public TileBase[] junk = new TileBase[0];
+    [Tooltip("rug corner drawn as the bottom right, laid as 2x2 turned round")]
+    public TileBase[] rugs = new TileBase[0];
     [Range(0, 1)] public float mess = 0.4f;
     [Range(0, 1)] public float symmetry = 0.5f;
 

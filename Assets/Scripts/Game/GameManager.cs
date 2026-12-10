@@ -17,6 +17,10 @@ public class GameManager : MonoBehaviour
     [SerializeField] string menuScene = "MainMenu";
     [SerializeField] AudioClip winMusic, deathSound;
 
+    [Header("testing, editor only")]
+    [Tooltip("start the run on this floor, 1 = bottom. in play: F5 / PageUp next, PageDown back, Alt+number jumps")]
+    [SerializeField, Min(1)] int startFloor = 1;
+
     public int FloorNum { get; private set; }
     public FloorData Floor => floors[FloorNum];
     public Health PlayerHp { get; private set; }
@@ -50,7 +54,11 @@ public class GameManager : MonoBehaviour
 
         if (seed == 0) seed = Random.Range(1, 999999);
         started = Time.time;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        Go(Mathf.Clamp(startFloor - 1, 0, floors.Length - 1));
+#else
         Go(0);
+#endif
     }
 
     void Go(int i)
@@ -87,8 +95,20 @@ public class GameManager : MonoBehaviour
         if (esc && !Over) Pause(!Paused);
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-        if (kb != null && kb.f5Key.wasPressedThisFrame) NextFloor();
+        if (kb == null || Over) return;
+        if (kb.f5Key.wasPressedThisFrame || kb.pageUpKey.wasPressedThisFrame) GoTo(FloorNum + 1);
+        if (kb.pageDownKey.wasPressedThisFrame) GoTo(FloorNum - 1);
+        if (kb.altKey.isPressed)
+            for (int i = 0; i < floors.Length && i < 9; i++)
+                if (kb[Key.Digit1 + i].wasPressedThisFrame) GoTo(i);
 #endif
+    }
+
+    // testing only, jumps without winning
+    public void GoTo(int i)
+    {
+        if (Over || i < 0 || i >= floors.Length) return;
+        Go(i);
     }
 
     public void Pause(bool on)

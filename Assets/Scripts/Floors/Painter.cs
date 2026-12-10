@@ -45,6 +45,7 @@ public static class Painter
         job.Props();
         job.Obstacles();
         job.Posters();
+        job.Rugs();
         job.Junk();
         room.SetFloor(job.floor);
         return job.Spawnable();
@@ -944,6 +945,24 @@ public static class Painter
                 Put(room.decals, s.c, Pick(st.posters), FaceM[s.side]);
                 i++;
             }
+        }
+
+        public void Rugs()
+        {
+            if (st.rugs.Length == 0) return;
+            var turns = new[] { (new Vector2Int(1, 0), 0f), (new Vector2Int(1, 1), 90f), (new Vector2Int(0, 1), 180f), (new Vector2Int(0, 0), 270f) };
+            int n = rng.Next(0, 2) + (room.cells.Count > 1 ? rng.Next(0, 2) : 0);
+            var spots = Spots(c => turns.All(q => Free(c + q.Item1)));
+            for (int i = 0, tries = 0; i < n && tries < 20 && spots.Count > 0; tries++)
+            {
+                var c = spots[rng.Next(spots.Count)];
+                if (!turns.All(q => Free(c + q.Item1))) continue;
+                var tile = Pick(st.rugs);
+                foreach (var q in turns) Put(room.decals, c + q.Item1, tile, Rot(q.Item2));
+                i++;
+            }
+
+            bool Free(Vector2Int c) => c.x >= 0 && c.y >= 0 && c.x < tw && c.y < th && floor[c.x, c.y] && !keep[c.x, c.y] && !used[c.x, c.y] && !room.decals.HasTile((Vector3Int)c);
         }
 
         public void Junk()
