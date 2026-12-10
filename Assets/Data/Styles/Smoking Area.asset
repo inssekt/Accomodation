@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88158a32b3dbb467392c9fed3e36eea2, type: 3}
+  m_Name: Smoking Area
+  m_EditorClassIdentifier: Assembly-CSharp::RoomStyle
+  doors: {x: 1, y: 4}
+  floor:
+  - {fileID: 11400000, guid: 7bedec3c458768c4fad23f86338acd63, type: 2}
+  floorMix: 0.15
+  floorEdge:
+    corner: {fileID: 0}
+    side: []
+    sideV: []
+    nearCorner: {fileID: 0}
+    inside: {fileID: 0}
+    sideFix: 0
+    cornerFix: 0
+    insideFix: 0
+  wall:
+    corner: {fileID: 11400000, guid: 5bf427c419e0b5c43a8559ce4d44a7b8, type: 2}
+    side:
+    - {fileID: 11400000, guid: 827ac61eaa4be4f4c84ea1a2e24a9d05, type: 2}
+    - {fileID: 11400000, guid: 54b6f8a7d5eda2745b301130e90c8930, type: 2}
+    sideV: []
+    nearCorner: {fileID: 11400000, guid: b32510e191c215e4e867a4f7dc8ba753, type: 2}
+    inside: {fileID: 11400000, guid: 5bf427c419e0b5c43a8559ce4d44a7b8, type: 2}
+    sideFix: 1
+    cornerFix: 2
+    insideFix: 2
+  innerWall:
+    corner: {fileID: 0}
+    side: []
+    sideV: []
+    nearCorner: {fileID: 0}
+    inside: {fileID: 0}
+    sideFix: 0
+    cornerFix: 0
+    insideFix: 0
+  doorOuter: []
+  doorInner: []
+  doorCap: {fileID: 0}
+  doorShut: {fileID: 0}
+  doorTint: {r: 0.3, g: 0.5, b: 0.25, a: 1}
+  shapes: 7
+  shapeChance: 0.7
+  obstacles:
+  - {fileID: 11400000, guid: 7986281f2cd53824a92dca572fa89e7f, type: 2}
+  - {fileID: 11400000, guid: 94c2a1f4017bd1d459be43447fea3995, type: 2}
+  - {fileID: 11400000, guid: 78fd48876d385d24182ccb9ea3025f37, type: 2}
+  obstacleChance: 0.5
+  props:
+  - name: bins
+    tiles:
+    - {fileID: 11400000, guid: 7986281f2cd53824a92dca572fa89e7f, type: 2}
+    - {fileID: 11400000, guid: 94c2a1f4017bd1d459be43447fea3995, type: 2}
+    - {fileID: 11400000, guid: 78fd48876d385d24182ccb9ea3025f37, type: 2}
+    backs: []
+    prefab: {fileID: 0}
+    spot: 2
+    solid: 1
+    count: {x: 0, y: 3}
+    size: {x: 1, y: 1}
+    turn: 0
+    mirrorEnd: 0
+  - name: bags
+    tiles:
+    - {fileID: 11400000, guid: 94c2a1f4017bd1d459be43447fea3995, type: 2}
+    backs: []
+    prefab: {fileID: 0}
+    spot: 1
+    solid: 1
+    count: {x: 0, y: 2}
+    size: {x: 1, y: 1}
+    turn: 0
+    mirrorEnd: 0
+  - name: puddles
+    tiles: []
+    backs: []
+    prefab: {fileID: 9172847489449447249, guid: c69b7d293d92c42ac893f12597149799, type: 3}
+    spot: 0
+    solid: 0
+    count: {x: 0, y: 1}
+    size: {x: 1, y: 1}
+    turn: 0
+    mirrorEnd: 0
+  posters: []
+  junk:
+  - {fileID: 11400000, guid: 86fbb7a9ca068e14dbbbcfc0b99e8506, type: 2}
+  - {fileID: 11400000, guid: 3651f3efe443d49cc978e7a3cf3011b0, type: 2}
+  mess: 0.6
+  symmetry: 0.6
