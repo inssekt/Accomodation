@@ -23,6 +23,10 @@ public class Room : MonoBehaviour
     public Vector2Int span = Vector2Int.one;
     [Tooltip("random enemies from the floor list spawn here. leave empty to just use free floor")]
     public Transform[] spawnPoints = new Transform[0];
+    [Tooltip("where the player lands if the floor starts in this room")]
+    public Transform playerStart;
+    [Tooltip("1.5 fits the whole room on screen, camera stops following the player")]
+    public float camZoom = 1;
 
     [NonSerialized] public List<Vector2Int> cells = new List<Vector2Int>();
 

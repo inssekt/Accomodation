@@ -11,6 +11,7 @@ public class RoomCam : MonoBehaviour
     Rect bounds;
     Transform follow;
     Vector2 vel;
+    float zoom = 1;
 
     public Camera Cam => cam;
 
@@ -21,9 +22,10 @@ public class RoomCam : MonoBehaviour
         bounds = new Rect(transform.position, Vector2.zero);
     }
 
-    public void Frame(Rect room, Transform player, bool snap = false)
+    public void Frame(Rect room, Transform player, bool snap = false, float zoom = 1)
     {
         bounds = room;
+        this.zoom = zoom;
         follow = player;
         if (!snap) return;
         vel = Vector2.zero;
@@ -35,13 +37,13 @@ public class RoomCam : MonoBehaviour
     void Fit()
     {
         var size = Room.Size;
-        cam.orthographicSize = Mathf.Min(screenHeight * 0.5f / pixelsPerUnit, Mathf.Max(size.y * 0.5f, size.x * 0.5f / cam.aspect) + pad);
+        cam.orthographicSize = Mathf.Min(screenHeight * 0.5f / pixelsPerUnit * zoom, Mathf.Max(size.y * 0.5f, size.x * 0.5f / cam.aspect) + pad);
     }
 
     Vector2 Target()
     {
         var half = new Vector2(cam.orthographicSize * cam.aspect, cam.orthographicSize);
-        var p = follow ? (Vector2)follow.position : bounds.center;
+        var p = follow && zoom <= 1 ? (Vector2)follow.position : bounds.center;
         float x = bounds.width <= half.x * 2 ? bounds.center.x : Mathf.Clamp(p.x, bounds.xMin + half.x, bounds.xMax - half.x);
         float y = bounds.height <= half.y * 2 ? bounds.center.y : Mathf.Clamp(p.y, bounds.yMin + half.y, bounds.yMax - half.y);
         return new Vector2(x, y);

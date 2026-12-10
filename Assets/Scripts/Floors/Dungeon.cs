@@ -37,7 +37,7 @@ public class Dungeon : MonoBehaviour
         root.SetParent(transform, false);
 
         var rng = new System.Random(seed);
-        var layout = Layout.Make(rng.Next(fd.roomCount.x, fd.roomCount.y + 1), rng, fd.bigRooms);
+        var layout = fd.bossOnly ? BossOnly() : Layout.Make(rng.Next(fd.roomCount.x, fd.roomCount.y + 1), rng, fd.bigRooms);
         var presets = fd.presets.Where(p => p).ToList();
 
         foreach (var n in layout)
@@ -97,13 +97,20 @@ public class Dungeon : MonoBehaviour
                 for (int i = 0; i < fd.stashCount; i++) Drop(r);
         }
 
-        var start = layout.First(n => n.kind == RoomKind.Start).room;
+        var start = layout.First(n => n.kind == RoomKind.Start || fd.bossOnly).room;
         if (player)
         {
-            player.position = start.Center;
+            player.position = start.playerStart ? start.playerStart.position : (Vector3)start.Center;
             if (player.TryGetComponent(out Rigidbody2D body)) body.linearVelocity = Vector2.zero;
         }
         Enter(start, true);
+    }
+
+    static List<MapNode> BossOnly()
+    {
+        var n = new MapNode { kind = RoomKind.Boss, Seen = true };
+        n.cells.Add(Vector2Int.zero);
+        return new List<MapNode> { n };
     }
 
     void Update()
@@ -141,7 +148,7 @@ public class Dungeon : MonoBehaviour
         r.Show(true);
         r.Node.Seen = true;
         foreach (var nb in r.Node.Neighbours) nb.Seen = true;
-        if (cam) cam.Frame(r.Bounds, player, snap);
+        if (cam) cam.Frame(r.Bounds, player, snap, r.camZoom);
         Changed?.Invoke();
     }
 
@@ -156,12 +163,19 @@ public class Dungeon : MonoBehaviour
         var kind = r.Node.kind;
         if (kind == RoomKind.Fight || kind == RoomKind.Boss) ClearedRooms++;
         if (kind == RoomKind.Fight && UnityEngine.Random.value < fd.dropChance) Drop(r);
-        if (kind == RoomKind.Boss)
+        if (kind == RoomKind.Boss && fd.bossOnly) StartCoroutine(Win());
+        else if (kind == RoomKind.Boss)
         {
             Drop(r);
             Drop(r);
         }
         Changed?.Invoke();
+    }
+
+    IEnumerator Win()
+    {
+        yield return new WaitForSeconds(2.5f);
+        if (GameManager.I) GameManager.I.NextFloor();
     }
 
     void Drop(Room r)
