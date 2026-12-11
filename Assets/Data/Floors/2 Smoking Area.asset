@@ -26,6 +26,7 @@ MonoBehaviour:
   - {fileID: 4958925460777690511, guid: f87a64737d735485da08c34ed4c63c41, type: 3}
   - {fileID: 2354207759407523451, guid: ca491c65cf79f4ed6821747738cf34dc, type: 3}
   - {fileID: 539235167939369852, guid: 448efd7f1fe2d4dd892599f658814845, type: 3}
+  - {fileID: 6245946840691315069, guid: 3b043c97cbb3f4c71a4bc4e21ba9a65d, type: 3}
   presetChance: 0.5
   bossRoom: {fileID: 0}
   enemies:

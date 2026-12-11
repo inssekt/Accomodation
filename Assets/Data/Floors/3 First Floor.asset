@@ -32,7 +32,7 @@ MonoBehaviour:
   - {fileID: 471361085300954869, guid: ca6fc63774b2c4a35bae8277270f1e98, type: 3}
   - {fileID: 1347977000521241923, guid: 6a4d9939696a046638edae82de7ff364, type: 3}
   - {fileID: 8285924575899818836, guid: 0a4f1839f8b39445e89c76072211dc2d, type: 3}
-  presetChance: 0.4
+  presetChance: 0.5
   bossRoom: {fileID: 0}
   enemies:
   - prefab: {fileID: 3816954367188982167, guid: f3494cd4a4c43442b942c230ba90053e, type: 3}

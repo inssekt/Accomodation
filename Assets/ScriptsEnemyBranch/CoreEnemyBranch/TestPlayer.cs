@@ -37,6 +37,7 @@ public class TestPlayer : MonoBehaviour
     private GUIStyle _hudStyle;
     private PlayerLook _look;
     private PlayerStats _stats;
+    private ParryProjectiles _parry;
 
     private void Awake()
     {
@@ -44,6 +45,7 @@ public class TestPlayer : MonoBehaviour
         _health = GetComponent<Health>();
         _stunnable = GetComponent<Stunnable>();
         _look = GetComponent<PlayerLook>();
+        _parry = GetComponent<ParryProjectiles>();
 
         _stats = GetComponent<PlayerStats>();
     }
@@ -72,6 +74,7 @@ public class TestPlayer : MonoBehaviour
         _nextAttackTime = Time.time + attackCooldown;
         Vector2 aim = Aim();
         if (_look) _look.Swing(aim);
+        if (_parry) _parry.Swing(aim, attackReach, attackRadius + 0.2f);
         Sfx.Play(s => s.swing);
  
         Vector2 center = (Vector2)transform.position + aim * attackReach;

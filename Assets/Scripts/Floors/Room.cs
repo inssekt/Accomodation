@@ -309,6 +309,21 @@ public class Room : MonoBehaviour
             }
     }
 
+    // world rect round the walkable floor
+    public Rect FloorRect
+    {
+        get
+        {
+            if (walkable == null) return Bounds;
+            int x0 = TW, y0 = TH, x1 = -1, y1 = -1;
+            for (int x = 0; x < TW; x++)
+                for (int y = 0; y < TH; y++)
+                    if (walkable[x, y]) { x0 = Mathf.Min(x0, x); y0 = Mathf.Min(y0, y); x1 = Mathf.Max(x1, x); y1 = Mathf.Max(y1, y); }
+            if (x1 < 0) return Bounds;
+            return new Rect((Vector2)transform.position + new Vector2(x0, y0) * Cell, new Vector2(x1 - x0 + 1, y1 - y0 + 1) * Cell);
+        }
+    }
+
     public Vector2 CellToWorld(Vector2Int c) => (Vector2)transform.position + ((Vector2)c + Vector2.one * 0.5f) * Cell;
 
     void OnDrawGizmos()

@@ -52,7 +52,10 @@ public class Dungeon : MonoBehaviour
             else if (n.kind == RoomKind.Lift) prefab = liftRoom;
             else if (n.kind == RoomKind.Fight && rng.NextDouble() < fd.presetChance)
             {
-                var fits = presets.Where(p => p.span == span && n.cells.Count == span.x * span.y && (!p.style || p.style.Fits(n.Doors))).ToList();
+                bool Fits(Room p) => p && p.span == span && n.cells.Count == span.x * span.y && (!p.style || p.style.Fits(n.Doors));
+                var fits = presets.Where(Fits).ToList();
+                // used them all up, let them come round again
+                if (fits.Count == 0) fits = fd.presets.Where(Fits).ToList();
                 if (fits.Count > 0)
                 {
                     prefab = fits[rng.Next(fits.Count)];
