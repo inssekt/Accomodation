@@ -88,7 +88,8 @@ public class GameManager : MonoBehaviour
         Over = true;
         if (won ? winMusic : deathSound) Music.Play(won ? winMusic : deathSound, 0.5f, won);
         else Music.Stop(0.5f);
-        yield return new WaitForSecondsRealtime(won ? 0.3f : 1.2f);
+        // dying freezes straight away so the spin starts right where he dropped
+        if (won) yield return new WaitForSecondsRealtime(0.3f);
         Time.timeScale = 0;
         if (hud) hud.ShowEnd(won);
     }

@@ -13,7 +13,7 @@ public class Hud : MonoBehaviour
     [SerializeField] Image deathPic;
     [SerializeField] Sprite[] deathFrames;
     [SerializeField] Sprite deathFace;
-    [SerializeField] int spinLoops = 4;
+    [SerializeField] int spinLoops = 5;
     [SerializeField] float spinFrameTime = 0.08f, playerHeight = 2.2f;
     [Tooltip("how far down the face picture the middle of the screen sits")]
     [SerializeField, Range(0, 1)] float faceCentre = 0.6f;
@@ -138,7 +138,7 @@ public class Hud : MonoBehaviour
         if (stats) stats.text = GameManager.I.Summary;
     }
 
-    // he spins up out of where he died, then the face lands on the screen
+    // he spins up on the spot he died until he fills the screen, then the face lands
     IEnumerator Death()
     {
         var pic = (RectTransform)deathPic.transform;
@@ -159,7 +159,9 @@ public class Hud : MonoBehaviour
             fromSize = playerHeight * area.rect.height / (cam.orthographicSize * 2);
             foreach (var r in player.GetComponentsInChildren<SpriteRenderer>()) r.enabled = false;
         }
-        float toSize = area.rect.height * 1.15f;
+        // big enough to cover the far corners from where he is
+        var half = area.rect.size / 2;
+        float toSize = 2.2f * Mathf.Max(half.x + Mathf.Abs(from.x), half.y + Mathf.Abs(from.y));
 
         deathPic.gameObject.SetActive(true);
         if (deathFrames.Length > 0)
@@ -169,8 +171,8 @@ public class Hud : MonoBehaviour
             {
                 float k = t / total;
                 deathPic.sprite = deathFrames[(int)(t / spinFrameTime) % deathFrames.Length];
-                pic.anchoredPosition = Vector2.Lerp(from, Vector2.zero, Mathf.SmoothStep(0, 1, k));
-                float size = Mathf.Lerp(fromSize, toSize, k * k);
+                pic.anchoredPosition = from;
+                float size = Mathf.Lerp(fromSize, toSize, k * k * k);
                 pic.sizeDelta = new Vector2(size, size);
                 yield return null;
             }
