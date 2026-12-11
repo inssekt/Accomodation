@@ -7,6 +7,8 @@ public class PlayerLook : MonoBehaviour
     public Sprite[] armsRight, armsLeft, armsUp, armsDown;
     public Sprite[] swingSide, swingUp;
     public Sprite[] dizzy, slip, getUp;
+    public Sprite[] idle;
+    public float idleFps = 4f, idleDelay = 0.4f;
     public int stunLoop = 6;
     public float fps = 12f, swingFps = 16f, pixels = 28f;
     public int idleFrame = 3;
@@ -16,7 +18,7 @@ public class PlayerLook : MonoBehaviour
     public bool Swinging => swingT < (Side ? swingSide : swingUp).Length;
 
     Vector2 move, aim = Vector2.left;
-    float walkT, swingT = 99, diedAt = -1;
+    float walkT, idleT, swingT = 99, diedAt = -1;
     Stunnable stun;
     Health health;
 
@@ -47,9 +49,17 @@ public class PlayerLook : MonoBehaviour
         var walk = Facing.x > 0 ? walkRight : Facing.x < 0 ? walkLeft : Facing.y > 0 ? walkUp : walkDown;
         var arm = Facing.x > 0 ? armsRight : Facing.x < 0 ? armsLeft : Facing.y > 0 ? armsUp : armsDown;
         int frame = walking ? (int)walkT % walk.Length : idleFrame;
-        body.sprite = walk[frame];
+        idleT = walking ? 0 : idleT + Time.deltaTime;
 
         swingT += Time.deltaTime * swingFps;
+        // idle art only faces the camera and has the arms drawn in, so give a quick stop a moment first
+        bool idling = !walking && idle.Length > 0 && !Swinging && idleT > idleDelay;
+        body.sprite = idling ? idle[(int)((idleT - idleDelay) * idleFps) % idle.Length] : walk[frame];
+        if (idling)
+        {
+            arms.sprite = null;
+            return;
+        }
         if (Swinging)
         {
             arms.sprite = (Side ? swingSide : swingUp)[(int)swingT];
