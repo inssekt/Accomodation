@@ -55,6 +55,8 @@ public class ParryProjectiles : MonoBehaviour
 
     float activeTimer;
     float cooldownTimer;
+    float swingTimer, swingReach, swingSize;
+    Vector2 swingAim;
     readonly HashSet<EnemyProjectile> alreadyChecked = new HashSet<EnemyProjectile>();
     Camera cam;
 
@@ -72,10 +74,10 @@ public class ParryProjectiles : MonoBehaviour
         ring.useWorldSpace = false;
         ring.widthMultiplier = 0.06f;
         ring.numCapVertices = 2;
-        ring.material = new Material(Shader.Find("Sprites/Default"));
         feet = GetComponent<Collider2D>();
+        // borrow the sprite material, Shader.Find can come back empty in a build
         var body = GetComponentInChildren<SpriteRenderer>();
-        if (body) { ring.sortingLayerID = body.sortingLayerID; ring.sortingOrder = body.sortingOrder - 1; }
+        if (body) { ring.sharedMaterial = body.sharedMaterial; ring.sortingLayerID = body.sortingLayerID; ring.sortingOrder = body.sortingOrder - 1; }
         ring.enabled = false;
     }
 
@@ -127,7 +129,38 @@ public class ParryProjectiles : MonoBehaviour
             TryDeflect();
         }
 
+        if (swingTimer > 0f)
+        {
+            swingTimer -= Time.deltaTime;
+            if (Ready) SwingCheck();
+        }
+
         DrawRing();
+    }
+
+    // a sword swing counts as the parry, as long as it's ready and actually catches a bullet
+    public void Swing(Vector2 aim, float reach, float size)
+    {
+        swingAim = aim;
+        swingReach = reach;
+        swingSize = size;
+        swingTimer = 0.12f;
+        alreadyChecked.Clear();
+        if (Ready) SwingCheck();
+    }
+
+    void SwingCheck()
+    {
+        bool caught = false;
+        var at = (Vector2)transform.position + swingAim * swingReach;
+        foreach (var hit in Physics2D.OverlapCircleAll(at, swingSize, projectileLayer))
+        {
+            var proj = hit.GetComponentInParent<EnemyProjectile>();
+            if (proj && Deflect(proj, swingAim)) caught = true;
+        }
+        if (!caught) return;
+        cooldownTimer = cooldown;
+        swingTimer = 0f;
     }
 
     void TryDeflect()
@@ -146,30 +179,34 @@ public class ParryProjectiles : MonoBehaviour
             // in the circle can be parried, because the aim comes from the lock-on, not the mouse.
             if (mode != DeflectMode.NearestEnemy && Vector2.Angle(aimDir, toProj) > arcAngle * 0.5f) continue;
 
-            Vector2 newDir = aimDir;
-            Transform target = null;
-
-            switch (mode)
-            {
-                case DeflectMode.NearestEnemy:
-                    target = FindNearestEnemy();
-                    if (target != null)
-                        newDir = (Vector2)target.position - (Vector2)proj.transform.position;
-                    // no enemy in range -> falls back to mouse aim
-                    break;
-
-                case DeflectMode.Reflect:
-                    newDir = Vector2.Reflect(proj.Velocity, -aimDir);
-                    break;
-            }
-
-            if (proj.Deflect(newDir, speedMultiplier, damageMultiplier, homing ? target : null))
-            {
-                alreadyChecked.Add(proj);
-                Sfx.Play(s => s.parry);
-                // TODO: hit-stop, screen shake, spark VFX
-            }
+            Deflect(proj, aimDir);
         }
+    }
+
+    bool Deflect(EnemyProjectile proj, Vector2 aimDir)
+    {
+        if (proj.IsDeflected || proj.HasHit || alreadyChecked.Contains(proj)) return false;
+        Vector2 newDir = aimDir;
+        Transform target = null;
+
+        switch (mode)
+        {
+            case DeflectMode.NearestEnemy:
+                target = FindNearestEnemy();
+                if (target != null)
+                    newDir = (Vector2)target.position - (Vector2)proj.transform.position;
+                // no enemy in range -> falls back to mouse aim
+                break;
+
+            case DeflectMode.Reflect:
+                newDir = Vector2.Reflect(proj.Velocity, -aimDir);
+                break;
+        }
+
+        if (!proj.Deflect(newDir, speedMultiplier, damageMultiplier, homing ? target : null)) return false;
+        alreadyChecked.Add(proj);
+        Sfx.Play(s => s.parry);
+        return true;
     }
 
     Transform FindNearestEnemy()

@@ -16,6 +16,8 @@ public class DJBoss : EnemyBase
         public float firstBeat;
         public float bulletSpeed = 4f;
         public Color[] bulletColors = { Color.white };
+        [Tooltip("bullet sprites, picked in turn and tinted with the colours above")]
+        public Sprite[] notes = new Sprite[0];
     }
 
     [SerializeField] Phase[] phases = new Phase[2];
@@ -29,11 +31,17 @@ public class DJBoss : EnemyBase
     [SerializeField] float damage = 10f;
     [SerializeField] Laser[] lasers = new Laser[0];
 
+    [Header("lasers that cross the whole room")]
+    [Tooltip("slower than the player, so you can outrun it")]
+    [SerializeField] float sweepSpeed = 2.2f;
+    [Tooltip("how much floor it leaves at the far end")]
+    [SerializeField] float safeStrip = 1.6f;
+
     [Header("moving")]
     [SerializeField] float strafe = 1.5f;
     [SerializeField] float moveSpeed = 2f;
 
-    int phase = -1;
+    int phase = -1, noteTurn;
     bool switching;
     float beat, songTime, lastT, flash;
     AudioSource song;
@@ -41,6 +49,8 @@ public class DJBoss : EnemyBase
     float wantX;
     readonly List<EnemyProjectile> shots = new List<EnemyProjectile>();
     Coroutine show;
+    Laser[] wall = new Laser[0];
+    Room room;
 
     Phase P => phases[Mathf.Max(phase, 0)];
 
@@ -52,6 +62,27 @@ public class DJBoss : EnemyBase
         health.onDied.AddListener(Died);
         for (int i = 0; i < phases.Length; i++)
             if (phases[i].look) phases[i].look.SetActive(i == 0);
+        room = GetComponentInParent<Room>();
+        if (lasers.Length > 0)
+        {
+            var into = room ? room.transform : transform.parent;
+            wall = new[] { Instantiate(lasers[0], into), Instantiate(lasers[0], into) };
+            foreach (var l in wall) l.name = "room laser";
+        }
+    }
+
+    Rect Arena
+    {
+        get
+        {
+            return room ? room.FloorRect : new Rect(home.x - 6, home.y - 8, 12, 9);
+        }
+    }
+
+    void AllOff()
+    {
+        foreach (var l in lasers) l.Set(Laser.State.Off);
+        foreach (var l in wall) if (l) l.Set(Laser.State.Off);
     }
 
     void Start()
@@ -109,8 +140,8 @@ public class DJBoss : EnemyBase
         while (health.IsAlive)
         {
             var steps = phase == 0
-                ? new Func<IEnumerator>[] { Rings, Sweep, Bursts }
-                : new Func<IEnumerator>[] { Spiral, Cross, Pendulum };
+                ? new Func<IEnumerator>[] { Rings, Wipe, Sweep, Bursts }
+                : new Func<IEnumerator>[] { Spiral, Squeeze, Cross, Drop, Pendulum };
             foreach (var step in steps)
             {
                 yield return Run(step());
@@ -127,7 +158,7 @@ public class DJBoss : EnemyBase
         var c = StartCoroutine(Wrap(step, () => done = true));
         while (!done && !switching && health.IsAlive) yield return null;
         if (!done) StopCoroutine(c);
-        foreach (var l in lasers) l.Set(Laser.State.Off);
+        AllOff();
     }
 
     static IEnumerator Wrap(IEnumerator e, Action end)
@@ -204,6 +235,93 @@ public class DJBoss : EnemyBase
         l.Set(Laser.State.Off);
     }
 
+    // one beam from the top wall, starts on your side and walks across the room
+    IEnumerator Wipe()
+    {
+        if (wall.Length == 0) yield break;
+        var box = Arena;
+        var l = wall[0];
+        bool fromLeft = HasTarget ? target.position.x < box.center.x : UnityEngine.Random.value < 0.5f;
+        float x0 = fromLeft ? box.xMin + 0.3f : box.xMax - 0.3f;
+        float x1 = fromLeft ? box.xMax - safeStrip : box.xMin + safeStrip;
+        l.Angle = -90;
+        l.transform.position = new Vector2(x0, box.yMax - 0.05f);
+        float start = Next(2);
+        yield return Until(start);
+        l.Set(Laser.State.Warn);
+        yield return Until(start + 3);
+        l.Set(Laser.State.Hot);
+        float go = start + 3, beats = Mathf.Abs(x1 - x0) / sweepSpeed * P.bpm / 60f;
+        int shot = 0;
+        while (beat < go + beats)
+        {
+            float x = Mathf.Lerp(x0, x1, Mathf.InverseLerp(go, go + beats, beat));
+            l.transform.position = new Vector2(x, box.yMax - 0.05f);
+            if (beat >= go + 1 + shot * 3) Aimed(1, 0, P.bulletSpeed * 0.8f, shot++);
+            yield return null;
+        }
+        l.Set(Laser.State.Off);
+        yield return Until(go + beats + 1);
+    }
+
+    // two beams close in from the side walls and stop with a gap somewhere in the middle
+    IEnumerator Squeeze()
+    {
+        if (wall.Length < 2) yield break;
+        var box = Arena;
+        float gap = safeStrip * 1.4f;
+        float mid = box.center.x + UnityEngine.Random.Range(-0.25f, 0.25f) * box.width;
+        float y = box.yMax - 0.05f;
+        wall[0].Angle = wall[1].Angle = -90;
+        wall[0].transform.position = new Vector2(box.xMin + 0.3f, y);
+        wall[1].transform.position = new Vector2(box.xMax - 0.3f, y);
+        float start = Next(2);
+        yield return Until(start);
+        foreach (var l in wall) l.Set(Laser.State.Warn);
+        yield return Until(start + 3);
+        foreach (var l in wall) l.Set(Laser.State.Hot);
+        float go = start + 3;
+        float beats = Mathf.Max(mid - gap / 2 - box.xMin, box.xMax - mid - gap / 2) / sweepSpeed * P.bpm / 60f;
+        int ring = 0;
+        while (beat < go + beats + 2)
+        {
+            float k = Mathf.InverseLerp(go, go + beats, beat);
+            wall[0].transform.position = new Vector2(Mathf.Lerp(box.xMin + 0.3f, mid - gap / 2, k), y);
+            wall[1].transform.position = new Vector2(Mathf.Lerp(box.xMax - 0.3f, mid + gap / 2, k), y);
+            if (beat >= go + ring * 4) Ring(6, ring * 30, P.bulletSpeed * 0.6f, ring++);
+            yield return null;
+        }
+        foreach (var l in wall) l.Set(Laser.State.Off);
+    }
+
+    // a flat beam out of the side wall that comes down the room
+    IEnumerator Drop()
+    {
+        if (wall.Length == 0) yield break;
+        var box = Arena;
+        var l = wall[0];
+        bool fromLeft = UnityEngine.Random.value < 0.5f;
+        float x = fromLeft ? box.xMin + 0.05f : box.xMax - 0.05f;
+        float y0 = box.yMax - 0.3f, y1 = box.yMin + safeStrip;
+        l.Angle = fromLeft ? 0 : 180;
+        l.transform.position = new Vector2(x, y0);
+        float start = Next(2);
+        yield return Until(start);
+        l.Set(Laser.State.Warn);
+        yield return Until(start + 3);
+        l.Set(Laser.State.Hot);
+        float go = start + 3, beats = (y0 - y1) / sweepSpeed * P.bpm / 60f;
+        int shot = 0;
+        while (beat < go + beats)
+        {
+            l.transform.position = new Vector2(x, Mathf.Lerp(y0, y1, Mathf.InverseLerp(go, go + beats, beat)));
+            if (beat >= go + 1 + shot * 2) Aimed(3, 18, P.bulletSpeed, shot++);
+            yield return null;
+        }
+        l.Set(Laser.State.Off);
+        yield return Until(go + beats + 1);
+    }
+
     IEnumerator Spiral()
     {
         float start = Next(2);
@@ -264,7 +382,7 @@ public class DJBoss : EnemyBase
     IEnumerator Transition()
     {
         health.Invulnerable = true;
-        foreach (var l in lasers) l.Set(Laser.State.Off);
+        AllOff();
         Pop();
         wantX = 0;
         if (transition) Music.Play(transition, 0.4f, false);
@@ -293,7 +411,7 @@ public class DJBoss : EnemyBase
     {
         if (show != null) StopCoroutine(show);
         StopAllCoroutines();
-        foreach (var l in lasers) l.Set(Laser.State.Off);
+        AllOff();
         Pop();
         Music.Stop(1.5f);
         if (CameraShake.Instance) CameraShake.Instance.Play(0.6f, 0.25f, 30f);
@@ -336,12 +454,10 @@ public class DJBoss : EnemyBase
         if (!bullet) return;
         var b = Instantiate(bullet, From, Quaternion.identity, transform.parent);
         b.Launch(dir, speed, damage, 7f);
+        var sr = b.GetComponentInChildren<SpriteRenderer>();
         var cols = P.bulletColors;
-        if (cols != null && cols.Length > 0)
-        {
-            var sr = b.GetComponentInChildren<SpriteRenderer>();
-            if (sr) sr.color = cols[Mathf.Abs(colour) % cols.Length];
-        }
+        if (sr && cols != null && cols.Length > 0) sr.color = cols[Mathf.Abs(colour) % cols.Length];
+        if (sr && P.notes != null && P.notes.Length > 0) sr.sprite = P.notes[noteTurn++ % P.notes.Length];
         shots.RemoveAll(s => !s);
         shots.Add(b);
     }
