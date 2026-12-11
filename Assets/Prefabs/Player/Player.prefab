@@ -288,7 +288,6 @@ MonoBehaviour:
   maxHealth: 100
   startFull: 1
   current: 100
-  hurtGrace: 0.8
   onDamaged:
     m_PersistentCalls:
       m_Calls: []
@@ -298,6 +297,7 @@ MonoBehaviour:
   onBlocked:
     m_PersistentCalls:
       m_Calls: []
+  hurtGrace: 0.8
 --- !u!114 &8234991037625454133
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -400,11 +400,6 @@ MonoBehaviour:
   deflectKey: 102
   activeWindow: 0.15
   cooldown: 1.2
-  showRing: 1
-  ringRadius: 0.32
-  ringOffset: {x: 0, y: -0.25}
-  ringCharging: {r: 1, g: 1, b: 1, a: 0.45}
-  ringReady: {r: 0.5, g: 1, b: 1, a: 1}
   radius: 1.5
   arcAngle: 120
   projectileLayer:
@@ -418,6 +413,11 @@ MonoBehaviour:
     m_Bits: 512
   lockOnRange: 15
   homing: 0
+  showRing: 1
+  ringRadius: 0.32
+  ringOffset: {x: 0, y: -0.25}
+  ringCharging: {r: 1, g: 1, b: 1, a: 0.45}
+  ringReady: {r: 0.5, g: 1, b: 1, a: 1}
 --- !u!114 &1665835953339832747
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -561,6 +561,12 @@ MonoBehaviour:
   - {fileID: -5731246786426421091, guid: cccb449d69fb9c94bac8c9ee0b84322e, type: 3}
   - {fileID: 7188768166901336459, guid: cccb449d69fb9c94bac8c9ee0b84322e, type: 3}
   - {fileID: 6206206842261303607, guid: cccb449d69fb9c94bac8c9ee0b84322e, type: 3}
+  idle:
+  - {fileID: 896248011664601087, guid: a7cb6f3efefb75d439d06d6c85b39f65, type: 3}
+  - {fileID: -7690443376829289268, guid: a7cb6f3efefb75d439d06d6c85b39f65, type: 3}
+  - {fileID: 3396918052192741800, guid: a7cb6f3efefb75d439d06d6c85b39f65, type: 3}
+  idleFps: 4
+  idleDelay: 0.4
   stunLoop: 6
   fps: 12
   swingFps: 16

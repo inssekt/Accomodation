@@ -40,7 +40,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -103,45 +103,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: DeathPt2Sheet(full)_0
+      name: DeathFace
       rect:
         serializedVersion: 2
         x: 0
-        y: 319
-        width: 630
-        height: 636
+        y: 320
+        width: 636
+        height: 634
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 91245ad25516f7b30800000000000000
-      internalID: 4287252388745921049
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DeathPt2Sheet(full)_1
-      rect:
-        serializedVersion: 2
-        x: 584
-        y: 406
-        width: 53
-        height: 162
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 38d09f997f6db2820800000000000000
-      internalID: 2894643544444177795
+      spriteID: 403c237596e4440849e314fa1b324f04
+      internalID: -1868217608
       vertices: []
       indices: 
       edges: []
@@ -150,7 +128,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 06fb8c0acd5f24e0b83ee632b6cfc548
     internalID: 0
     vertices: []
     indices: 
@@ -160,8 +138,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      DeathPt2Sheet(full)_0: 4287252388745921049
-      DeathPt2Sheet(full)_1: 2894643544444177795
+      DeathFace: -1868217608
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
