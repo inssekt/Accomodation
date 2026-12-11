@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FloorData
   title: The Roof
   roomCount: {x: 6, y: 8}
-  bigRooms: 0.35
+  bigRooms: 0.15
   bossOnly: 1
   music: {fileID: 0}
   styles:

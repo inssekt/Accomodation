@@ -118,155 +118,133 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: BusinessWalkUp_0
+      name: BusinessWalkUp_0_0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 63
-        width: 52
+        x: 0
+        y: 64
+        width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 456fae2889bced570800000000000000
-      internalID: 8493449803159238228
+      spriteID: 6d5ba4df2d91b4ad5bae0c081782d5c7
+      internalID: 1710943460
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BusinessWalkUp_1
+      name: BusinessWalkUp_0_1
       rect:
         serializedVersion: 2
-        x: 69
-        y: 65
-        width: 52
-        height: 62
+        x: 64
+        y: 64
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 30c15b73961644510800000000000000
-      internalID: 1532456877746887683
+      spriteID: ab364234f968f4cbe82a307cda90e67f
+      internalID: -969655946
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BusinessWalkUp_2
+      name: BusinessWalkUp_0_2
       rect:
         serializedVersion: 2
-        x: 133
-        y: 106
-        width: 52
-        height: 21
+        x: 128
+        y: 64
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 4114c9fd14e7c16b0800000000000000
-      internalID: -5324241838069235436
+      spriteID: b06927e6052e6463c8b9a689bd0ef6c4
+      internalID: -1166937080
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BusinessWalkUp_3
+      name: BusinessWalkUp_1_0
       rect:
         serializedVersion: 2
-        x: 142
-        y: 63
-        width: 38
-        height: 57
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e83c2fea1e3a5da30800000000000000
-      internalID: 4239474813937304462
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BusinessWalkUp_4
-      rect:
-        serializedVersion: 2
-        x: 5
+        x: 0
         y: 0
-        width: 52
-        height: 63
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9124d4aeb2f17fa30800000000000000
-      internalID: 4248899046922338841
+      spriteID: a356ff74c9b494d3f96ff9bebec8b8be
+      internalID: -824072674
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BusinessWalkUp_5
+      name: BusinessWalkUp_1_1
       rect:
         serializedVersion: 2
-        x: 69
-        y: 3
-        width: 52
-        height: 60
+        x: 64
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: bee821e4ebe0eeea0800000000000000
-      internalID: -5841715456136540437
+      spriteID: 1aac9aecf0d6b4e2a87c7490def721bf
+      internalID: 1448962333
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BusinessWalkUp_6
+      name: BusinessWalkUp_1_2
       rect:
         serializedVersion: 2
-        x: 133
-        y: 2
-        width: 52
-        height: 61
+        x: 128
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0e90f6a94a102f5c0800000000000000
-      internalID: -4183279297396536864
+      spriteID: be83c8b59db7d4476bdf6b4a96d750a5
+      internalID: 1703755649
       vertices: []
       indices: 
       edges: []
@@ -275,7 +253,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5f04fa2d4229b4193bb8cf83b1ca2f36
     internalID: 0
     vertices: []
     indices: 
@@ -285,13 +263,12 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      BusinessWalkUp_0: 8493449803159238228
-      BusinessWalkUp_1: 1532456877746887683
-      BusinessWalkUp_2: -5324241838069235436
-      BusinessWalkUp_3: 4239474813937304462
-      BusinessWalkUp_4: 4248899046922338841
-      BusinessWalkUp_5: -5841715456136540437
-      BusinessWalkUp_6: -4183279297396536864
+      BusinessWalkUp_0_0: 1710943460
+      BusinessWalkUp_0_1: -969655946
+      BusinessWalkUp_0_2: -1166937080
+      BusinessWalkUp_1_0: -824072674
+      BusinessWalkUp_1_1: 1448962333
+      BusinessWalkUp_1_2: 1703755649
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

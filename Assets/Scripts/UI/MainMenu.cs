@@ -27,17 +27,7 @@ public class MainMenu : MonoBehaviour
         Time.timeScale = 1;
         AudioListener.pause = false;
         if (music) Music.Play(music, 1f);
-        if (background && Camera.main)
-        {
-            var v = Camera.main.gameObject.AddComponent<VideoPlayer>();
-            v.clip = background;
-            v.isLooping = true;
-            v.renderMode = VideoRenderMode.CameraFarPlane;
-            v.targetCamera = Camera.main;
-            v.aspectRatio = VideoAspectRatio.FitOutside;
-            v.audioOutputMode = VideoAudioOutputMode.None;
-            v.Play();
-        }
+        if (background) Backdrop();
         AudioListener.volume = PlayerPrefs.GetFloat("volume", 1f);
         Hook(play, () => SceneManager.LoadScene(gameScene));
         Hook(quit, Quit);
@@ -55,6 +45,30 @@ public class MainMenu : MonoBehaviour
         }
         if (settingsPanel) settingsPanel.SetActive(false);
         play.Select();
+    }
+
+    // straight to the camera it gets smoothed, so go through a point filtered texture behind the ui
+    void Backdrop()
+    {
+        var rt = new RenderTexture((int)background.width, (int)background.height, 0) { filterMode = FilterMode.Point };
+        var v = gameObject.AddComponent<VideoPlayer>();
+        v.clip = background;
+        v.isLooping = true;
+        v.renderMode = VideoRenderMode.RenderTexture;
+        v.targetTexture = rt;
+        v.audioOutputMode = VideoAudioOutputMode.None;
+        v.Play();
+
+        var canvas = play.GetComponentInParent<Canvas>().transform;
+        var go = new GameObject("video", typeof(RectTransform), typeof(RawImage), typeof(AspectRatioFitter));
+        go.transform.SetParent(canvas, false);
+        go.transform.SetAsFirstSibling();
+        var img = go.GetComponent<RawImage>();
+        img.texture = rt;
+        img.raycastTarget = false;
+        var fit = go.GetComponent<AspectRatioFitter>();
+        fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+        fit.aspectRatio = (float)background.width / background.height;
     }
 
     void Hook(Button b, Action then)

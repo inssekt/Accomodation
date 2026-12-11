@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FloorData
   title: Second Floor
   roomCount: {x: 9, y: 12}
-  bigRooms: 0.25
+  bigRooms: 0.15
   bossOnly: 0
   music: {fileID: 8300000, guid: ba9c5f09aec164fe1a6cb9297a0f2548, type: 3}
   styles:

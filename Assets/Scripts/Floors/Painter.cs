@@ -37,7 +37,9 @@ public static class Painter
         room.thickness = st.Thick;
         var job = new Job(room, st, st.Thick, exits, rng);
         if (keepCenter) job.Protect(new RectInt(room.TW / 2 - 3, room.TH / 2 - 3, 7, 7));
-        job.Shape();
+        // most single rooms are a smaller box in the middle, the full size ones are the treat
+        bool small = room.cells.Count == 1 && rng.NextDouble() < 0.75 && job.Shrink(keepCenter ? 9 : 7);
+        if (!small) job.Shape();
         job.Measure();
         job.Floor();
         job.Walls();
@@ -255,6 +257,27 @@ public static class Painter
                     bool joins = Layout.Dirs.Any(d => Floor(c + d) && !painted[c.x + d.x, c.y + d.y]);
                     if (joins && room.floor.GetTile((Vector3Int)c) != fill) Put(room.floor, c, fill, I);
                 }
+        }
+
+        public bool Shrink(int minH)
+        {
+            var b = Box();
+            int w = Mathf.Min(rng.Next(11, 18), b.width), h = Mathf.Min(rng.Next(minH, 12), b.height);
+            if (w >= b.width - 1 && h >= b.height - 1) return false;
+            var c = Vector2Int.FloorToInt(b.center);
+            var r = new RectInt(c.x - w / 2, c.y - h / 2, w, h);
+            var keepFloor = floor;
+            floor = new bool[tw, th];
+            Carve(r, true);
+            foreach (var g in gaps)
+            {
+                var a = Vector2Int.FloorToInt(g.center);
+                Join(a, new Vector2Int(Mathf.Clamp(a.x, r.xMin, r.xMax - 1), Mathf.Clamp(a.y, r.yMin, r.yMax - 1)), DoorW + 2);
+            }
+            for (int x = 0; x < tw; x++)
+                for (int y = 0; y < th; y++)
+                    floor[x, y] &= keepFloor[x, y];
+            return true;
         }
 
         public void Shape()

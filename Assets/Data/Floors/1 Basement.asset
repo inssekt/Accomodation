@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FloorData
   title: Basement - Laundry
   roomCount: {x: 6, y: 8}
-  bigRooms: 0.2
+  bigRooms: 0.12
   bossOnly: 0
   music: {fileID: 8300000, guid: d6b301dd2e265401fbf0dddd573361a9, type: 3}
   styles:
