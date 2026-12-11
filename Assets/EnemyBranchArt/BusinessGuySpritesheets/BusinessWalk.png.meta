@@ -115,133 +115,133 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: BusinessWalk_0
+      name: BusinessWalk_0_0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 63
-        width: 52
+        x: 0
+        y: 64
+        width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: dddcab4c0314d0530800000000000000
-      internalID: 3822783336422231517
+      spriteID: 61fa63662958743599cbfa7011c95cfe
+      internalID: -1625033904
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BusinessWalk_1
+      name: BusinessWalk_0_1
       rect:
         serializedVersion: 2
-        x: 5
-        y: 1
-        width: 58
-        height: 62
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7a75ba9ba3db383a0800000000000000
-      internalID: -6664274963657435225
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BusinessWalk_2
-      rect:
-        serializedVersion: 2
-        x: 69
-        y: 63
-        width: 52
+        x: 64
+        y: 64
+        width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 91e9cc4ce4d127f00800000000000000
-      internalID: 1112984282060332569
+      spriteID: a2336eb8f3c1b43d9802862be7eb5a70
+      internalID: -1368419378
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BusinessWalk_3
+      name: BusinessWalk_0_2
       rect:
         serializedVersion: 2
-        x: 69
-        y: 1
-        width: 52
-        height: 63
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e61c409e28bbc9c30800000000000000
-      internalID: 4367571909572084078
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BusinessWalk_4
-      rect:
-        serializedVersion: 2
-        x: 127
-        y: 2
-        width: 58
-        height: 63
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0153318879c18a620800000000000000
-      internalID: 2785507806677251344
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BusinessWalk_5
-      rect:
-        serializedVersion: 2
-        x: 133
-        y: 63
-        width: 54
+        x: 128
+        y: 64
+        width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a3af14059d103cb50800000000000000
-      internalID: 6612130710776052282
+      spriteID: 54dd09c79dc8f43ea88e58c18b1820fc
+      internalID: 873092978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessWalk_1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76c4f58b8c62943169ad1130ad14745a
+      internalID: 144533911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessWalk_1_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 675d67a3d7cc744b99fba99707981cf5
+      internalID: -1729622314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessWalk_1_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46b319f804bb841ffb568121f1a6c86e
+      internalID: -1495585504
       vertices: []
       indices: 
       edges: []
@@ -250,7 +250,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: e59c002392f5644be9d21bcbdc3a84ed
     internalID: 0
     vertices: []
     indices: 
@@ -260,12 +260,12 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      BusinessWalk_0: 3822783336422231517
-      BusinessWalk_1: -6664274963657435225
-      BusinessWalk_2: 1112984282060332569
-      BusinessWalk_3: 4367571909572084078
-      BusinessWalk_4: 2785507806677251344
-      BusinessWalk_5: 6612130710776052282
+      BusinessWalk_0_0: -1625033904
+      BusinessWalk_0_1: -1368419378
+      BusinessWalk_0_2: 873092978
+      BusinessWalk_1_0: 144533911
+      BusinessWalk_1_1: -1729622314
+      BusinessWalk_1_2: -1495585504
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -94,6 +94,8 @@ public class Dungeon : MonoBehaviour
                 Instantiate(liftPrefab, r.Center, Quaternion.identity, r.transform);
             r.name = $"{n.kind} {n.pos} {span.x}x{span.y} {(prefab ? prefab.name : st.name)}";
             int budget = Mathf.RoundToInt(fd.BudgetFor(n.depth) * (1 + 0.5f * (n.cells.Count - 1)));
+            // small rooms get fewer enemies so they're not wall to wall
+            if (n.cells.Count == 1 && cells != null) budget = Mathf.Max(1, Mathf.RoundToInt(budget * Mathf.Clamp(cells.Count / 180f, 0.5f, 1f)));
             r.Setup(n, fd, budget, new System.Random(rng.Next()), cells);
             r.OnCleared += Cleared;
             if (n.kind == RoomKind.Stash)
@@ -177,7 +179,8 @@ public class Dungeon : MonoBehaviour
 
     IEnumerator Win()
     {
-        yield return new WaitForSeconds(2.5f);
+        // long enough for the boss to finish blowing up
+        yield return new WaitForSeconds(5f);
         if (GameManager.I) GameManager.I.NextFloor();
     }
 

@@ -179,7 +179,7 @@ MonoBehaviour:
   lungeSpeed: 9
   lungeTime: 0.25
   hitRange: 0.5
-  damage: 15
+  damage: 8
   recoverTime: 0.45
   onWindup:
     m_PersistentCalls:

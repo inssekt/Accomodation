@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FloorData
   title: Ground - Smoking Area
   roomCount: {x: 7, y: 9}
-  bigRooms: 0.35
+  bigRooms: 0.15
   bossOnly: 0
   music: {fileID: 8300000, guid: df5041bb1ec0d4903a98a4a3c69ce4c8, type: 3}
   styles:

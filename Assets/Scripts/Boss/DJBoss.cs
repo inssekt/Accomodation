@@ -8,8 +8,12 @@ public class DJBoss : EnemyBase
     [Serializable]
     public class Phase
     {
-        [Tooltip("the sprite/animator for this phase, gets switched on when the phase starts")]
-        public GameObject look;
+        [Tooltip("dj bobbing behind the decks, 2 beats round")]
+        public Sprite[] bop = new Sprite[0];
+        [Tooltip("drawn pointing right, flipped when you're on the left")]
+        public Sprite[] point = new Sprite[0];
+        [Tooltip("decks and speakers, pumps once a beat")]
+        public Sprite[] set = new Sprite[0];
         public AudioClip music;
         public float bpm = 180;
         [Tooltip("seconds into the track where the first beat lands")]
@@ -24,6 +28,14 @@ public class DJBoss : EnemyBase
     [SerializeField, Range(0, 1)] float phaseTwoAt = 0.5f;
     [SerializeField] AudioClip transition;
     [SerializeField] float transitionTime = 4f;
+
+    [Header("art")]
+    [SerializeField] SpriteRenderer dj;
+    [SerializeField] SpriteRenderer decks;
+    [SerializeField] SpriteRenderer boom;
+    [SerializeField] Sprite[] taunt = new Sprite[0];
+    [SerializeField] Sprite[] death = new Sprite[0];
+    [SerializeField] float tauntFps = 3, pointFps = 8, deathFps = 10;
 
     [Header("shooting")]
     [SerializeField] EnemyProjectile bullet;
@@ -42,7 +54,9 @@ public class DJBoss : EnemyBase
     [SerializeField] float moveSpeed = 2f;
 
     int phase = -1, noteTurn;
-    bool switching;
+    bool switching, taunting;
+    float pointAt = -9;
+    bool pointLeft;
     float beat, songTime, lastT, flash;
     AudioSource song;
     Vector3 home;
@@ -60,8 +74,8 @@ public class DJBoss : EnemyBase
         home = transform.position;
         health.onDamaged.AddListener(Hurt);
         health.onDied.AddListener(Died);
-        for (int i = 0; i < phases.Length; i++)
-            if (phases[i].look) phases[i].look.SetActive(i == 0);
+        if (dj) spriteRenderer = dj;
+        if (boom) boom.enabled = false;
         room = GetComponentInParent<Room>();
         if (lasers.Length > 0)
         {
@@ -94,12 +108,7 @@ public class DJBoss : EnemyBase
     protected override void Tick()
     {
         Clock();
-        var look = P.look ? P.look.transform : null;
-        if (look)
-        {
-            float k = 1 - Mathf.Repeat(beat, 1);
-            look.localScale = new Vector3(1 + 0.06f * k * k * k, 1 - 0.05f * k * k * k, 1);
-        }
+        Animate();
         var p = transform.position;
         p.x = Mathf.MoveTowards(p.x, home.x + wantX, moveSpeed * Time.deltaTime);
         transform.position = p;
@@ -107,6 +116,56 @@ public class DJBoss : EnemyBase
         if (flash > Time.time) SetTint(new Color(1, 0.5f, 0.5f));
         else if (switching) SetTint(Color.Lerp(Color.white, new Color(1, 0.4f, 1), Mathf.PingPong(Time.time * 6, 1)));
         else ClearTint();
+    }
+
+    void Animate()
+    {
+        if (taunting) return;
+        var ph = P;
+        if (decks && ph.set.Length > 0)
+            decks.sprite = ph.set[(3 + (int)(Mathf.Repeat(beat, 1) * ph.set.Length)) % ph.set.Length];
+        if (!dj) return;
+        float into = (Time.time - pointAt) * pointFps;
+        if (into < ph.point.Length)
+        {
+            dj.sprite = ph.point[(int)into];
+            dj.flipX = pointLeft;
+        }
+        else if (ph.bop.Length > 0)
+        {
+            dj.sprite = ph.bop[(int)(Mathf.Repeat(beat, 2) / 2 * ph.bop.Length) % ph.bop.Length];
+            dj.flipX = false;
+        }
+    }
+
+    IEnumerator Taunt()
+    {
+        if (!dj || taunt.Length == 0) yield break;
+        taunting = true;
+        health.Invulnerable = true;
+        if (decks && phases[0].set.Length > 0) decks.sprite = phases[0].set[0];
+        for (float t = 0; t < taunt.Length / tauntFps; t += Time.deltaTime)
+        {
+            dj.sprite = taunt[Mathf.Min(taunt.Length - 1, (int)(t * tauntFps))];
+            yield return null;
+        }
+        taunting = false;
+        health.Invulnerable = false;
+    }
+
+    IEnumerator Boom()
+    {
+        if (!boom || death.Length == 0) yield break;
+        boom.enabled = true;
+        for (float t = 0; t < death.Length / deathFps; t += Time.deltaTime)
+        {
+            int f = Mathf.Min(death.Length - 1, (int)(t * deathFps));
+            boom.sprite = death[f];
+            // the fireball covers him by about here
+            if (f >= 6) { if (dj) dj.enabled = false; if (decks) decks.enabled = false; }
+            yield return null;
+        }
+        boom.enabled = false;
     }
 
     void Clock()
@@ -124,9 +183,6 @@ public class DJBoss : EnemyBase
     void StartPhase(int i)
     {
         phase = i;
-        for (int k = 0; k < phases.Length; k++)
-            if (phases[k].look) phases[k].look.SetActive(k == i);
-        if (P.look) spriteRenderer = P.look.GetComponentInChildren<SpriteRenderer>();
         songTime = 0;
         lastT = 0;
         beat = -P.firstBeat * P.bpm / 60f;
@@ -135,6 +191,7 @@ public class DJBoss : EnemyBase
 
     IEnumerator Show()
     {
+        yield return Taunt();
         StartPhase(0);
         yield return Until(0);
         while (health.IsAlive)
@@ -415,6 +472,7 @@ public class DJBoss : EnemyBase
         Pop();
         Music.Stop(1.5f);
         if (CameraShake.Instance) CameraShake.Instance.Play(0.6f, 0.25f, 30f);
+        StartCoroutine(Boom());
         if (Hud.Boss == health) Hud.Boss = null;
     }
 
@@ -441,6 +499,8 @@ public class DJBoss : EnemyBase
     {
         Sfx.Play(s => s.bossShot, count > 1 ? 1 : 0.6f);
         var to = HasTarget ? (Vector2)target.position - From : Vector2.down;
+        pointAt = Time.time;
+        pointLeft = to.x < 0;
         float baseA = Mathf.Atan2(to.y, to.x) * Mathf.Rad2Deg;
         for (int i = 0; i < count; i++)
         {

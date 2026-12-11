@@ -166,507 +166,441 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: BusinessFire_0
+      name: BusinessFire_0_0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 234
-        width: 52
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e5e0ea1efe22d77e0800000000000000
-      internalID: -1766217065180557730
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BusinessFire_1
-      rect:
-        serializedVersion: 2
-        x: 5
+        x: 0
         y: 192
-        width: 55
-        height: 54
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 65a944239fa55ea20800000000000000
-      internalID: 3090976745596426838
+      spriteID: b80d7adc6ee894d1faa1805bc22214b8
+      internalID: -1082301410
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BusinessFire_2
+      name: BusinessFire_0_1
       rect:
         serializedVersion: 2
-        x: 66
-        y: 191
-        width: 59
-        height: 46
+        x: 64
+        y: 192
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ed37ab68fddc12a50800000000000000
-      internalID: 6494698497566733278
+      spriteID: 7eb9ccbd595cf458c948f439c3aa2e74
+      internalID: -1510322690
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BusinessFire_3
+      name: BusinessFire_0_2
       rect:
         serializedVersion: 2
-        x: 69
-        y: 234
-        width: 52
-        height: 21
+        x: 128
+        y: 192
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3e710a6f915fa0830800000000000000
-      internalID: 4038309507751745507
+      spriteID: 86e3e5d8225eb4a03a62b402dc21d47e
+      internalID: 1667322240
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BusinessFire_4
+      name: BusinessFire_0_3
       rect:
         serializedVersion: 2
-        x: 129
-        y: 191
-        width: 61
-        height: 44
+        x: 192
+        y: 192
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b4e385d40a5350c40800000000000000
-      internalID: 5477843484374744651
+      spriteID: 270eb4a5335324df694a4e46f63578bb
+      internalID: 584672248
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BusinessFire_5
-      rect:
-        serializedVersion: 2
-        x: 133
-        y: 234
-        width: 52
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 40ece69f13a7dcd90800000000000000
-      internalID: -7075865084472406524
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BusinessFire_6
-      rect:
-        serializedVersion: 2
-        x: 193
-        y: 191
-        width: 61
-        height: 44
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ab097e1138e4b2520800000000000000
-      internalID: 2678320728249962682
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BusinessFire_7
-      rect:
-        serializedVersion: 2
-        x: 197
-        y: 234
-        width: 52
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 545e06e54aa14b310800000000000000
-      internalID: 1419789075788916037
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BusinessFire_8
+      name: BusinessFire_0_4
       rect:
         serializedVersion: 2
         x: 256
-        y: 191
-        width: 58
-        height: 43
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 798a81a8f008ff4c0800000000000000
-      internalID: -4251538718984722281
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BusinessFire_9
-      rect:
-        serializedVersion: 2
-        x: 261
-        y: 234
-        width: 52
-        height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: bf5fb41e24b756ff0800000000000000
-      internalID: -43493094212241925
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BusinessFire_10
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 127
-        width: 320
+        y: 192
+        width: 64
         height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ec2ba050a7d415860800000000000000
-      internalID: 7516874439524004558
+      spriteID: cf3d621de87a446518801385433d9a74
+      internalID: 433098923
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BusinessFire_11
+      name: BusinessFire_1_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 104
-        width: 65
-        height: 23
+        y: 128
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6165fe2e849bed670800000000000000
-      internalID: 8565487264001381910
+      spriteID: 3ba034c83b43e4ec68c45472b9e38766
+      internalID: 68204465
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BusinessFire_12
+      name: BusinessFire_1_1
       rect:
         serializedVersion: 2
-        x: 69
-        y: 106
-        width: 52
-        height: 21
+        x: 64
+        y: 128
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 589a8bff17a0b0160800000000000000
-      internalID: 6992694331160701317
+      spriteID: d50cf230eca7a42f7b71c3215ab0afa5
+      internalID: 678586921
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BusinessFire_13
+      name: BusinessFire_1_2
       rect:
         serializedVersion: 2
-        x: 133
-        y: 65
-        width: 52
-        height: 62
+        x: 128
+        y: 128
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 52898c246aa3ddcb0800000000000000
-      internalID: -4837645938966620123
+      spriteID: 8df3c11ebac2a4f0c9f13415c602cf00
+      internalID: 948273347
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BusinessFire_14
+      name: BusinessFire_1_3
       rect:
         serializedVersion: 2
-        x: 197
-        y: 65
-        width: 52
-        height: 62
+        x: 192
+        y: 128
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 92aec5b9128beeaf0800000000000000
-      internalID: -365152065290442199
+      spriteID: 707f63cee673a41c794129489b0ab562
+      internalID: -1173952425
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BusinessFire_15
+      name: BusinessFire_1_4
       rect:
         serializedVersion: 2
-        x: 261
-        y: 65
-        width: 52
-        height: 62
+        x: 256
+        y: 128
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ebca523eca4b0b480800000000000000
-      internalID: -8885403410163716930
+      spriteID: 73404b90069b343f3a2f023e8962b254
+      internalID: 373126148
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BusinessFire_16
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 63
-        width: 56
-        height: 35
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 27865bb257e65c6c0800000000000000
-      internalID: -4123768434264283022
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BusinessFire_17
+      name: BusinessFire_2_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 1
-        width: 57
-        height: 62
+        y: 64
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e7947a02022d33570800000000000000
-      internalID: 8445324761678432638
+      spriteID: 34964c7b7709345e5813db172d406fb6
+      internalID: 1009051779
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BusinessFire_18
+      name: BusinessFire_2_1
       rect:
         serializedVersion: 2
-        x: 63
-        y: 1
-        width: 58
-        height: 62
+        x: 64
+        y: 64
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b09d2b139fcc4d5a0800000000000000
-      internalID: -6497342991736055541
+      spriteID: ad2ec20fd43fe44c8bb7e2efe58d5124
+      internalID: 449633585
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BusinessFire_19
+      name: BusinessFire_2_2
       rect:
         serializedVersion: 2
-        x: 65
-        y: 63
-        width: 60
-        height: 44
+        x: 128
+        y: 64
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e22d3efac673a1c30800000000000000
-      internalID: 4330834931617092142
+      spriteID: 518eda554fd0745db92f08b786cc621c
+      internalID: 347476122
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BusinessFire_20
+      name: BusinessFire_2_3
       rect:
         serializedVersion: 2
-        x: 133
-        y: 1
-        width: 52
-        height: 62
+        x: 192
+        y: 64
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 21df375a587d8db10800000000000000
-      internalID: 2006590603000020242
+      spriteID: cd0a7321fec634749af6a53782026d72
+      internalID: -1111684258
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BusinessFire_21
+      name: BusinessFire_2_4
       rect:
         serializedVersion: 2
-        x: 197
-        y: 1
-        width: 52
-        height: 62
+        x: 256
+        y: 64
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fa40db83496018120800000000000000
-      internalID: 2414218108924134575
+      spriteID: 3c5b434b7034d442c88c291151b05ce3
+      internalID: -2035989399
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BusinessFire_22
+      name: BusinessFire_3_0
       rect:
         serializedVersion: 2
-        x: 261
-        y: 1
-        width: 53
-        height: 62
+        x: 0
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 23509139a1e298930800000000000000
-      internalID: 4145895623643170098
+      spriteID: 45995e076daf4453c8860b0d58790a10
+      internalID: -1856287701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessFire_3_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27e386be1e4ac4390a676804ea5dc923
+      internalID: -692544275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessFire_3_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5099496d60cb140799d66b07a9976234
+      internalID: -790462080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessFire_3_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bac2d1926b4042ae9b31e19d2d07d94
+      internalID: 646774660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BusinessFire_3_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ea32e15c20ff471bb0ea1eb009385f1
+      internalID: 1584139451
       vertices: []
       indices: 
       edges: []
@@ -675,7 +609,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 59c9ee8caca754bb8bffd7f76256a7f3
     internalID: 0
     vertices: []
     indices: 
@@ -685,29 +619,26 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      BusinessFire_0: -1766217065180557730
-      BusinessFire_1: 3090976745596426838
-      BusinessFire_10: 7516874439524004558
-      BusinessFire_11: 8565487264001381910
-      BusinessFire_12: 6992694331160701317
-      BusinessFire_13: -4837645938966620123
-      BusinessFire_14: -365152065290442199
-      BusinessFire_15: -8885403410163716930
-      BusinessFire_16: -4123768434264283022
-      BusinessFire_17: 8445324761678432638
-      BusinessFire_18: -6497342991736055541
-      BusinessFire_19: 4330834931617092142
-      BusinessFire_2: 6494698497566733278
-      BusinessFire_20: 2006590603000020242
-      BusinessFire_21: 2414218108924134575
-      BusinessFire_22: 4145895623643170098
-      BusinessFire_3: 4038309507751745507
-      BusinessFire_4: 5477843484374744651
-      BusinessFire_5: -7075865084472406524
-      BusinessFire_6: 2678320728249962682
-      BusinessFire_7: 1419789075788916037
-      BusinessFire_8: -4251538718984722281
-      BusinessFire_9: -43493094212241925
+      BusinessFire_0_0: -1082301410
+      BusinessFire_0_1: -1510322690
+      BusinessFire_0_2: 1667322240
+      BusinessFire_0_3: 584672248
+      BusinessFire_0_4: 433098923
+      BusinessFire_1_0: 68204465
+      BusinessFire_1_1: 678586921
+      BusinessFire_1_2: 948273347
+      BusinessFire_1_3: -1173952425
+      BusinessFire_1_4: 373126148
+      BusinessFire_2_0: 1009051779
+      BusinessFire_2_1: 449633585
+      BusinessFire_2_2: 347476122
+      BusinessFire_2_3: -1111684258
+      BusinessFire_2_4: -2035989399
+      BusinessFire_3_0: -1856287701
+      BusinessFire_3_1: -692544275
+      BusinessFire_3_2: -790462080
+      BusinessFire_3_3: 646774660
+      BusinessFire_3_4: 1584139451
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

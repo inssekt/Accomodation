@@ -24,14 +24,15 @@ public class PlayerStats : MonoBehaviour
     public void SpeedBoost(float mult, float secs)
     {
         speedMult = mult;
-        boostEnd = Time.time + secs;
+        // another one tops it up instead of starting over
+        boostEnd = Mathf.Max(boostEnd, Time.time) + secs;
     }
 
     // Cig
     public void FireProof(float secs)
     {
         fireProof = true;
-        fireEnd = Time.time + secs;
+        fireEnd = Mathf.Max(fireEnd, Time.time) + secs;
     }
 
     void Update()
